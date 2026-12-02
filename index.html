@@ -228,6 +228,37 @@ section{position:relative}
 .amb__i span{font-size:14px;color:var(--mute)}
 .amb__i small{font-size:13px;color:var(--mute)}
 
+/* ---------- Testimonios ---------- */
+.testi{background:var(--tile);padding:clamp(80px,10vw,140px) 0}
+.ts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.ts::-webkit-scrollbar{display:none}
+.ts__s{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:end}
+.ts__s .media{grid-column:1/7;aspect-ratio:7/6}
+.ts__s .media__c{background:#e4dfd8}
+.ts__b{grid-column:8/13;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-top:clamp(0px,2vw,24px)}
+.ts__q{margin:0;font-size:clamp(26px,2.7vw,42px);line-height:1.18;letter-spacing:-.035em;font-weight:400;text-wrap:pretty}
+.ts__who{display:flex;align-items:center;gap:16px;margin-top:40px}
+.ts__av{width:64px;height:64px;flex-shrink:0;overflow:hidden;background:#e4dfd8}
+.ts__av img{width:100%;height:100%;object-fit:cover}
+.ts__who b{display:block;font-weight:400;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.025em}
+.ts__who span{display:block;font-size:clamp(15px,1.2vw,18px);color:var(--mute);letter-spacing:-.015em}
+.ts__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(28px,3vw,44px)}
+.ts__ctr{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ts__ctr b{color:var(--ink);font-weight:500}
+.ts__btns{display:flex;gap:8px}
+.ts__btn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(13,13,13,.18);transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out),opacity 200ms ease}
+.ts__btn svg{width:16px;height:16px}
+.ts__btn:active{transform:scale(.95)}
+.ts__btn:disabled{opacity:.3;cursor:default}
+@media (hover:hover) and (pointer:fine){.ts__btn:not(:disabled):hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
+.ts__note{margin-top:20px;font-size:13px;color:var(--mute)}
+@media (max-width:760px){
+  .ts__s{gap:28px}
+  .ts__s .media,.ts__b{grid-column:1/-1}
+  .ts__who{margin-top:28px}
+  .ts__av{width:56px;height:56px}
+}
+
 /* ---------- CTA + Footer ---------- */
 .cta{padding:clamp(40px,5vw,64px) 0 clamp(70px,9vw,120px)}
 .cta__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:end}
@@ -565,6 +596,12 @@ const PROJECTS = [
 ];
 PROJECTS[1].gallery = PROJECTS[1].gallery.filter(g => !g.skip);
 
+const TESTI = [
+  // Contenido de ejemplo: sustituir por testimonios reales de clientes (texto, nombre y proyecto).
+  { q: 'Aquí irá el testimonio real de un cliente: cómo vivió el proceso con el estudio y qué siente hoy al habitar su espacio.', who: 'Nombre del cliente', role: 'Vivienda unifamiliar en Aravaca', img: 'atm-salon', av: 'aravaca-exterior' },
+  { q: 'Aquí irá el testimonio de un segundo cliente: el acompañamiento, el cuidado del detalle y el resultado final.', who: 'Nombre del cliente', role: 'Mediterranean Outdoor Living · Ibiza', img: 'med-mural', av: 'med-lounge' },
+  { q: 'Aquí irá el testimonio de un cliente de empresa: cómo el espacio traslada su marca y funciona en el día a día.', who: 'Nombre y cargo', role: 'Showroom RENOLIT ALKORPLAN', img: 'renolit-showroom', av: 'renolit-fachada' }
+];
 const SERVICES = [
   { t: 'Arquitectura', d: 'Obra nueva, rehabilitación y ampliaciones. Proyecto básico y de ejecución, licencias y dirección facultativa.', tags: ['Viviendas unifamiliares', 'Rehabilitación de edificios', 'Cambios de uso', 'Licencias y tramitación'], img: 'aravaca-exterior' },
   { t: 'Interiorismo', d: 'Diseño interior residencial y corporativo: distribución, materiales, iluminación, mobiliario a medida y estilismo final.', tags: ['Interiorismo residencial', 'Interiorismo corporativo', 'Mobiliario a medida', 'Iluminación'], img: 'atm-salon' },
@@ -598,6 +635,28 @@ const stepsBlock = () => `
     <ol class="steps">
       ${STEPS.map((s, i) => `<li class="step"><span class="rule" style="--d:${i * 60}ms"></span><span class="step__n rv" style="--d:${i * 60}ms">0${i + 1}</span><h3 class="step__t rv" style="--d:${i * 60 + 60}ms">${s[0]}</h3><p class="step__d rv" style="--d:${i * 60 + 120}ms">${s[1]}</p></li>`).join('')}
     </ol>
+  </div></section>`;
+
+const testiBlock = () => `
+  <section class="testi" aria-roledescription="carrusel" aria-label="Testimonios"><div class="wrap">
+    <div class="head"><span class="label rv">(Testimonios)</span><div class="head__side"><p class="rv" style="--d:80ms">Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.</p></div></div>
+    <div class="ts" id="ts" tabindex="0">
+      ${TESTI.map((t, i) => `<figure class="ts__s" role="group" aria-roledescription="testimonio" aria-label="${i + 1} de ${TESTI.length}" style="margin:0">
+        ${media(t.img, t.role, '', 0)}
+        <div class="ts__b">
+          <blockquote class="ts__q rv" style="--d:120ms">“${t.q}”</blockquote>
+          <figcaption class="ts__who rv" style="--d:200ms"><span class="ts__av"><img src="${img(t.av)}" alt="" loading="lazy" decoding="async"></span><span><b>${t.who}</b><span>${t.role}</span></span></figcaption>
+        </div>
+      </figure>`).join('')}
+    </div>
+    <div class="ts__nav rv">
+      <span class="ts__ctr" aria-live="polite"><b id="tsN">01</b> / 0${TESTI.length}</span>
+      <div class="ts__btns">
+        <button class="ts__btn" id="tsPrev" aria-label="Testimonio anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button class="ts__btn" id="tsNext" aria-label="Testimonio siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <p class="ts__note">Contenido de ejemplo — pendiente de los testimonios reales de clientes.</p>
   </div></section>`;
 
 const ctaFoot = () => `
@@ -717,6 +776,8 @@ const vHome = () => `
     <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${Object.entries(CATS).map(([k, c]) => `<a href="#/proyectos/categoria/${k}" tabindex="-1"><span class="mq__t">${c.name}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
     <div class="wrap"><div class="amb__list">${Object.entries(CATS).map(([k, c], i) => `<a href="#/proyectos/categoria/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>0${i + 1}</small><b>${c.name}</b><span>${c.desc}</span></a>`).join('')}</div></div>
   </section>
+
+  ${testiBlock()}
 
   ${ctaFoot()}`;
 
@@ -968,6 +1029,20 @@ function init(r) {
     form.style.display = 'none'; app.querySelector('#sent').classList.add('on');
   });
   form?.querySelectorAll('input,select,textarea').forEach(f => f.addEventListener('input', () => { const e = f.parentElement.querySelector('.err'); if (e) e.textContent = ''; }));
+
+  // testimonials slider (native scroll-snap)
+  const ts = app.querySelector('#ts');
+  if (ts) {
+    const slides = ts.children, prev = app.querySelector('#tsPrev'), next = app.querySelector('#tsNext'), n = app.querySelector('#tsN');
+    const idx = () => Math.round(ts.scrollLeft / ts.clientWidth);
+    const goTo = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); ts.scrollTo({ left: i * ts.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+    const sync = () => { const i = idx(); n.textContent = String(i + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = i === slides.length - 1; [...slides].forEach((s, j) => { s.querySelectorAll('.media,.rv').forEach(m => { if (j === i) m.classList.add('in'); }); s.setAttribute('aria-hidden', j !== i); }); };
+    prev.addEventListener('click', () => goTo(idx() - 1));
+    next.addEventListener('click', () => goTo(idx() + 1));
+    ts.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx() - 1); } });
+    let t; ts.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
+    sync();
+  }
 
   navState();
 }
