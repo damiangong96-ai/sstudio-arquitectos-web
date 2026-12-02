@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>S Studio Arquitectos — Arquitectura, interiorismo y reformas en Madrid</title>
-<meta name="description" content="Estudio de arquitectura en Madrid. Arquitectura, interiorismo, reformas integrales, locales comerciales, fit-out de oficinas y gestión integral de proyectos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S Studio Arquitectos — Designing spaces. Creating experiences.</title>
+<meta name="description" content="Architecture studio in Madrid. Architecture, interior design, landscape & outdoor design, events & ephemeral architecture, renovations and integrated project management.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="icon" type="image/svg+xml" href="img/logo-ss.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp">
 <style>
+/*
+VOICE  calm, editorial architecture studio — white, black and warm stone, lots of air
+IDEA   the reference Framer template (intr) rebuilt with the client's own content, bilingual EN/ES
+PICTURE full-bleed light-filled empty room, giant "S Studio" lockup with the circular SS mark
+COLOUR white + near-black, warm stone tile #f1eeea as the only support tone
+TYPE   Inter (tight tracking) + Instrument Serif italic accents
+LAYOUT 12-col editorial grid, numbered labels in parentheses, dark services/CTA/footer bands
+*/
 :root{
   --bg:#ffffff; --ink:#0d0d0d; --ink-2:#4a4a4a; --mute:#8d8a86; --line:rgba(13,13,13,.12);
-  --tile:#f1eeea; --dark:#0d0d0d; --dark-2:#171716; --dark-line:rgba(255,255,255,.14);
+  --tile:#f1eeea; --tile-2:#e7e2db; --dark:#0d0d0d; --dark-line:rgba(255,255,255,.14);
   --pad:clamp(16px,2.2vw,32px); --max:1600px;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-io:cubic-bezier(.77,0,.175,1);
@@ -22,23 +30,22 @@
   --serif:"Instrument Serif","Times New Roman",serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 ::selection{background:var(--ink);color:#fff}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .label{font-weight:600;font-size:15px;letter-spacing:-.01em}
-.serif{font-family:var(--serif);font-weight:400;letter-spacing:0}
 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .mute{color:var(--mute)}
 section{position:relative}
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .btn{display:inline-flex;align-items:center;gap:4px;height:44px;-webkit-tap-highlight-color:transparent}
-.btn__txt{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;transition:transform 160ms var(--ease-out)}
+.btn__txt{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;transition:transform 160ms var(--ease-out)}
 .btn__ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;transition:transform 160ms var(--ease-out)}
 .btn__ico svg{width:14px;height:14px;transition:transform 300ms var(--ease-out)}
 .btn:active .btn__txt,.btn:active .btn__ico{transform:scale(.97)}
@@ -48,48 +55,55 @@ section{position:relative}
 .link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform 400ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.link:hover::after{transform:scaleX(.35)}}
 
-/* ---------- Nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--ink);transition:color 300ms ease,background-color 300ms ease,backdrop-filter 300ms ease}
-.nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.nav.is-light{color:#fff}
-.nav.is-solid{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--ink)}
-.nav.is-solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+/* Brand */
+.mark{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;flex-shrink:0}
+.mark svg{width:42%;height:auto}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand__mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid currentColor;border-radius:50%}
-.brand__mark img,.brand__mark svg{width:17px;height:auto}
+.brand .mark{width:40px;height:40px}
 .brand__name{display:flex;flex-direction:column;line-height:1.05}
 .brand__name b{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .brand__name span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
-.nav__links{display:flex;gap:28px;font-size:14px;font-weight:500}
-.nav__links a{position:relative;padding:6px 0;opacity:.7;transition:opacity 200ms ease}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--ink);transition:background-color 300ms ease,backdrop-filter 300ms ease}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.nav.is-solid{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.nav.is-solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.nav__links{display:flex;gap:clamp(16px,1.8vw,28px);font-size:14px;font-weight:500}
+.nav__links a{position:relative;padding:6px 0;opacity:.62;transition:opacity 200ms ease;white-space:nowrap}
 .nav__links a.is-on{opacity:1}
 .nav__links a.is-on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
 @media (hover:hover) and (pointer:fine){.nav__links a:hover{opacity:1}}
-.nav .btn__txt,.nav .btn__ico{transition:transform 160ms var(--ease-out),background-color 300ms ease,color 300ms ease}
-.nav.is-light .btn__txt,.nav.is-light .btn__ico{background:#fff;color:var(--ink)}
-.menu-btn{display:none;height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:500;transition:transform 160ms var(--ease-out)}
+.lang{display:flex;align-items:center;height:40px;padding:3px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.lang button{height:32px;min-width:40px;padding:0 10px;border-radius:999px;opacity:.55;transition:background-color 200ms ease,color 200ms ease,opacity 200ms ease,transform 160ms var(--ease-out)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;opacity:1}
+.lang button:active{transform:scale(.96)}
+.nav__end{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:500;transition:transform 160ms var(--ease-out)}
 .menu-btn:active{transform:scale(.97)}
-@media (max-width:900px){.nav__links,.nav .btn{display:none}.menu-btn{display:inline-flex;align-items:center}}
+@media (max-width:1080px){.nav__links{display:none}.menu-btn{display:inline-flex}}
 
 /* Mobile menu */
 .mm{position:fixed;inset:0;z-index:60;background:var(--dark);color:#fff;display:flex;flex-direction:column;padding:0 var(--pad) calc(28px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity 300ms ease,visibility 0s 300ms}
 .mm.is-open{visibility:visible;opacity:1;transition:opacity 300ms ease}
 .mm__top{display:flex;align-items:center;justify-content:space-between;height:76px}
 .mm__links{margin-top:auto;display:flex;flex-direction:column;gap:2px}
-.mm__links a{display:flex;align-items:baseline;gap:14px;font-size:clamp(40px,11vw,64px);font-weight:400;letter-spacing:-.045em;line-height:1.05;transform:translateY(24px);opacity:0;transition:transform 600ms var(--ease-out),opacity 400ms ease}
+.mm__links a{display:flex;align-items:baseline;gap:14px;font-size:clamp(36px,10vw,60px);letter-spacing:-.045em;line-height:1.08;transform:translateY(24px);opacity:0;transition:transform 600ms var(--ease-out),opacity 400ms ease}
 .mm__links a small{font-size:13px;letter-spacing:0;color:var(--mute)}
 .mm.is-open .mm__links a{transform:none;opacity:1}
-.mm__foot{margin-top:40px;display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.6)}
+.mm__foot{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.6)}
+.mm .lang{border-color:var(--dark-line)}
+.mm .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 
-/* ---------- Page transition ---------- */
+/* Page transition */
 #app{transition:opacity 220ms ease-out,transform 220ms ease-out}
 #app.leaving{opacity:0;transform:translateY(-6px)}
 #app.entering{opacity:0;transform:translateY(10px);transition:none}
 
-/* ---------- Reveal primitives ---------- */
+/* Reveal primitives */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 900ms var(--ease-out),transform 1100ms var(--ease-out);transition-delay:var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
-.media{position:relative;overflow:hidden}
+.media{position:relative;display:block;overflow:hidden}
 .media__c{position:relative;width:100%;height:100%;overflow:hidden;background:var(--tile);clip-path:inset(100% 0 0 0);transition:clip-path 1300ms var(--ease-out);transition-delay:var(--d,0ms)}
 .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1800ms var(--ease-out);transition-delay:var(--d,0ms)}
 .media.in .media__c{clip-path:inset(0 0 0 0)}
@@ -103,93 +117,74 @@ section{position:relative}
 .rule.in{transform:none}
 .dark .rule{background:var(--dark-line)}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#2a241e}
+/* Hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#d9d2c8;color:var(--ink)}
 .hero__img{position:absolute;inset:0}
-.hero__img img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.1);transition:transform 2400ms var(--ease-out)}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);transition:transform 2400ms var(--ease-out)}
 .hero.ready .hero__img img{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.42) 0%,rgba(18,14,10,0) 26%,rgba(18,14,10,0) 46%,rgba(18,14,10,.55) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,243,.38) 0%,rgba(250,247,243,0) 30%,rgba(250,247,243,0) 52%,rgba(250,247,243,.5) 100%)}
 .hero__in{position:relative;z-index:2;height:100%;max-width:var(--max);margin:0 auto;padding:128px var(--pad) 0;display:flex;flex-direction:column}
 .hero__row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.hero__kicker{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
-.hero h1{margin:0;max-width:440px;font-size:clamp(20px,1.7vw,26px);line-height:1.25;font-weight:400;letter-spacing:-.02em}
-.hero h1 .it{font-size:1.12em}
-.scroll{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.3;opacity:.85}
-.scroll i{display:block;width:1px;height:36px;margin-top:10px;background:rgba(255,255,255,.6);transform-origin:top;animation:drip 2.2s var(--ease-io) infinite}
+.hero__kicker{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px;opacity:.8}
+.hero h1{margin:0;max-width:12ch;font-size:clamp(34px,4.2vw,64px);line-height:1.02;font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 .it{font-size:1.08em}
+.scroll{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.3;opacity:.8}
+.scroll i{display:block;width:1px;height:36px;margin-top:10px;background:currentColor;opacity:.5;transform-origin:top;animation:drip 2.2s var(--ease-io) infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.wordmark{margin-top:auto;display:flex;align-items:flex-start;justify-content:space-between;font-weight:500;font-size:clamp(74px,21.6vw,360px);line-height:.78;letter-spacing:-.065em;white-space:nowrap;padding-bottom:clamp(14px,2vw,28px)}
-.wordmark .line{padding-bottom:.02em}
-.wordmark sup{font-size:.16em;letter-spacing:0;font-weight:400;margin-top:.12em}
+.lockup{margin-top:auto;display:flex;align-items:center;gap:.1em;font-size:clamp(66px,17.2vw,290px);padding-bottom:clamp(18px,2.4vw,36px)}
+.lockup .mark{width:.76em;height:.76em;border-width:max(1px,.006em);transform:scale(.85);opacity:0;transition:transform 1200ms var(--ease-out),opacity 700ms ease;transition-delay:200ms}
+.lockup.in .mark{transform:none;opacity:1}
+.lockup__txt{display:flex;flex-direction:column}
+.lockup__word{display:flex;align-items:flex-start;font-weight:500;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
+.lockup__word sup{font-size:.13em;letter-spacing:0;font-weight:400;margin:.1em 0 0 .25em}
+.lockup__sub{margin-top:.14em;padding-left:.04em;font-size:.088em;font-weight:500;letter-spacing:.62em;line-height:1;text-transform:uppercase;white-space:nowrap}
 
-/* ---------- Home: intro ---------- */
+/* Home: intro */
 .intro{padding:clamp(96px,12vw,180px) 0 clamp(64px,8vw,120px)}
-.intro__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
 .intro__txt{grid-column:4/13;margin:0;font-size:clamp(26px,3.3vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:400;text-indent:clamp(60px,10vw,160px)}
-
-.spaces{padding:0 0 clamp(60px,8vw,110px)}
-.spaces__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:end}
+.spaces{padding:0 0 clamp(80px,10vw,150px)}
+.spaces__grid{align-items:end}
 .spaces__title{grid-column:1/8}
-.spaces__title h2{margin:0;white-space:nowrap;font-weight:400;font-size:clamp(64px,10.6vw,176px);line-height:.85;letter-spacing:-.06em}
-.spaces__title p{margin:10px 0 0;text-align:right;max-width:min(100%,5.2em);font-size:clamp(64px,10.6vw,176px)}
-.spaces__title p span{display:block;font-size:clamp(15px,1.15vw,18px);letter-spacing:-.01em;line-height:1.3;text-align:right}
+.spaces__title h2{margin:0;white-space:nowrap;font-weight:400;font-size:clamp(60px,10.6vw,176px);line-height:.85;letter-spacing:-.06em}
+.spaces__title p{margin:14px 12% 0 auto;font-size:clamp(15px,1.15vw,18px);line-height:1.3;max-width:24ch;text-align:right}
 .spaces__side{grid-column:8/13;padding-bottom:6px}
-.spaces__side p{margin:0 0 28px;font-size:16px;line-height:1.5;color:var(--ink-2);text-indent:44px}
-.spaces__side .btn{float:right}
-.pair{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);margin-top:clamp(60px,8vw,110px)}
-.pair__a{grid-column:1/5;align-self:end}
-.pair__a .media{aspect-ratio:4/4.4}
-.pair__b{grid-column:7/13}
-.pair__b .media{aspect-ratio:16/11}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin-top:28px}
-.stat b{display:block;font-size:clamp(44px,4.6vw,72px);font-weight:500;letter-spacing:-.055em;line-height:1}
+.spaces__side p{margin:0 0 28px;color:var(--ink-2);text-indent:44px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad);margin-top:clamp(64px,8vw,120px);padding-top:28px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(48px,6vw,96px);font-weight:500;letter-spacing:-.06em;line-height:1}
 .stat span{display:block;margin-top:12px;font-size:14px;color:var(--ink-2)}
 
-/* ---------- Work grid ---------- */
-.work{padding:clamp(80px,10vw,150px) 0 clamp(60px,8vw,120px)}
-.head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);margin-bottom:clamp(40px,5vw,72px)}
+/* Section heads */
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);margin-bottom:clamp(40px,5vw,72px)}
 .head .label{grid-column:1/5}
 .head__side{grid-column:8/13}
 .head__side p{margin:0 0 18px;text-indent:44px;color:var(--ink-2)}
 .dark .head__side p{color:rgba(255,255,255,.72)}
-.wgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(28px,3vw,48px) var(--pad)}
+
+/* Work grid */
+.work{padding:clamp(80px,10vw,150px) 0 clamp(60px,8vw,120px)}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) var(--pad)}
 .card{display:block;-webkit-tap-highlight-color:transparent}
 .card .media{aspect-ratio:4/3}
 .card__meta{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:15px}
-.card__meta span:last-child{color:var(--mute);text-align:right}
+.card__meta > span:last-child{color:var(--mute);text-align:right;white-space:nowrap}
 .card__tag{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
-@media (hover:hover) and (pointer:fine){
-  .card .media img{transition:transform 1800ms var(--ease-out),filter 600ms ease}
-  .card:hover .media.in img{transform:scale(1.035)}
-}
-.w1{grid-column:1/9}
-.w1 .media{aspect-ratio:16/10.5}
-.w2{grid-column:9/13;margin-top:clamp(60px,8vw,120px)}
-.w2 .media{aspect-ratio:4/5}
-.w3{grid-column:4/10}
-.w3 .media{aspect-ratio:16/10}
+@media (hover:hover) and (pointer:fine){.card:hover .media.in img,.prow > a.media:hover.in img{transform:scale(1.035)}}
+.w1{grid-column:1/9}.w1 .media{aspect-ratio:16/10.5}
+.w2{grid-column:9/13;margin-top:clamp(60px,8vw,120px)}.w2 .media{aspect-ratio:4/5}
+.w3{grid-column:4/10}.w3 .media{aspect-ratio:16/10}
 
-/* ---------- Features (checker) ---------- */
-.feat{padding:clamp(60px,8vw,120px) 0 clamp(80px,10vw,150px)}
-.checker{display:grid;grid-template-columns:repeat(4,1fr)}
-.checker > *{aspect-ratio:1/1}
-.tile{background:var(--tile);padding:clamp(16px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between}
-.tile__top{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em}
-.tile__top span{font-size:14px;color:var(--mute);letter-spacing:0}
-.tile p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:32ch}
-.checker .media__c{clip-path:inset(0 0 100% 0)}
-.checker .media.in .media__c{clip-path:inset(0 0 0 0)}
-
-/* ---------- Services (dark) ---------- */
+/* Services (dark) */
 .dark{background:var(--dark);color:#fff}
 .svc{padding:clamp(80px,10vw,150px) 0 clamp(80px,10vw,140px)}
 .svc__list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--dark-line)}
 .svc__row{position:relative}
 .svc__row > .rule{position:absolute;top:0;left:0;right:0}
-.svc__a{display:grid;grid-template-columns:80px minmax(0,1.3fr) minmax(0,1fr) 44px;align-items:center;gap:var(--pad);padding:clamp(22px,2.6vw,36px) 0;transition:opacity 300ms ease}
+.svc__a{display:grid;grid-template-columns:80px minmax(0,1.35fr) minmax(0,1fr) 44px;align-items:center;gap:var(--pad);padding:clamp(22px,2.6vw,36px) 0;transition:opacity 300ms ease}
 .svc__n{font-size:14px;color:rgba(255,255,255,.5)}
-.svc__t{font-size:clamp(28px,3.6vw,56px);letter-spacing:-.045em;line-height:1;transition:transform 500ms var(--ease-out)}
-.svc__d{font-size:15px;color:rgba(255,255,255,.6);max-width:40ch}
+.svc__t{font-size:clamp(26px,3.3vw,52px);letter-spacing:-.045em;line-height:1.02;transition:transform 500ms var(--ease-out)}
+.svc__d{font-size:15px;color:rgba(255,255,255,.6);max-width:42ch}
 .svc__ar{justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);transition:background-color 300ms ease,color 300ms ease}
 .svc__ar svg{width:14px;height:14px}
 @media (hover:hover) and (pointer:fine){
@@ -198,22 +193,17 @@ section{position:relative}
   .svc__a:hover .svc__t{transform:translateX(14px)}
   .svc__a:hover .svc__ar{background:#fff;color:var(--ink)}
 }
-.peek{position:fixed;left:0;top:0;z-index:40;width:280px;aspect-ratio:4/5;pointer-events:none;border-radius:2px;overflow:hidden;opacity:0;transform:translate3d(-999px,-999px,0);will-change:transform}
-.peek__in{width:100%;height:100%;transform:scale(.9);opacity:0;transition:transform 400ms var(--ease-out),opacity 250ms ease}
-.peek.on .peek__in{transform:scale(1);opacity:1}
-.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 250ms ease}
-.peek img.on{opacity:1}
 
-/* ---------- Process ---------- */
+/* Process */
 .proc{padding:clamp(80px,10vw,150px) 0}
 .steps{list-style:none;margin:0;padding:0}
-.step{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding:clamp(26px,3vw,40px) 0}
+.step{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);padding:clamp(26px,3vw,40px) 0}
 .step > .rule{position:absolute;top:0;left:0;right:0}
 .step__n{grid-column:1/4;font-size:clamp(44px,5vw,80px);font-weight:400;letter-spacing:-.06em;line-height:.9}
 .step__t{grid-column:4/8;margin:0;font-size:clamp(22px,2vw,30px);font-weight:400;letter-spacing:-.035em;line-height:1.1}
-.step__d{grid-column:8/13;margin:0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.step__d{grid-column:8/13;margin:0;color:var(--ink-2)}
 
-/* ---------- Ámbitos marquee ---------- */
+/* Sectors marquee */
 .amb{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,140px);overflow:hidden}
 .marquee{display:flex;width:max-content;animation:mq 46s linear infinite}
 .marquee:hover{animation-play-state:paused}
@@ -222,27 +212,23 @@ section{position:relative}
 .marquee a:nth-child(even) .mq__t{font-family:var(--serif);font-style:italic;letter-spacing:-.01em}
 .mq__dot{width:.14em;height:.14em;border-radius:50%;background:currentColor;opacity:.25}
 @keyframes mq{to{transform:translateX(-50%)}}
-.amb__list{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
+.amb__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
 .amb__i{display:block;border-top:1px solid var(--line);padding-top:16px}
 .amb__i b{display:block;font-weight:500;font-size:17px;letter-spacing:-.02em;margin:6px 0 4px}
 .amb__i span{font-size:14px;color:var(--mute)}
 .amb__i small{font-size:13px;color:var(--mute)}
 
-/* ---------- Testimonios ---------- */
+/* Testimonials (text only) */
 .testi{background:var(--tile);padding:clamp(80px,10vw,140px) 0}
-.ts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.ts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
 .ts::-webkit-scrollbar{display:none}
-.ts__s{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:end}
-.ts__s .media{grid-column:1/7;aspect-ratio:7/6}
-.ts__s .media__c{background:#e4dfd8}
-.ts__b{grid-column:8/13;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-top:clamp(0px,2vw,24px)}
-.ts__q{margin:0;font-size:clamp(26px,2.7vw,42px);line-height:1.18;letter-spacing:-.035em;font-weight:400;text-wrap:pretty}
-.ts__who{display:flex;align-items:center;gap:16px;margin-top:40px}
-.ts__av{width:64px;height:64px;flex-shrink:0;overflow:hidden;background:#e4dfd8}
-.ts__av img{width:100%;height:100%;object-fit:cover}
+.ts__s{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-content:start}
+.ts__q{grid-column:1/11;margin:0;font-size:clamp(30px,4vw,64px);line-height:1.1;letter-spacing:-.04em;font-weight:400;text-wrap:pretty}
+.ts__who{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin-top:clamp(32px,4vw,56px)}
+.ts__who .mark{width:56px;height:56px}
 .ts__who b{display:block;font-weight:400;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.025em}
-.ts__who span{display:block;font-size:clamp(15px,1.2vw,18px);color:var(--mute);letter-spacing:-.015em}
-.ts__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(28px,3vw,44px)}
+.ts__who span span{display:block;font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
+.ts__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid rgba(13,13,13,.12)}
 .ts__ctr{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ts__ctr b{color:var(--ink);font-weight:500}
 .ts__btns{display:flex;gap:8px}
@@ -251,155 +237,151 @@ section{position:relative}
 .ts__btn:active{transform:scale(.95)}
 .ts__btn:disabled{opacity:.3;cursor:default}
 @media (hover:hover) and (pointer:fine){.ts__btn:not(:disabled):hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
-.ts__note{margin-top:20px;font-size:13px;color:var(--mute)}
-@media (max-width:760px){
-  .ts__s{gap:28px}
-  .ts__s .media,.ts__b{grid-column:1/-1}
-  .ts__who{margin-top:28px}
-  .ts__av{width:56px;height:56px}
-}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
 
-/* ---------- CTA + Footer ---------- */
-.cta{padding:clamp(40px,5vw,64px) 0 clamp(70px,9vw,120px)}
-.cta__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:end}
-.cta__l{grid-column:1/7}
-.cta__l h2{margin:0 0 28px;font-size:clamp(32px,3.1vw,52px);line-height:1.05;letter-spacing:-.045em;font-weight:400}
-.cta__l h2 .it{font-size:1.1em}
-.cta__card{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--dark-2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;min-height:clamp(320px,30vw,440px)}
-.cta__card > div:first-child{display:flex;flex-direction:column;justify-content:space-between;padding:8px}
-.cta__card p{margin:0;font-size:15px;line-height:1.35}
-.cta__card .media{border-radius:8px}.cta__card .media__c{background:#222}
+/* CTA + Footer */
+.cta{padding:clamp(80px,10vw,150px) 0 clamp(70px,9vw,120px)}
+.cta__in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta h2{margin:0;font-size:clamp(48px,8.4vw,140px);line-height:.92;letter-spacing:-.06em;font-weight:400}
+.cta h2 .it{font-size:1.04em}
 .foot{padding:clamp(60px,7vw,100px) 0 28px;border-top:1px solid var(--dark-line)}
-.foot__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
-.foot__brand{grid-column:1/5}
-.foot__brand .wm{display:flex;align-items:center;gap:16px;font-size:clamp(40px,4.4vw,68px);font-weight:500;letter-spacing:-.055em;line-height:1}
-.foot__brand .wm .brand__mark{width:56px;height:56px;color:#fff}
-.foot__brand .wm .brand__mark img{width:22px;filter:invert(1)}
-.foot__brand p{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.6);max-width:30ch}
+.foot__brand{grid-column:1/6}
+.flock{display:flex;align-items:center;gap:16px}
+.flock .mark{width:clamp(52px,4.6vw,68px);height:clamp(52px,4.6vw,68px)}
+.flock__w{display:flex;align-items:flex-start;font-size:clamp(40px,4.4vw,68px);font-weight:500;letter-spacing:-.055em;line-height:.9}
+.flock__w sup{font-size:.28em;font-weight:400;letter-spacing:0;margin-left:.15em}
+.flock__s{display:block;margin-top:8px;font-size:11px;letter-spacing:.5em;font-weight:500;color:rgba(255,255,255,.7)}
 .foot__col{grid-column:span 2}
-.foot__col:nth-of-type(2){grid-column:6/8}
 .foot__col h3{margin:0 0 14px;font-size:14px;font-weight:500}
 .foot__col a,.foot__col span{display:block;font-size:14px;color:rgba(255,255,255,.6);padding:4px 0;transition:color 200ms ease}
 @media (hover:hover) and (pointer:fine){.foot__col a:hover{color:#fff}}
-.foot__col--wide{grid-column:10/13}
-.foot__bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,7vw,100px);padding-top:20px;border-top:1px solid var(--dark-line);font-size:13px;color:rgba(255,255,255,.5)}
+.foot__col--wide{grid-column:span 3}
+.foot__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,7vw,100px);padding-top:20px;border-top:1px solid var(--dark-line);font-size:13px;color:rgba(255,255,255,.5)}
+.foot__tag{font-size:12px;letter-spacing:.32em;font-weight:500;color:#fff}
 
-/* ---------- Inner pages ---------- */
+/* Inner pages */
 .ph{padding:clamp(130px,14vw,200px) 0 clamp(48px,6vw,90px)}
 .ph__crumb{font-size:13px;color:var(--mute);margin-bottom:18px}
 .ph__crumb a{color:var(--ink)}
 .ph h1{margin:0;font-size:clamp(52px,9vw,150px);font-weight:400;letter-spacing:-.06em;line-height:.9}
-.ph h1.ph--md{font-size:clamp(40px,6.2vw,104px);line-height:.95;max-width:14ch}
-.ph__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);margin-top:clamp(30px,4vw,56px)}
-.ph__lead{grid-column:8/13;margin:0;color:var(--ink-2);text-indent:44px;font-size:17px}
+.ph__lead{grid-column:8/13;margin:clamp(30px,4vw,56px) 0 0;color:var(--ink-2);text-indent:44px;font-size:17px}
 .ph__sub{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);letter-spacing:0;line-height:1.1;margin:18px 0 0}
 
-/* filters */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(36px,4vw,56px)}
-.chip{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+/* Projects listing */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
 .chip:active{transform:scale(.97)}
 .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.chip:not(.is-on):hover{border-color:var(--ink)}}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,64px) var(--pad)}
-.pgrid .card:nth-child(3n+1){grid-column:1/-1}
-.pgrid .card:nth-child(3n+1) .media{aspect-ratio:16/8}
-.pgrid .card .media{aspect-ratio:4/3.2}
-.pgrid .card.is-hidden{display:none}
-.empty{display:none;grid-column:1/-1;background:var(--tile);padding:clamp(28px,4vw,56px);border-radius:2px}
-.empty.on{display:block}
-.empty p{margin:0 0 24px;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.035em;line-height:1.15;max-width:24ch}
-
-/* project detail */
-.pd-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:end}
-.pd-head__t{grid-column:1/8}
-.pd-head__t h1{font-size:clamp(46px,7.2vw,120px)}
-.ficha{grid-column:9/13;margin:0}
-.ficha div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.cat{padding-top:clamp(56px,7vw,100px)}
+.cat__h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,3vw,44px)}
+.cat__h h2{margin:0;font-weight:400;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.05em;line-height:1}
+.cat__h h2 small{font-size:14px;letter-spacing:0;color:var(--mute);margin-right:14px;vertical-align:middle}
+.cat__h a{font-size:14px;color:var(--mute)}
+.prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start;padding-bottom:clamp(48px,6vw,90px)}
+.prow > a.media{grid-column:1/8;aspect-ratio:16/10.5}
+.prow__b{grid-column:8/13}
+.prow__t{margin:0;font-weight:400;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.045em;line-height:1.02}
+.prow__k{margin:10px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.prow__h{margin:28px 0 12px;font-size:20px;letter-spacing:-.03em;line-height:1.2}
+.prow__b > p:not([class]){margin:0 0 24px;color:var(--ink-2)}
+.prow__b > p.rv:not(.prow__t):not(.prow__k):not(.prow__h){margin:0 0 24px;color:var(--ink-2)}
+.ficha{margin:0 0 28px}
+.ficha div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.ficha div:last-child{border-bottom:1px solid var(--line)}
 .ficha dt{color:var(--mute)}
 .ficha dd{margin:0}
+.empty{background:var(--tile);padding:clamp(28px,4vw,56px);margin-bottom:clamp(48px,6vw,90px)}
+.empty p{margin:0 0 24px;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.035em;line-height:1.15;max-width:26ch}
+
+/* Project detail */
+.pd-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:end}
+.pd-head__t{grid-column:1/8}
+.pd-head__t h1{font-size:clamp(44px,7vw,116px)}
+.pd-head .ficha{grid-column:9/13;margin:0}
 .cover{margin-top:clamp(40px,5vw,72px)}
-.cover .media{height:min(88vh,980px);aspect-ratio:auto}
+.cover .media{height:min(88vh,980px)}
 .pd-txt{padding:clamp(80px,10vw,150px) 0 clamp(60px,7vw,100px)}
-.pd-txt__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
-.pd-txt__grid .label{grid-column:1/4}
-.pd-txt__grid h2{grid-column:4/8;margin:0;font-size:clamp(30px,3vw,48px);font-weight:400;letter-spacing:-.045em;line-height:1.02}
+.pd-txt .label{grid-column:1/4}
+.pd-txt h2{grid-column:4/8;margin:0;font-size:clamp(30px,3vw,48px);font-weight:400;letter-spacing:-.045em;line-height:1.02}
 .pd-txt__body{grid-column:8/13}
-.pd-txt__body p{margin:0 0 18px;color:var(--ink-2);font-size:16px;line-height:1.6}
+.pd-txt__body p{margin:0 0 18px;color:var(--ink-2);line-height:1.6}
 .pd-txt__body p:first-child{text-indent:44px;color:var(--ink)}
 .quote{padding:clamp(60px,8vw,120px) 0;text-align:center}
 .quote .label{display:block;margin-bottom:28px;color:var(--mute);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .quote blockquote{margin:0 auto;max-width:22ch;font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.4vw,72px);line-height:1.04;letter-spacing:-.01em}
-.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding-bottom:clamp(60px,8vw,120px)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);padding-bottom:clamp(60px,8vw,120px)}
 .gal figure{margin:0}
 .gal figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
 .g-wide{grid-column:1/-1}.g-wide .media{aspect-ratio:16/8.4}
 .g-l{grid-column:1/7}.g-r{grid-column:7/13}
 .g-l .media,.g-r .media{aspect-ratio:4/5}
-.g-sq{grid-column:span 4}.g-sq .media{aspect-ratio:1/1}
 .g-half{grid-column:span 6}.g-half .media{aspect-ratio:1/1}
 .g-off{margin-top:clamp(60px,8vw,140px)}
-.g-mid{grid-column:3/11}.g-mid .media{aspect-ratio:auto}
-.g-mid .media img{height:auto}
-.lam{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,3vw,48px) var(--pad);padding-bottom:clamp(60px,8vw,120px)}
-.lam button{display:block;width:100%;text-align:left;cursor:zoom-in}
+.g-mid{grid-column:3/11}
+.zoom{display:block;width:100%;text-align:left;cursor:zoom-in}
+.lam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,48px) var(--pad);padding-bottom:clamp(60px,8vw,120px)}
 .lam .media{aspect-ratio:3/2}
-.lam .media img{object-fit:cover}
-.lam__cap{display:flex;justify-content:space-between;margin-top:12px;font-size:15px}
+.lam__cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
 .lam__cap span:last-child{color:var(--mute)}
-.obra{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding-bottom:clamp(60px,8vw,120px)}
+.obra{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);padding-bottom:clamp(60px,8vw,120px)}
 .obra__txt{grid-column:1/5}
 .obra__txt p{margin:16px 0 0;color:var(--ink-2)}
-.obra__imgs{grid-column:5/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
-.obra__imgs .media{aspect-ratio:9/15}
+.obra__imgs{grid-column:5/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad)}
 .obra__imgs figure{margin:0}
+.obra__imgs .media{aspect-ratio:9/15}
 .obra__imgs figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
 .next{display:block;border-top:1px solid var(--line);padding:clamp(48px,6vw,90px) 0}
-.next__in{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:end}
+.next__in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:end}
 .next__l{grid-column:1/9}
 .next__l small{display:block;font-size:13px;color:var(--mute);margin-bottom:14px}
-.next__l b{display:block;font-weight:400;font-size:clamp(40px,6vw,100px);letter-spacing:-.06em;line-height:.92;transition:transform 600ms var(--ease-out)}
+.next__l b{display:block;font-weight:400;font-size:clamp(38px,6vw,100px);letter-spacing:-.06em;line-height:.92;transition:transform 600ms var(--ease-out)}
 .next .media{grid-column:9/13;aspect-ratio:4/3}
 @media (hover:hover) and (pointer:fine){.next:hover .next__l b{transform:translateX(16px)}}
 
-/* services page */
-.sd{border-top:1px solid var(--line);padding:clamp(40px,5vw,72px) 0;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
+/* Services page */
+.sd{border-top:1px solid var(--line);padding:clamp(40px,5vw,72px) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .sd__n{grid-column:1/2;font-size:14px;color:var(--mute);padding-top:12px}
 .sd__b{grid-column:2/7}
-.sd__b h2{margin:0 0 18px;font-weight:400;font-size:clamp(34px,4vw,64px);letter-spacing:-.05em;line-height:1}
+.sd__b h2{margin:0 0 18px;font-weight:400;font-size:clamp(32px,3.8vw,60px);letter-spacing:-.05em;line-height:1}
 .sd__b p{margin:0 0 24px;color:var(--ink-2);max-width:46ch}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .tags li{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--tile);font-size:13px;font-weight:500}
-.sd .media{grid-column:8/13;aspect-ratio:4/3}
+.sd__ph{grid-column:8/13;aspect-ratio:4/3;background:var(--tile);display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+.sd__ph b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(64px,7vw,120px);line-height:.8;color:var(--tile-2)}
+.sd__ph span{font-size:13px;color:var(--mute)}
 .statement{padding:clamp(80px,10vw,160px) 0;text-align:center}
 .statement p{margin:0 auto 36px;font-family:var(--serif);font-style:italic;font-size:clamp(40px,6vw,104px);line-height:.98;letter-spacing:-.01em;max-width:15ch}
 
-/* studio page */
-.thinks{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad)}
-.think{background:var(--tile);padding:clamp(20px,2vw,30px);min-height:clamp(260px,24vw,360px);display:flex;flex-direction:column;justify-content:space-between}
-.think h3{margin:0;font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:baseline}
-.think h3 span{font-size:14px;color:var(--mute);letter-spacing:0}
-.think p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5}
+/* Team page */
+.team-img{aspect-ratio:16/8}
+.team-ph{aspect-ratio:16/7;background:var(--tile);display:grid;place-items:center;color:var(--mute);font-size:14px}
 
-/* contact */
-.ct{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding-bottom:clamp(80px,10vw,150px)}
+/* News */
+.news-empty{padding-bottom:clamp(80px,10vw,150px)}
+.news-empty__card{background:var(--tile);padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--pad);align-items:end}
+.news-empty__card p{grid-column:1/8;margin:0;font-size:clamp(28px,3.2vw,52px);letter-spacing:-.045em;line-height:1.05}
+.news-empty__card div{grid-column:9/13;justify-self:end}
+
+/* Contact */
+.ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);padding-bottom:clamp(80px,10vw,150px)}
 .ct__info{grid-column:1/6}
 .ct__info p{margin:0 0 36px;color:var(--ink-2);font-size:17px;max-width:38ch;text-indent:44px}
 .ct__dl{margin:0}
-.ct__dl div{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;gap:16px;font-size:15px}
+.ct__dl div{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;font-size:15px}
 .ct__dl dt{color:var(--mute)}
 .ct__dl dd{margin:0}
 .form{grid-column:7/13;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--pad)}
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
-.fld input,.fld select,.fld textarea{width:100%;min-width:0}
 .fld--full{grid-column:1/-1}
 .fld label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.fld input,.fld select,.fld textarea{font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;outline:none;transition:border-color 200ms ease;-webkit-appearance:none;appearance:none}
+.fld input,.fld select,.fld textarea{width:100%;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;outline:none;transition:border-color 200ms ease;-webkit-appearance:none;appearance:none}
 .fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230d0d0d' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 4px center}
 .fld textarea{min-height:120px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
-.fld .err{font-size:13px;color:#a33a2a;min-height:0}
+.fld .err{font-size:13px;color:#a33a2a}
 .form__foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.form__foot small{color:var(--mute);font-size:13px;max-width:36ch}
+.form__foot small{color:var(--mute);font-size:13px;max-width:38ch}
 .sent{grid-column:7/13;display:none;background:var(--tile);padding:clamp(28px,4vw,48px)}
 .sent.on{display:block}
 .sent h2{margin:0 0 12px;font-weight:400;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em}
@@ -409,63 +391,47 @@ section{position:relative}
 .lb.on{visibility:visible;opacity:1;transition:opacity 250ms ease}
 .lb img{max-height:86vh;width:auto;max-width:100%;transform:scale(.96);transition:transform 350ms var(--ease-out)}
 .lb.on img{transform:none}
-.lb__close{position:absolute;top:18px;right:var(--pad);height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;transition:transform 160ms var(--ease-out)}
-.lb__close:active{transform:scale(.97)}
+.lb__close{position:absolute;top:18px;right:var(--pad);height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500}
 .lb__cap{position:absolute;left:var(--pad);bottom:20px;color:rgba(255,255,255,.75);font-size:14px}
 
-/* ---------- Responsive ---------- */
-@media (max-width:1024px){
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .cta__card{grid-column:1/-1}
-  .cta__l{grid-column:1/-1}
-}
+/* Responsive */
 @media (max-width:760px){
-  .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.pair__a,.pair__b,
-  .w1,.w2,.w3,.step__n,.step__t,.step__d,.ph__lead,.pd-head__t,.ficha,.pd-txt__grid .label,.pd-txt__grid h2,.pd-txt__body,
-  .g-l,.g-r,.g-mid,.obra__txt,.obra__imgs,.next__l,.next .media,.sd__n,.sd__b,.sd .media,.ct__info,.form,.sent,.foot__brand,.foot__col,.foot__col--wide,.foot__col:nth-of-type(2){grid-column:1/-1}
+  .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.step__n,.step__t,.step__d,.ph__lead,
+  .pd-head__t,.pd-head .ficha,.pd-txt .label,.pd-txt h2,.pd-txt__body,.g-l,.g-r,.g-mid,.obra__txt,.obra__imgs,.next__l,.next .media,
+  .sd__n,.sd__b,.sd__ph,.ct__info,.form,.sent,.foot__brand,.prow > a.media,.prow__b,.ts__q,.news-empty__card p,.news-empty__card div{grid-column:1/-1}
   .intro__txt{text-indent:40px}
-  .spaces__title p{max-width:none}
-  .spaces__side .btn{float:none}
+  .spaces__title h2{white-space:normal}
+  .spaces__title p{margin-right:0}
   .w2{margin-top:0}
-  .pair__b{margin-top:8px}
-  .stats{gap:12px}
-  .stat span{font-size:13px}
-  .checker{grid-template-columns:repeat(2,1fr)}
-  .checker > .blank{display:none}
-  .checker > *{aspect-ratio:auto}
-  .checker .media{min-height:220px}
-  .checker .media__c{position:absolute;inset:0}
-  .tile{min-height:220px;gap:20px}
-  .tile p{font-size:14px}
-  .svc__a{grid-template-columns:36px 1fr 44px;row-gap:8px}
+  .stats{gap:12px}.stat span{font-size:13px}
+  .svc__a{grid-template-columns:36px minmax(0,1fr) 44px;row-gap:8px}
   .svc__d{grid-column:2/3;grid-row:2}
   .step{row-gap:10px}
-  .amb__list{grid-template-columns:repeat(2,1fr);row-gap:28px}
-  .cta__card{grid-template-columns:1fr;min-height:0}
-  .cta__card .media{aspect-ratio:4/3}
-  .cta__card > div:first-child p:last-child{margin-top:24px}
-  .foot__col{grid-column:span 6}
-  .foot__col:nth-of-type(2){grid-column:span 6}
-  .pgrid{grid-template-columns:1fr}
-  .pgrid .card:nth-child(3n+1) .media{aspect-ratio:4/3.2}
-  .ficha{margin-top:24px}
-  .ficha div{grid-template-columns:110px 1fr}
+  .amb__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .foot__col,.foot__col--wide{grid-column:span 6}
+  .foot__brand{margin-bottom:24px}
+  .pd-head .ficha{margin-top:24px}
+  .ficha div{grid-template-columns:110px minmax(0,1fr)}
   .cover .media{height:62vh}
-  .g-sq,.g-half{grid-column:span 6}
+  .g-half{grid-column:span 6}
   .g-off{margin-top:0}
   .lam{grid-template-columns:1fr}
-  .obra__imgs{grid-template-columns:repeat(3,1fr);gap:8px}
+  .obra__imgs{gap:8px}
   .obra__imgs figcaption{font-size:11px}
-  .thinks{grid-template-columns:1fr}
   .form{grid-template-columns:minmax(0,1fr)}
   .hero__row{flex-direction:column}
   .scroll{display:none}
   .next .media{margin-top:24px}
+  .news-empty__card div{justify-self:start}
+  .lockup{gap:.08em}
+  .lockup__sub{letter-spacing:.42em}
+  .cat__h{flex-direction:column;gap:6px}
+  .nav .lang{height:36px}.nav .lang button{height:28px;min-width:34px;padding:0 8px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .rv,.media,.media__c,.media img,.ch,.rule,.hero__img img,.mm__links a,.svc__t,.next__l b{transform:none!important;clip-path:none!important;transition-property:opacity!important;transition-duration:300ms!important}
-  .media,.media__c,.ch,.rule{opacity:1}
+  .rv,.media,.media__c,.media img,.ch,.rule,.hero__img img,.mm__links a,.svc__t,.next__l b,.lockup .mark{transform:none!important;clip-path:none!important;transition-property:opacity!important;transition-duration:300ms!important}
+  .media,.media__c,.ch,.rule,.lockup .mark{opacity:1}
   .marquee,.scroll i{animation:none}
   #app,#app.leaving,#app.entering{transform:none}
 }
@@ -473,456 +439,449 @@ section{position:relative}
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <div class="nav__in">
-    <a href="#/" class="brand" aria-label="S Studio Arquitectos — Inicio">
-      <span class="brand__mark"><svg viewBox="0 0 397 431" aria-hidden="true"><g fill="currentColor"><path d="M119 0A119 119 0 0 0 119 238Z"/><path d="M0 311H119V430A119 119 0 0 1 0 311Z"/><path d="M267 0A119 119 0 0 0 267 238Z"/><path d="M129 191A120 120 0 0 1 129 431Z"/><path d="M277 0A120 120 0 0 1 397 120H277Z"/><path d="M277 191A120 120 0 0 1 277 431Z"/></g></svg></span>
-      <span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span>
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#/" data-nav="home">Home</a>
-      <a href="#/studio" data-nav="studio">Studio</a>
-      <a href="#/proyectos" data-nav="proyectos">Proyectos</a>
-      <a href="#/servicios" data-nav="servicios">Servicios</a>
-      <a href="#/contacto" data-nav="contacto">Contacto</a>
-    </nav>
-    <a href="#/contacto" class="btn"><span class="btn__txt">Cuéntanos tu proyecto</span><span class="btn__ico"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11L11 3M4.5 3H11v6.5"/></svg></span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mm">Menú</button>
-  </div>
-</header>
-
-<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menú">
-  <div class="mm__top">
-    <a href="#/" class="brand"><span class="brand__mark"><svg viewBox="0 0 397 431" aria-hidden="true"><g fill="currentColor"><path d="M119 0A119 119 0 0 0 119 238Z"/><path d="M0 311H119V430A119 119 0 0 1 0 311Z"/><path d="M267 0A119 119 0 0 0 267 238Z"/><path d="M129 191A120 120 0 0 1 129 431Z"/><path d="M277 0A120 120 0 0 1 397 120H277Z"/><path d="M277 191A120 120 0 0 1 277 431Z"/></g></svg></span><span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span></a>
-    <button class="menu-btn" id="menuClose" style="display:inline-flex">Cerrar</button>
-  </div>
-  <nav class="mm__links">
-    <a href="#/" style="transition-delay:60ms"><small>01</small>Home</a>
-    <a href="#/studio" style="transition-delay:100ms"><small>02</small>Studio</a>
-    <a href="#/proyectos" style="transition-delay:140ms"><small>03</small>Proyectos</a>
-    <a href="#/servicios" style="transition-delay:180ms"><small>04</small>Servicios</a>
-    <a href="#/contacto" style="transition-delay:220ms"><small>05</small>Contacto</a>
-  </nav>
-  <div class="mm__foot"><a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a><span>Madrid</span></div>
-</div>
-
+<header class="nav" id="nav"><div class="nav__in" id="navIn"></div></header>
+<div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Menu"></div>
 <main id="app"></main>
-
-<div class="peek" id="peek" aria-hidden="true"><div class="peek__in"></div></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button class="lb__close" id="lbClose">Cerrar</button><img alt=""><span class="lb__cap"></span></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button class="lb__close" id="lbClose">Close</button><img alt=""><span class="lb__cap"></span></div>
 
 <script>
-(() => {
-const ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11L11 3M4.5 3H11v6.5"/></svg>';
-const MARK = '<svg viewBox="0 0 397 431" aria-hidden="true" style="width:22px"><g fill="currentColor"><path d="M119 0A119 119 0 0 0 119 238Z"/><path d="M0 311H119V430A119 119 0 0 1 0 311Z"/><path d="M267 0A119 119 0 0 0 267 238Z"/><path d="M129 191A120 120 0 0 1 129 431Z"/><path d="M277 0A120 120 0 0 1 397 120H277Z"/><path d="M277 191A120 120 0 0 1 277 431Z"/></g></svg>';
+{
+/* ================= i18n ================= */
+let LANG = 'en';
+try { const s = localStorage.getItem('ss-lang'); if (s === 'es' || s === 'en') LANG = s; } catch (e) {}
+const T = (en, es) => LANG === 'es' ? es : en;
+const L = (o) => (o && typeof o === 'object' && 'en' in o) ? o[LANG] : o;
+
+/* ================= Helpers ================= */
+const ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M4.5 3H11v6.5"/></svg>';
+const SS = '<svg viewBox="0 0 397 431" aria-hidden="true"><g fill="currentColor"><path d="M119 0A119 119 0 0 0 119 238Z"/><path d="M0 311H119V430A119 119 0 0 1 0 311Z"/><path d="M267 0A119 119 0 0 0 267 238Z"/><path d="M129 191A120 120 0 0 1 129 431Z"/><path d="M277 0A120 120 0 0 1 397 120H277Z"/><path d="M277 191A120 120 0 0 1 277 431Z"/></g></svg>';
+const MARK = `<span class="mark">${SS}</span>`;
 const img = (n) => `img/${n}.webp`;
 const btn = (href, txt, light) => `<a href="${href}" class="btn${light ? ' btn--light' : ''}"><span class="btn__txt">${txt}</span><span class="btn__ico">${ARROW}</span></a>`;
-const media = (n, alt, cls = '', d = 0, eager = false) => `<div class="media ${cls}" style="--d:${d}ms"><div class="media__c"><img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div></div>`;
+const media = (n, alt, cls = '', d = 0, eager = false, tag = 'div', attrs = '') => `<${tag} class="media ${cls}" style="--d:${d}ms" ${attrs}><div class="media__c"><img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div></${tag}>`;
 const chars = (t, d = 0) => [...t].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i};--d:${d}ms">${c}</span>`).join('');
+const pad = (n) => String(n).padStart(2, '0');
 
-/* ---------------- Content ---------------- */
+/* ================= Content ================= */
+const NAV = [
+  ['home', '#/', { en: 'Home', es: 'Home' }],
+  ['team', '#/team', { en: 'Team', es: 'Equipo' }],
+  ['projects', '#/projects', { en: 'Projects', es: 'Proyectos' }],
+  ['services', '#/services', { en: 'Services', es: 'Servicios' }],
+  ['news', '#/news', { en: 'News', es: 'Noticias' }],
+  ['testimonials', '#/testimonials', { en: 'Testimonials', es: 'Testimonios' }],
+  ['contact', '#/contact', { en: 'Contact', es: 'Contacto' }]
+];
+
+// Order requested by the client: Commercial & Retail, Residential, Hospitality, Workplace
 const CATS = {
-  'residencial': { name: 'Residencial', desc: 'Viviendas, reformas e interiorismo' },
-  'comercial-retail': { name: 'Comercial & Retail', desc: 'Locales comerciales, tiendas y showrooms' },
-  'workplace': { name: 'Workplace', desc: 'Oficinas y fit-out', lead: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' },
-  'hospitality': { name: 'Hospitality', desc: 'Hoteles, restauración y espacios de ocio', lead: 'Hoteles, restaurantes y espacios de ocio donde la arquitectura y el interiorismo dan forma a la hospitalidad.' }
+  'comercial-retail': { name: { en: 'Commercial & Retail', es: 'Comercial & Retail' }, desc: { en: 'Retail premises, shops and showrooms', es: 'Locales comerciales, tiendas y showrooms' } },
+  'residencial': { name: { en: 'Residential', es: 'Residencial' }, desc: { en: 'Homes, renovations and interiors', es: 'Viviendas, reformas e interiorismo' } },
+  'hospitality': { name: { en: 'Hospitality', es: 'Hospitality' }, desc: { en: 'Hotels, restaurants and leisure venues', es: 'Hoteles, restauración y espacios de ocio' }, lead: { en: 'Hotels, restaurants and leisure venues where architecture and interior design give shape to hospitality.', es: 'Hoteles, restaurantes y espacios de ocio donde la arquitectura y el interiorismo dan forma a la hospitalidad.' } },
+  'workplace': { name: { en: 'Workplace', es: 'Workplace' }, desc: { en: 'Offices and fit-out', es: 'Oficinas y fit-out' }, lead: { en: 'Office design and fit-out: efficient, flexible workspaces aligned with each company’s culture.', es: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' } }
 };
+const FICHA_L = [{ en: 'Project', es: 'Proyecto' }, { en: 'Typology', es: 'Tipología' }, { en: 'Sector', es: 'Sector' }, { en: 'Location', es: 'Ubicación' }, { en: 'Project type', es: 'Tipo de proyecto' }];
 
 const PROJECTS = [
   {
-    slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: 'RENOLIT ALKORPLAN', sub: 'Showroom corporativo', place: 'Madrid',
-    cover: 'renolit-showroom', card: 'renolit-showroom',
-    excerpt: 'Un espacio corporativo para la presentación de soluciones y materiales para piscinas, donde la arquitectura comercial se convierte en herramienta de comunicación.',
-    ficha: [['Proyecto', 'RENOLIT ALKORPLAN'], ['Tipología', 'Showroom corporativo'], ['Sector', 'Comercial & Retail'], ['Ubicación', 'Madrid, España'], ['Tipo de proyecto', 'Arquitectura comercial e interiorismo corporativo']],
-    h2: 'Identidad de marca, materialidad y experiencia.',
+    slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: { en: 'RENOLIT ALKORPLAN', es: 'RENOLIT ALKORPLAN' }, sub: { en: 'Corporate showroom', es: 'Showroom corporativo' }, place: 'Madrid',
+    cover: 'renolit-showroom',
+    excerpt: { en: 'A corporate space for presenting pool solutions and materials, where commercial architecture becomes a communication tool.', es: 'Un espacio corporativo para la presentación de soluciones y materiales para piscinas, donde la arquitectura comercial se convierte en herramienta de comunicación.' },
+    ficha: [['RENOLIT ALKORPLAN', 'RENOLIT ALKORPLAN'], ['Corporate showroom', 'Showroom corporativo'], ['Commercial & Retail', 'Comercial & Retail'], ['Madrid, Spain', 'Madrid, España'], ['Commercial architecture and corporate interior design', 'Arquitectura comercial e interiorismo corporativo']],
+    h2: { en: 'Brand identity, materiality and experience.', es: 'Identidad de marca, materialidad y experiencia.' },
     body: [
-      'El proyecto del showroom RENOLIT ALKORPLAN plantea la creación de un espacio corporativo dedicado a la presentación de soluciones y materiales para piscinas, integrando la identidad visual de la marca con un entorno funcional y contemporáneo.',
-      'La propuesta organiza los elementos expositivos y las zonas de atención al visitante mediante una composición de volúmenes sencillos, superficies claras y elementos gráficos corporativos.',
-      'El mostrador de recepción, los paneles expositivos y los soportes digitales configuran un espacio orientado a la experiencia del cliente y a la comunicación de producto.'
+      { en: 'The RENOLIT ALKORPLAN showroom project creates a corporate space dedicated to presenting pool solutions and materials, integrating the brand’s visual identity into a functional, contemporary setting.', es: 'El proyecto del showroom RENOLIT ALKORPLAN plantea la creación de un espacio corporativo dedicado a la presentación de soluciones y materiales para piscinas, integrando la identidad visual de la marca con un entorno funcional y contemporáneo.' },
+      { en: 'The proposal organises the display elements and visitor areas through a composition of simple volumes, light surfaces and corporate graphics.', es: 'La propuesta organiza los elementos expositivos y las zonas de atención al visitante mediante una composición de volúmenes sencillos, superficies claras y elementos gráficos corporativos.' },
+      { en: 'The reception desk, display panels and digital media shape a space focused on the customer experience and on communicating the product.', es: 'El mostrador de recepción, los paneles expositivos y los soportes digitales configuran un espacio orientado a la experiencia del cliente y a la comunicación de producto.' }
     ],
-    quote: 'Un espacio donde la arquitectura comercial se convierte en una herramienta de comunicación, conectando el producto, la marca y el visitante.',
+    quote: { en: 'A space where commercial architecture becomes a communication tool, connecting product, brand and visitor.', es: 'Un espacio donde la arquitectura comercial se convierte en una herramienta de comunicación, conectando el producto, la marca y el visitante.' },
     gallery: [
-      { k: 'g-wide', n: 'renolit-fachada', alt: 'Fachada del RENOLIT ALKORPLAN HUB con acceso ajardinado', cap: 'Fachada y acceso · RENOLIT ALKORPLAN HUB' },
-      { k: 'g-l', n: 'renolit-acceso', alt: 'Acceso principal al showroom con olivo y jardineras', cap: 'Acceso principal' },
-      { k: 'g-r g-off', n: 'renolit-jardin', alt: 'Franja ajardinada junto a la fachada', cap: 'Jardín de acceso' },
-      { k: 'g-wide', n: 'renolit-valores', alt: 'Recepción y muro de valores de marca', cap: 'Recepción y muro de valores' }
+      { k: 'g-wide', n: 'renolit-fachada', cap: { en: 'Façade and entrance · RENOLIT ALKORPLAN HUB', es: 'Fachada y acceso · RENOLIT ALKORPLAN HUB' } },
+      { k: 'g-l', n: 'renolit-acceso', cap: { en: 'Main entrance', es: 'Acceso principal' } },
+      { k: 'g-r g-off', n: 'renolit-jardin', cap: { en: 'Entrance garden', es: 'Jardín de acceso' } },
+      { k: 'g-wide', n: 'renolit-valores', cap: { en: 'Reception and values wall', es: 'Recepción y muro de valores' } }
     ],
     obra: true
   },
   {
-    slug: 'mediterranean-outdoor-living', cat: 'residencial', title: 'Mediterranean Outdoor Living', sub: 'Jardín y zona lounge', place: 'Ibiza',
-    cover: 'med-lounge', card: 'med-lounge',
-    excerpt: 'Espacios exteriores que se convierten en una extensión natural de la arquitectura: jardín y zona lounge con piedra natural, vegetación mediterránea e iluminación ambiental.',
-    ficha: [['Proyecto', 'Vivienda particular'], ['Tipología', 'Jardín y zona lounge'], ['Sector', 'Residencial'], ['Ubicación', 'Ibiza, España'], ['Tipo de proyecto', 'Arquitectura, interiorismo y paisajismo']],
-    h2: 'El exterior como extensión natural de la arquitectura.',
+    slug: 'mediterranean-outdoor-living', cat: 'residencial', title: { en: 'Mediterranean Outdoor Living', es: 'Mediterranean Outdoor Living' }, sub: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' }, place: 'Ibiza',
+    cover: 'med-lounge',
+    excerpt: { en: 'Outdoor spaces that become a natural extension of the architecture: a garden and lounge area with natural stone, Mediterranean planting and ambient lighting.', es: 'Espacios exteriores que se convierten en una extensión natural de la arquitectura: jardín y zona lounge con piedra natural, vegetación mediterránea e iluminación ambiental.' },
+    ficha: [['Private residence', 'Vivienda particular'], ['Garden and lounge area', 'Jardín y zona lounge'], ['Residential', 'Residencial'], ['Ibiza, Spain', 'Ibiza, España'], ['Architecture, interior design and landscaping', 'Arquitectura, interiorismo y paisajismo']],
+    h2: { en: 'The outdoors as a natural extension of the architecture.', es: 'El exterior como extensión natural de la arquitectura.' },
     body: [
-      'Diseñamos espacios exteriores que se convierten en una extensión natural de la arquitectura.',
-      'En este proyecto residencial hemos trabajado el diseño del jardín y la zona lounge, combinando piedra natural, vegetación mediterránea, mobiliario integrado e iluminación ambiental.',
-      'Una propuesta donde arquitectura, paisajismo e interiorismo se conectan para crear un espacio íntimo, sofisticado y pensado para disfrutar del estilo de vida mediterráneo.'
+      { en: 'We design outdoor spaces that become a natural extension of the architecture.', es: 'Diseñamos espacios exteriores que se convierten en una extensión natural de la arquitectura.' },
+      { en: 'In this residential project we designed the garden and lounge area, combining natural stone, Mediterranean planting, built-in furniture and ambient lighting.', es: 'En este proyecto residencial hemos trabajado el diseño del jardín y la zona lounge, combinando piedra natural, vegetación mediterránea, mobiliario integrado e iluminación ambiental.' },
+      { en: 'A proposal where architecture, landscape and interior design connect to create an intimate, sophisticated space designed for enjoying the Mediterranean way of life.', es: 'Una propuesta donde arquitectura, paisajismo e interiorismo se conectan para crear un espacio íntimo, sofisticado y pensado para disfrutar del estilo de vida mediterráneo.' }
     ],
-    quote: 'Arquitectura, paisajismo e interiorismo conectados para disfrutar del estilo de vida mediterráneo.',
+    quote: { en: 'Architecture, landscape and interior design connected to enjoy the Mediterranean way of life.', es: 'Arquitectura, paisajismo e interiorismo conectados para disfrutar del estilo de vida mediterráneo.' },
     gallery: [
-      { k: 'g-l', n: 'med-mural', alt: 'Porche con pieza circular de piedra iluminada', cap: 'Porche · pieza circular en piedra' },
-      { k: 'g-r g-off', n: 'med-ducha', alt: 'Ducha exterior con cerramiento de madera y vidrio', cap: 'Ducha exterior' },
-      { k: 'g-half', n: 'med-cerramiento', alt: 'Cerramiento de vidrio y lamas de madera junto a la piscina', cap: 'Cerramiento de vidrio y madera' },
-      { k: 'g-half', n: 'med-detalle', alt: 'Detalle de unión entre vidrio y madera', cap: 'Detalle constructivo' },
-      { k: 'g-sq', n: 'renolit-obra-1', alt: '', cap: '', skip: true },
-      { k: 'g-mid', n: 'med-anteproyecto', alt: 'Lámina del anteproyecto de paisajismo Jardín Lounge', cap: 'Anteproyecto de paisajismo · Jardín Lounge', zoom: true }
+      { k: 'g-l', n: 'med-mural', cap: { en: 'Porch · circular stone piece', es: 'Porche · pieza circular en piedra' } },
+      { k: 'g-r g-off', n: 'med-ducha', cap: { en: 'Outdoor shower', es: 'Ducha exterior' } },
+      { k: 'g-half', n: 'med-cerramiento', cap: { en: 'Glass and timber screen', es: 'Cerramiento de vidrio y madera' } },
+      { k: 'g-half', n: 'med-detalle', cap: { en: 'Construction detail', es: 'Detalle constructivo' } },
+      { k: 'g-mid', n: 'med-anteproyecto', cap: { en: 'Landscape preliminary design · Lounge Garden', es: 'Anteproyecto de paisajismo · Jardín Lounge' }, zoom: true }
     ]
   },
   {
-    slug: 'vivienda-unifamiliar-aravaca', cat: 'residencial', title: 'Vivienda unifamiliar en Aravaca', sub: 'Reforma integral, arquitectura e interiorismo', place: 'Aravaca, Madrid',
-    cover: 'aravaca-exterior', card: 'aravaca-exterior',
-    excerpt: 'Reforma integral de una vivienda unifamiliar en Aravaca: una casa más abierta, flexible y luminosa, donde arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.',
-    ficha: [['Proyecto', 'Vivienda particular'], ['Tipología', 'Vivienda unifamiliar'], ['Sector', 'Residencial'], ['Ubicación', 'Aravaca, Madrid'], ['Tipo de proyecto', 'Reforma integral, arquitectura e interiorismo']],
-    h2: 'Una casa más abierta, flexible y luminosa.',
+    slug: 'vivienda-unifamiliar-aravaca', cat: 'residencial', title: { en: 'Family home in Aravaca', es: 'Vivienda unifamiliar en Aravaca' }, sub: { en: 'Full renovation, architecture and interior design', es: 'Reforma integral, arquitectura e interiorismo' }, place: 'Aravaca, Madrid',
+    cover: 'aravaca-exterior',
+    excerpt: { en: 'Full renovation of a single-family home in Aravaca: a more open, flexible and luminous house, where architecture, interior design and landscape share a single language.', es: 'Reforma integral de una vivienda unifamiliar en Aravaca: una casa más abierta, flexible y luminosa, donde arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.' },
+    ficha: [['Private residence', 'Vivienda particular'], ['Single-family home', 'Vivienda unifamiliar'], ['Residential', 'Residencial'], ['Aravaca, Madrid', 'Aravaca, Madrid'], ['Full renovation, architecture and interior design', 'Reforma integral, arquitectura e interiorismo']],
+    h2: { en: 'A more open, flexible and luminous home.', es: 'Una casa más abierta, flexible y luminosa.' },
     body: [
-      'Este proyecto de reforma integral de una vivienda unifamiliar en Aravaca, Madrid, nace con el objetivo de transformar una arquitectura existente en un hogar contemporáneo, luminoso y conectado con su entorno, adaptado a las necesidades y al estilo de vida de la familia.',
-      'La intervención parte de una reorganización completa del programa funcional, repensando la distribución de los espacios para optimizar su uso, mejorar las circulaciones y generar una relación más fluida entre las distintas estancias.',
-      'Uno de los principales ejes del proyecto ha sido diluir los límites entre el interior y el exterior. Mediante la apertura de grandes huecos en fachada y la incorporación de cerramientos acristalados de suelo a techo, los espacios interiores se prolongan visual y funcionalmente hacia los porches y jardines. Esta nueva permeabilidad permite que la luz natural atraviese la vivienda y convierte las zonas exteriores en una extensión de los espacios habitables.',
-      'La actuación incorpora también patios ingleses estratégicamente integrados en la arquitectura, que permiten introducir luz natural y ventilación en la planta inferior. Gracias a esta solución, se ha conseguido ampliar el programa residencial, incorporando nuevos dormitorios y espacios de uso cotidiano en zonas anteriormente menos aprovechadas.',
-      'El proyecto de interiorismo acompaña esta transformación mediante una selección de materiales naturales, tonalidades cálidas y soluciones arquitectónicas que refuerzan la continuidad visual entre las estancias: piedra, madera y texturas suaves.'
+      { en: 'This full renovation of a single-family home in Aravaca, Madrid, set out to transform an existing building into a contemporary, light-filled home connected to its surroundings and adapted to the family’s needs and way of life.', es: 'Este proyecto de reforma integral de una vivienda unifamiliar en Aravaca, Madrid, nace con el objetivo de transformar una arquitectura existente en un hogar contemporáneo, luminoso y conectado con su entorno, adaptado a las necesidades y al estilo de vida de la familia.' },
+      { en: 'The intervention starts from a complete reorganisation of the brief, rethinking the layout to make better use of space, improve circulation and create a more fluid relationship between rooms.', es: 'La intervención parte de una reorganización completa del programa funcional, repensando la distribución de los espacios para optimizar su uso, mejorar las circulaciones y generar una relación más fluida entre las distintas estancias.' },
+      { en: 'One of the project’s main themes has been to blur the boundaries between inside and outside. Large new openings in the façade and floor-to-ceiling glazing extend the interiors visually and functionally towards the porches and gardens. This new permeability lets natural light flow through the house and turns the outdoor areas into an extension of the living spaces.', es: 'Uno de los principales ejes del proyecto ha sido diluir los límites entre el interior y el exterior. Mediante la apertura de grandes huecos en fachada y la incorporación de cerramientos acristalados de suelo a techo, los espacios interiores se prolongan visual y funcionalmente hacia los porches y jardines. Esta nueva permeabilidad permite que la luz natural atraviese la vivienda y convierte las zonas exteriores en una extensión de los espacios habitables.' },
+      { en: 'The project also incorporates sunken courtyards integrated into the architecture, bringing natural light and ventilation to the lower floor. This made it possible to expand the residential programme, adding new bedrooms and everyday spaces in previously underused areas.', es: 'La actuación incorpora también patios ingleses estratégicamente integrados en la arquitectura, que permiten introducir luz natural y ventilación en la planta inferior. Gracias a esta solución, se ha conseguido ampliar el programa residencial, incorporando nuevos dormitorios y espacios de uso cotidiano en zonas anteriormente menos aprovechadas.' },
+      { en: 'The interior design accompanies this transformation with natural materials, warm tones and architectural solutions that reinforce visual continuity between rooms: stone, wood and soft textures.', es: 'El proyecto de interiorismo acompaña esta transformación mediante una selección de materiales naturales, tonalidades cálidas y soluciones arquitectónicas que refuerzan la continuidad visual entre las estancias: piedra, madera y texturas suaves.' }
     ],
-    quote: 'Arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.',
+    quote: { en: 'Architecture, interior design and landscape share a single language.', es: 'Arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.' },
     laminas: [
-      ['aravaca-salon', 'Salón', 'Propuesta de interiorismo'],
-      ['aravaca-cocina', 'Cocina', 'Propuesta de interiorismo'],
-      ['aravaca-dormitorio', 'Dormitorio principal', 'Propuesta de interiorismo'],
-      ['aravaca-bano', 'Baño principal', 'Propuesta de interiorismo'],
-      ['aravaca-bodega', 'Bodega', 'Propuesta de interiorismo'],
-      ['aravaca-gym', 'Gym · Patio inglés', 'Propuesta de interiorismo']
+      ['aravaca-salon', { en: 'Living room', es: 'Salón' }], ['aravaca-cocina', { en: 'Kitchen', es: 'Cocina' }],
+      ['aravaca-dormitorio', { en: 'Main bedroom', es: 'Dormitorio principal' }], ['aravaca-bano', { en: 'Main bathroom', es: 'Baño principal' }],
+      ['aravaca-bodega', { en: 'Wine cellar', es: 'Bodega' }], ['aravaca-gym', { en: 'Gym · Sunken courtyard', es: 'Gym · Patio inglés' }]
     ]
   }
 ];
-PROJECTS[1].gallery = PROJECTS[1].gallery.filter(g => !g.skip);
 
-const TESTI = [
-  // Contenido de ejemplo: sustituir por testimonios reales de clientes (texto, nombre y proyecto).
-  { q: 'Aquí irá el testimonio real de un cliente: cómo vivió el proceso con el estudio y qué siente hoy al habitar su espacio.', who: 'Nombre del cliente', role: 'Vivienda unifamiliar en Aravaca', img: 'atm-salon', av: 'aravaca-exterior' },
-  { q: 'Aquí irá el testimonio de un segundo cliente: el acompañamiento, el cuidado del detalle y el resultado final.', who: 'Nombre del cliente', role: 'Mediterranean Outdoor Living · Ibiza', img: 'med-mural', av: 'med-lounge' },
-  { q: 'Aquí irá el testimonio de un cliente de empresa: cómo el espacio traslada su marca y funciona en el día a día.', who: 'Nombre y cargo', role: 'Showroom RENOLIT ALKORPLAN', img: 'renolit-showroom', av: 'renolit-fachada' }
-];
+// Five services in the client’s order. Final texts and reference photos pending from the client.
 const SERVICES = [
-  { t: 'Arquitectura', d: 'Obra nueva, rehabilitación y ampliaciones. Proyecto básico y de ejecución, licencias y dirección facultativa.', tags: ['Viviendas unifamiliares', 'Rehabilitación de edificios', 'Cambios de uso', 'Licencias y tramitación'], img: 'aravaca-exterior' },
-  { t: 'Interiorismo', d: 'Diseño interior residencial y corporativo: distribución, materiales, iluminación, mobiliario a medida y estilismo final.', tags: ['Interiorismo residencial', 'Interiorismo corporativo', 'Mobiliario a medida', 'Iluminación'], img: 'atm-salon' },
-  { t: 'Reformas integrales', d: 'Reformas de viviendas y locales con un único interlocutor, presupuesto cerrado y planificación de plazos.', tags: ['Reforma de viviendas', 'Cocinas y baños', 'Instalaciones', 'Coordinación de oficios'], img: 'atm-bano' },
-  { t: 'Arquitectura comercial', d: 'Locales comerciales, tiendas y showrooms que trasladan la identidad de marca al espacio físico.', tags: ['Locales comerciales', 'Tiendas y retail', 'Showrooms corporativos', 'Implantación de marca'], img: 'renolit-showroom' },
-  { t: 'Workplace & fit-out', d: 'Diseño y adecuación de oficinas llave en mano, desde el space planning hasta la entrega.', tags: ['Space planning', 'Fit-out de oficinas', 'Espacios flexibles', 'Imagen corporativa'], img: 'renolit-valores' },
-  { t: 'Gestión integral', d: 'Project management de principio a fin: presupuestos, contratación, control de costes, calidad y plazos.', tags: ['Project management', 'Dirección de obra', 'Control de costes', 'Entrega llave en mano'], img: 'atm-barra' }
-];
-const THINK = [
-  ['Escuchar', 'Cada encargo empieza por entender a quien lo habita o lo usa: sus rutinas, su marca, su negocio. El programa se construye antes que la forma.'],
-  ['Depurar', 'Volúmenes sencillos, materiales honestos y luz natural. Eliminamos lo accesorio para que el espacio gane claridad y permanencia.'],
-  ['Construir', 'Un proyecto solo está terminado cuando está bien construido. Acompañamos la obra con rigor técnico, control de costes y atención al detalle.']
-];
-const STEPS = [
-  ['Encuentro y estudio previo', 'Visita, toma de datos, necesidades y viabilidad.'],
-  ['Anteproyecto', 'Concepto, distribución, materiales y estimación económica.'],
-  ['Proyecto y licencias', 'Documentación técnica, tramitación y presupuestos de obra.'],
-  ['Dirección y gestión de obra', 'Coordinación de oficios, plazos, calidad y entrega.']
+  { t: { en: 'Architecture', es: 'Arquitectura' }, d: { en: 'New builds, refurbishments and extensions. Basic and execution projects, permits and site supervision.', es: 'Obra nueva, rehabilitación y ampliaciones. Proyecto básico y de ejecución, licencias y dirección facultativa.' }, tags: [['Single-family homes', 'Viviendas unifamiliares'], ['Building refurbishment', 'Rehabilitación de edificios'], ['Change of use', 'Cambios de uso'], ['Permits and licensing', 'Licencias y tramitación']] },
+  { t: { en: 'Interior Design', es: 'Interiorismo' }, d: { en: 'Residential and corporate interiors: layout, materials, lighting, bespoke furniture and final styling.', es: 'Diseño interior residencial y corporativo: distribución, materiales, iluminación, mobiliario a medida y estilismo final.' }, tags: [['Residential interiors', 'Interiorismo residencial'], ['Corporate interiors', 'Interiorismo corporativo'], ['Bespoke furniture', 'Mobiliario a medida'], ['Lighting', 'Iluminación']] },
+  { t: { en: 'Landscape & Outdoor Design', es: 'Paisajismo y diseño exterior' }, d: { en: 'Gardens, terraces and outdoor living areas designed as a natural extension of the architecture.', es: 'Jardines, terrazas y zonas de estar exteriores diseñados como una extensión natural de la arquitectura.' }, tags: [['Gardens', 'Jardines'], ['Terraces and lounges', 'Terrazas y zonas lounge'], ['Outdoor lighting', 'Iluminación exterior'], ['Mediterranean planting', 'Vegetación mediterránea']] },
+  { t: { en: 'Events & Ephemeral Architecture', es: 'Eventos y arquitectura efímera' }, d: { en: 'Temporary spaces, stands and installations that turn a brand or a celebration into an experience.', es: 'Espacios temporales, stands e instalaciones que convierten una marca o una celebración en una experiencia.' }, tags: [['Stands and showrooms', 'Stands y showrooms'], ['Events', 'Eventos'], ['Installations', 'Instalaciones'], ['Brand experience', 'Experiencia de marca']] },
+  { t: { en: 'Renovations & Integrated Project Management', es: 'Reformas y gestión integral de proyectos' }, d: { en: 'Home and commercial renovations with a single point of contact: budgets, contracting, cost control, quality, timelines and turnkey delivery.', es: 'Reformas de viviendas y locales con un único interlocutor: presupuestos, contratación, control de costes, calidad, plazos y entrega llave en mano.' }, tags: [['Home renovations', 'Reforma de viviendas'], ['Kitchens and bathrooms', 'Cocinas y baños'], ['Project management', 'Project management'], ['Turnkey delivery', 'Entrega llave en mano']] }
 ];
 
-/* ---------------- Shared blocks ---------------- */
+const STEPS = [
+  [{ en: 'Initial meeting and preliminary study', es: 'Encuentro y estudio previo' }, { en: 'Site visit, survey, needs and feasibility.', es: 'Visita, toma de datos, necesidades y viabilidad.' }],
+  [{ en: 'Preliminary design', es: 'Anteproyecto' }, { en: 'Concept, layout, materials and cost estimate.', es: 'Concepto, distribución, materiales y estimación económica.' }],
+  [{ en: 'Project and permits', es: 'Proyecto y licencias' }, { en: 'Technical documentation, permitting and construction budgets.', es: 'Documentación técnica, tramitación y presupuestos de obra.' }],
+  [{ en: 'Construction management', es: 'Dirección y gestión de obra' }, { en: 'Trade coordination, timelines, quality and handover.', es: 'Coordinación de oficios, plazos, calidad y entrega.' }]
+];
+
+// Sample content: replace with real client testimonials (quote, name and project).
+const TESTI = [
+  { q: { en: 'This is where a real client testimonial will go: how they experienced the process with the studio and how it feels to live in their space today.', es: 'Aquí irá el testimonio real de un cliente: cómo vivió el proceso con el estudio y qué siente hoy al habitar su espacio.' }, who: { en: 'Client name', es: 'Nombre del cliente' }, role: { en: 'Family home in Aravaca', es: 'Vivienda unifamiliar en Aravaca' } },
+  { q: { en: 'This is where a second testimonial will go: the support, the care for detail and the final result.', es: 'Aquí irá el testimonio de un segundo cliente: el acompañamiento, el cuidado del detalle y el resultado final.' }, who: { en: 'Client name', es: 'Nombre del cliente' }, role: { en: 'Mediterranean Outdoor Living · Ibiza', es: 'Mediterranean Outdoor Living · Ibiza' } },
+  { q: { en: 'This is where a business client testimonial will go: how the space conveys their brand and works day to day.', es: 'Aquí irá el testimonio de un cliente de empresa: cómo el espacio traslada su marca y funciona en el día a día.' }, who: { en: 'Name and position', es: 'Nombre y cargo' }, role: { en: 'RENOLIT ALKORPLAN showroom', es: 'Showroom RENOLIT ALKORPLAN' } }
+];
+
+const HAS_MATERIALS = false; // set to true once img/studio-materiales.webp is added
+const catOrder = Object.keys(CATS);
+const byCat = (k) => PROJECTS.filter(p => p.cat === k);
+
+/* ================= Shared blocks ================= */
+const langHTML = () => `<div class="lang" role="group" aria-label="${T('Language', 'Idioma')}"><button data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button><button data-lang="es" aria-pressed="${LANG === 'es'}" lang="es">ES</button></div>`;
+const navHTML = (key) => `
+  <a href="#/" class="brand" aria-label="S Studio Arquitectos — Home">${MARK}<span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span></a>
+  <nav class="nav__links" aria-label="${T('Main', 'Principal')}">${NAV.map(n => `<a href="${n[1]}" class="${n[0] === key ? 'is-on' : ''}">${L(n[2])}</a>`).join('')}</nav>
+  <div class="nav__end">${langHTML()}<button class="menu-btn" data-menu aria-expanded="false" aria-controls="mm">${T('Menu', 'Menú')}</button></div>`;
+const mmHTML = () => `
+  <div class="mm__top"><a href="#/" class="brand">${MARK}<span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span></a><button class="menu-btn" data-close style="display:inline-flex">${T('Close', 'Cerrar')}</button></div>
+  <nav class="mm__links">${NAV.map((n, i) => `<a href="${n[1]}" style="transition-delay:${60 + i * 40}ms"><small>${pad(i + 1)}</small>${L(n[2])}</a>`).join('')}</nav>
+  <div class="mm__foot">${langHTML()}<a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a></div>`;
+
+const fichaHTML = (p, delay = 0) => `<dl class="ficha">${p.ficha.map((f, j) => `<div class="rv" style="--d:${delay + j * 50}ms"><dt>${L(FICHA_L[j])}</dt><dd>${T(f[0], f[1])}</dd></div>`).join('')}</dl>`;
+
 const card = (p, cls = '', d = 0) => `
-  <a href="#/proyectos/${p.slug}" class="card ${cls}" data-cat="${p.cat}">
-    ${media(p.card, p.title + ' — ' + p.sub, '', d)}
-    <div class="card__meta rv" style="--d:${d + 120}ms"><span>${p.title}<span class="card__tag">${CATS[p.cat].name} · ${p.sub}</span></span><span>${p.place}</span></div>
+  <a href="#/projects/${p.slug}" class="card ${cls}">
+    ${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', d)}
+    <div class="card__meta rv" style="--d:${d + 120}ms"><span>${L(p.title)}<span class="card__tag">${L(CATS[p.cat].name)} · ${L(p.sub)}</span></span><span>${p.place}</span></div>
   </a>`;
 
 const stepsBlock = () => `
   <section class="proc"><div class="wrap">
-    <div class="head"><span class="label rv">(Proceso)</span><div class="head__side"><p class="rv" style="--d:80ms">Un método claro, sin sorpresas. Cada fase se cierra antes de abrir la siguiente, para que diseño, presupuesto y obra avancen de la mano.</p></div></div>
-    <ol class="steps">
-      ${STEPS.map((s, i) => `<li class="step"><span class="rule" style="--d:${i * 60}ms"></span><span class="step__n rv" style="--d:${i * 60}ms">0${i + 1}</span><h3 class="step__t rv" style="--d:${i * 60 + 60}ms">${s[0]}</h3><p class="step__d rv" style="--d:${i * 60 + 120}ms">${s[1]}</p></li>`).join('')}
-    </ol>
+    <div class="head"><span class="label rv">(${T('Process', 'Proceso')})</span></div>
+    <ol class="steps">${STEPS.map((s, i) => `<li class="step"><span class="rule" style="--d:${i * 60}ms"></span><span class="step__n rv" style="--d:${i * 60}ms">${pad(i + 1)}</span><h3 class="step__t rv" style="--d:${i * 60 + 60}ms">${L(s[0])}</h3><p class="step__d rv" style="--d:${i * 60 + 120}ms">${L(s[1])}</p></li>`).join('')}</ol>
   </div></section>`;
 
-const testiBlock = () => `
-  <section class="testi" aria-roledescription="carrusel" aria-label="Testimonios"><div class="wrap">
-    <div class="head"><span class="label rv">(Testimonios)</span><div class="head__side"><p class="rv" style="--d:80ms">Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.</p></div></div>
-    <div class="ts" id="ts" tabindex="0">
-      ${TESTI.map((t, i) => `<figure class="ts__s" role="group" aria-roledescription="testimonio" aria-label="${i + 1} de ${TESTI.length}" style="margin:0">
-        ${media(t.img, t.role, '', 0)}
-        <div class="ts__b">
-          <blockquote class="ts__q rv" style="--d:120ms">“${t.q}”</blockquote>
-          <figcaption class="ts__who rv" style="--d:200ms"><span class="ts__av"><img src="${img(t.av)}" alt="" loading="lazy" decoding="async"></span><span><b>${t.who}</b><span>${t.role}</span></span></figcaption>
-        </div>
+const testiBlock = (withHead = true) => `
+  <section class="testi" aria-roledescription="${T('carousel', 'carrusel')}" aria-label="${T('Testimonials', 'Testimonios')}"><div class="wrap">
+    ${withHead ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div></div>` : ''}
+    <div class="ts" id="ts" tabindex="0">${TESTI.map((t, i) => `
+      <figure class="ts__s" role="group" aria-roledescription="${T('testimonial', 'testimonio')}" aria-label="${i + 1} / ${TESTI.length}">
+        <blockquote class="ts__q rv" style="--d:100ms">“${L(t.q)}”</blockquote>
+        <figcaption class="ts__who rv" style="--d:180ms">${MARK}<span><b>${L(t.who)}</b><span>${L(t.role)}</span></span></figcaption>
       </figure>`).join('')}
     </div>
     <div class="ts__nav rv">
-      <span class="ts__ctr" aria-live="polite"><b id="tsN">01</b> / 0${TESTI.length}</span>
+      <span class="ts__ctr" aria-live="polite"><b id="tsN">01</b> / ${pad(TESTI.length)}</span>
       <div class="ts__btns">
-        <button class="ts__btn" id="tsPrev" aria-label="Testimonio anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
-        <button class="ts__btn" id="tsNext" aria-label="Testimonio siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
+        <button class="ts__btn" id="tsPrev" aria-label="${T('Previous testimonial', 'Testimonio anterior')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button class="ts__btn" id="tsNext" aria-label="${T('Next testimonial', 'Testimonio siguiente')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
       </div>
     </div>
-    <p class="ts__note">Contenido de ejemplo — pendiente de los testimonios reales de clientes.</p>
+    <p class="note">${T('Sample content — real client testimonials pending.', 'Contenido de ejemplo — pendiente de los testimonios reales de clientes.')}</p>
   </div></section>`;
 
 const ctaFoot = () => `
   <section class="dark">
-    <div class="cta"><div class="wrap cta__grid">
-      <div class="cta__l">
-        <h2 class="rv">¿Quieres que tu espacio se sienta<br><span class="it">preciso y atemporal?</span></h2>
-        <div class="rv" style="--d:100ms">${btn('#/contacto', 'Hablemos de tu espacio', true)}</div>
-      </div>
-      <div class="cta__card rv" style="--d:120ms">
-        <div><p>Arquitectura que se piensa<br>desde el detalle.</p><p style="color:rgba(255,255,255,.6)">Del primer boceto a la<br>entrega de llaves.</p></div>
-        ${media('atm-bano-patio', 'Baño con patio interior y lavabos de piedra', '', 200)}
-      </div>
+    <div class="cta"><div class="wrap cta__in">
+      <h2 class="rv">${T('Let’s talk about<br><span class="it">your project.</span>', 'Hablemos de<br><span class="it">tu proyecto.</span>')}</h2>
+      <div class="rv" style="--d:120ms">${btn('#/contact', T('Contact', 'Contacto'), true)}</div>
     </div></div>
     <footer class="foot"><div class="wrap">
-      <div class="foot__grid">
-        <div class="foot__brand">
-          <div class="wm"><span class="brand__mark">${MARK}</span>S Studio<sup style="font-size:.3em;font-weight:400;letter-spacing:0">®</sup></div>
-          <p>Arquitectura que se piensa desde el detalle. Estudio de arquitectura, interiorismo y gestión integral de proyectos en Madrid.</p>
-        </div>
-        <div class="foot__col"><h3>Navegación</h3><a href="#/">Home</a><a href="#/studio">Studio</a><a href="#/proyectos">Proyectos</a><a href="#/servicios">Servicios</a><a href="#/contacto">Contacto</a></div>
-        <div class="foot__col"><h3>Proyectos</h3>${Object.entries(CATS).map(([k, c]) => `<a href="#/proyectos/categoria/${k}">${c.name}</a>`).join('')}</div>
-        <div class="foot__col foot__col--wide"><h3>Contacto</h3><a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a><span>Asura 77, Madrid</span></div>
+      <div class="g12">
+        <div class="foot__brand"><div class="flock">${MARK}<div><div class="flock__w">S Studio<sup>®</sup></div><span class="flock__s">ARQUITECTOS</span></div></div></div>
+        <div class="foot__col"><h3>${T('Navigation', 'Navegación')}</h3>${NAV.map(n => `<a href="${n[1]}">${L(n[2])}</a>`).join('')}</div>
+        <div class="foot__col"><h3>${T('Projects', 'Proyectos')}</h3>${catOrder.map(k => `<a href="#/projects/category/${k}">${L(CATS[k].name)}</a>`).join('')}</div>
+        <div class="foot__col foot__col--wide"><h3>${T('Contact', 'Contacto')}</h3><a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a><span>Asura 77, Madrid</span></div>
       </div>
-      <div class="foot__bar"><span>© 2026 S Studio Arquitectos. Todos los derechos reservados.</span><span>Arquitectura · Interiorismo · Reformas · Fit-out · Madrid</span></div>
+      <div class="foot__bar"><span>© 2026 S Studio Arquitectos. ${T('All rights reserved.', 'Todos los derechos reservados.')}</span><span class="foot__tag">ARCHITECTURE · DESIGN · EXPERIENCES</span></div>
     </div></footer>
   </section>`;
 
-/* ---------------- Views ---------------- */
+/* ================= Views ================= */
 const vHome = () => `
   <section class="hero" id="hero">
-    <div class="hero__img"><img src="${img('hero')}" alt="Dormitorio con cabecero tapizado, luz natural y vistas al mar" fetchpriority="high"></div>
+    <div class="hero__img"><img src="${img('hero')}" alt="${T('Empty room with natural light on a lime-plaster wall and a large window', 'Estancia vacía con luz natural sobre un muro de cal y un gran ventanal')}" fetchpriority="high"></div>
     <div class="hero__in">
       <div class="hero__row">
         <div>
-          <p class="hero__kicker rv">Estudio de arquitectura · Madrid</p>
-          <h1 class="rv" style="--d:120ms">Arquitectura, interiorismo y <span class="it">gestión integral</span> de proyectos.</h1>
+          <p class="hero__kicker rv">${T('Architecture studio · Madrid', 'Estudio de arquitectura · Madrid')}</p>
+          <h1 class="rv" style="--d:120ms">${T('Designing spaces. <span class="it">Creating experiences.</span>', 'Diseñando espacios. <span class="it">Creando experiencias.</span>')}</h1>
         </div>
         <a href="#intro" class="scroll rv" style="--d:240ms" data-scroll><span>Scroll</span><span>Down</span><i></i></a>
       </div>
-      <div class="wordmark" aria-hidden="true"><span class="line">${chars('S Studio', 250)}</span><sup class="rv" style="--d:700ms">®</sup></div>
+      <div class="lockup" id="lockup" role="img" aria-label="S Studio Arquitectos">${MARK}<div class="lockup__txt"><div class="lockup__word"><span class="line">${chars('S Studio', 250)}</span><sup class="rv" style="--d:700ms">®</sup></div><span class="lockup__sub rv" style="--d:650ms">ARQUITECTOS</span></div></div>
     </div>
   </section>
 
-  <section class="intro" id="intro"><div class="wrap intro__grid">
-    <span class="label rv">(El estudio)</span>
-    <p class="intro__txt words">Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.</p>
+  <section class="intro" id="intro"><div class="wrap g12">
+    <span class="label rv">(${T('The studio', 'El estudio')})</span>
+    <p class="intro__txt words">${T('We design residential, commercial and workplace spaces with one clear idea: that architecture should solve, communicate and endure.', 'Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.')}</p>
   </div></section>
 
   <section class="spaces"><div class="wrap">
-    <div class="spaces__grid">
+    <div class="g12 spaces__grid">
       <div class="spaces__title">
-        <h2 aria-label="Espacios"><span class="line" data-split>${chars('Espacios')}</span></h2>
-        <p><span class="rv" style="--d:300ms">pensados de la primera<br>idea a la entrega de llaves</span></p>
+        <h2 aria-label="${T('Spaces', 'Espacios')}"><span class="line" data-split>${chars(T('Spaces', 'Espacios'))}</span></h2>
+        <p class="rv" style="--d:300ms">${T('conceived from the first idea to the handover of keys', 'pensados de la primera idea a la entrega de llaves')}</p>
       </div>
       <div class="spaces__side">
-        <p class="rv">S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.</p>
-        <div class="rv" style="--d:100ms">${btn('#/studio', 'Conocer el estudio')}</div>
+        <p class="rv">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p>
+        <div class="rv" style="--d:100ms">${btn('#/team', T('Meet the studio', 'Conocer el estudio'))}</div>
       </div>
     </div>
-    <div class="pair">
-      <div class="pair__a">${media('atm-comedor', 'Comedor con mesa de madera maciza y cortinas de lino', '', 0)}</div>
-      <div class="pair__b">
-        ${media('atm-salon', 'Salón con sofá de lino y mesa de centro de madera', '', 120)}
-        <div class="stats">
-          <div class="stat rv" style="--d:100ms"><b>04</b><span>Ámbitos de trabajo</span></div>
-          <div class="stat rv" style="--d:180ms"><b>06</b><span>Servicios integrados</span></div>
-          <div class="stat rv" style="--d:260ms"><b>01</b><span>Único interlocutor</span></div>
-        </div>
-      </div>
+    <div class="stats">
+      <div class="stat rv"><b>04</b><span>${T('Sectors', 'Ámbitos de trabajo')}</span></div>
+      <div class="stat rv" style="--d:80ms"><b>05</b><span>${T('Integrated services', 'Servicios integrados')}</span></div>
+      <div class="stat rv" style="--d:160ms"><b>01</b><span>${T('Single point of contact', 'Único interlocutor')}</span></div>
     </div>
   </div></section>
 
   <section class="work"><div class="wrap">
     <div class="head">
-      <span class="label rv">(Proyectos seleccionados)</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">Arquitectura residencial, comercial, de oficinas y hospitality. Cada proyecto parte de una escucha atenta y termina en el detalle construido.</p><a href="#/proyectos" class="link rv" style="--d:140ms">Ver todos los proyectos</a></div>
+      <span class="label rv">(${T('Selected projects', 'Proyectos seleccionados')})</span>
+      <div class="head__side"><p class="rv" style="--d:80ms">${T('Residential, commercial, workplace and hospitality architecture. Every project begins with attentive listening and ends in the built detail.', 'Arquitectura residencial, comercial, de oficinas y hospitality. Cada proyecto parte de una escucha atenta y termina en el detalle construido.')}</p><a href="#/projects" class="link rv" style="--d:140ms">${T('View all projects', 'Ver todos los proyectos')}</a></div>
     </div>
-    <div class="wgrid">
-      ${card(PROJECTS[0], 'w1')}
-      ${card(PROJECTS[1], 'w2', 120)}
-      ${card(PROJECTS[2], 'w3')}
-    </div>
-  </div></section>
-
-  <section class="feat"><div class="wrap">
-    <div class="head">
-      <span class="label rv">(Cómo pensamos)</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">Entendemos cada proyecto como un todo: el espacio, los materiales, la luz, el mobiliario y la obra. Esa visión completa nos permite ofrecer un único interlocutor desde la idea hasta la entrega.</p></div>
-    </div>
-    <div class="checker">
-      ${media('atm-hornacinas', 'Banco corrido con hornacinas iluminadas y cerámica', '', 0)}
-      <div class="tile rv" style="--d:80ms"><div class="tile__top">${THINK[0][0]}<span>01</span></div><p>${THINK[0][1]}</p></div>
-      <div class="blank"></div>
-      ${media('atm-barra', 'Barra de microcemento con taburetes de madera', '', 160)}
-      <div class="tile rv"><div class="tile__top">${THINK[1][0]}<span>02</span></div><p>${THINK[1][1]}</p></div>
-      ${media('atm-bano', 'Baño con lavabos de piedra y espejos redondos', '', 80)}
-      <div class="blank"></div>
-      <div class="tile rv" style="--d:160ms"><div class="tile__top">${THINK[2][0]}<span>03</span></div><p>${THINK[2][1]}</p></div>
-    </div>
+    <div class="wgrid">${card(PROJECTS[0], 'w1')}${card(PROJECTS[1], 'w2', 120)}${card(PROJECTS[2], 'w3')}</div>
   </div></section>
 
   <section class="dark svc"><div class="wrap">
     <div class="head">
-      <span class="label rv">(Servicios)</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">Del primer boceto a la entrega de llaves. Arquitectura, interiorismo, reformas y fit-out en Madrid con gestión integral: un único equipo responsable del diseño y de la obra.</p>${'<a href="#/servicios" class="link rv" style="--d:140ms">Ver servicios</a>'}</div>
+      <span class="label rv">(${T('Services', 'Servicios')})</span>
+      <div class="head__side"><p class="rv" style="--d:80ms">${T('From the first sketch to the handover of keys. Architecture, interiors, landscape, events and renovations with integrated management: one team responsible for design and construction.', 'Del primer boceto a la entrega de llaves. Arquitectura, interiorismo, paisajismo, eventos y reformas con gestión integral: un único equipo responsable del diseño y de la obra.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
     </div>
-    <ul class="svc__list" id="svcList">
-      ${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/servicios" class="svc__a" data-peek="${s.img}"><span class="svc__n rv">0${i + 1}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${s.t}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${s.d}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}
-    </ul>
+    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.d)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
   </div></section>
 
   ${stepsBlock()}
 
   <section class="amb">
-    <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(Ámbitos de trabajo)</span><div class="head__side"><p class="rv" style="--d:80ms">Viviendas, locales comerciales, oficinas y espacios de hospitality. Cuatro escalas, un mismo método.</p></div></div></div>
-    <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${Object.entries(CATS).map(([k, c]) => `<a href="#/proyectos/categoria/${k}" tabindex="-1"><span class="mq__t">${c.name}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
-    <div class="wrap"><div class="amb__list">${Object.entries(CATS).map(([k, c], i) => `<a href="#/proyectos/categoria/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>0${i + 1}</small><b>${c.name}</b><span>${c.desc}</span></a>`).join('')}</div></div>
+    <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(${T('Sectors', 'Ámbitos de trabajo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Retail spaces, homes, hospitality venues and offices. Four scales, one method.', 'Locales comerciales, viviendas, hospitality y oficinas. Cuatro escalas, un mismo método.')}</p></div></div></div>
+    <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${catOrder.map(k => `<a href="#/projects/category/${k}" tabindex="-1"><span class="mq__t">${L(CATS[k].name)}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
+    <div class="wrap"><div class="amb__list">${catOrder.map((k, i) => `<a href="#/projects/category/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>${pad(i + 1)}</small><b>${L(CATS[k].name)}</b><span>${L(CATS[k].desc)}</span></a>`).join('')}</div></div>
   </section>
 
   ${testiBlock()}
-
   ${ctaFoot()}`;
 
-const vStudio = () => `
+const vTeam = () => `
   <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">(Studio)</div>
-    <h1 class="ph--md rv" style="--d:60ms">Una arquitectura precisa, serena y pensada para <span class="it">durar.</span></h1>
-    <div class="ph__grid"><p class="ph__lead rv" style="--d:140ms">S Studio Arquitectos es un estudio especializado en arquitectura, interiorismo y gestión integral de proyectos. Trabajamos para particulares, marcas y empresas en proyectos residenciales, comerciales, de oficinas y hospitality.</p></div>
+    <div class="ph__crumb rv">(${T('Team', 'Equipo')})</div>
+    <h1 class="rv" style="--d:60ms">${T('Team', 'Equipo')}</h1>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('S Studio Arquitectos is a studio specialising in architecture, interior design and integrated project management. We work for private clients, brands and companies on residential, commercial, workplace and hospitality projects.', 'S Studio Arquitectos es un estudio especializado en arquitectura, interiorismo y gestión integral de proyectos. Trabajamos para particulares, marcas y empresas en proyectos residenciales, comerciales, de oficinas y hospitality.')}</p></div>
   </div></section>
-  <div class="wrap">${media('atm-hornacinas', 'Banco corrido con hornacinas iluminadas', '', 0, true).replace('class="media ', 'style="aspect-ratio:16/8" class="media ')}</div>
-  <section class="pd-txt"><div class="wrap pd-txt__grid">
-    <span class="label rv">(Visión)</span>
-    <h2 class="rv" style="--d:60ms">Un único interlocutor, de la idea a la entrega.</h2>
-    <div class="pd-txt__body"><p class="rv" style="--d:120ms">Entendemos cada proyecto como un todo: el espacio, los materiales, la luz, el mobiliario y la obra. Esa visión completa nos permite ofrecer un único interlocutor desde la idea hasta la entrega.</p><p class="rv" style="--d:160ms">Acompañamos a particulares y empresas con una mirada atenta al detalle y una ejecución rigurosa en plazos y costes: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios.</p></div>
+  <div class="wrap">${HAS_MATERIALS ? media('studio-materiales', T('Material samples on the studio table', 'Muestras de materiales sobre la mesa del estudio'), 'team-img', 0, true) : `<div class="team-ph rv">${T('Photo: material samples (pending)', 'Foto: muestras de materiales (pendiente)')}</div>`}</div>
+  <section class="pd-txt"><div class="wrap g12">
+    <span class="label rv">(${T('Vision', 'Visión')})</span>
+    <h2 class="rv" style="--d:60ms">${T('A single point of contact, from idea to handover.', 'Un único interlocutor, de la idea a la entrega.')}</h2>
+    <div class="pd-txt__body"><p class="rv" style="--d:120ms">${T('We see every project as a whole: space, materials, light, furniture and construction. That complete view allows us to offer a single point of contact from the idea to the handover.', 'Entendemos cada proyecto como un todo: el espacio, los materiales, la luz, el mobiliario y la obra. Esa visión completa nos permite ofrecer un único interlocutor desde la idea hasta la entrega.')}</p><p class="rv" style="--d:160ms">${T('We support private clients and companies with a careful eye for detail and rigorous delivery on time and on budget: design, interiors, permits, site management and trade coordination.', 'Acompañamos a particulares y empresas con una mirada atenta al detalle y una ejecución rigurosa en plazos y costes: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios.')}</p></div>
   </div></section>
-  <section style="padding-bottom:clamp(40px,6vw,90px)"><div class="wrap">
-    <div class="head"><span class="label rv">(Cómo pensamos)</span></div>
-    <div class="thinks">${THINK.map((t, i) => `<div class="think rv" style="--d:${i * 80}ms"><h3>${t[0]}<span>0${i + 1}</span></h3><p>${t[1]}</p></div>`).join('')}</div>
-  </div></section>
-  <div class="wrap gal" style="padding-top:clamp(40px,6vw,80px)">
-    <figure class="g-l">${media('atm-barra', 'Barra de microcemento con taburetes de madera')}</figure>
-    <figure class="g-r g-off">${media('atm-bano-patio', 'Baño abierto a patio interior', '', 120)}</figure>
-  </div>
   ${stepsBlock()}
   ${ctaFoot()}`;
 
-const vProjects = (catKey) => {
-  const c = catKey && CATS[catKey];
+const chipsHTML = (active) => `<div class="chips rv" style="--d:140ms"><a href="#/projects" class="chip ${!active ? 'is-on' : ''}">${T('All', 'Todos')}</a>${catOrder.map(k => `<a href="#/projects/category/${k}" class="chip ${active === k ? 'is-on' : ''}">${L(CATS[k].name)}</a>`).join('')}</div>`;
+
+const prow = (p) => `
+  <article class="prow">
+    ${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 0, false, 'a', `href="#/projects/${p.slug}"`)}
+    <div class="prow__b">
+      <h3 class="prow__t rv">${L(p.title)}</h3>
+      <p class="prow__k rv" style="--d:60ms">${L(CATS[p.cat].name)} · ${L(p.sub)}</p>
+      <p class="prow__h rv" style="--d:100ms">${L(p.h2)}</p>
+      <p class="rv" style="--d:130ms">${L(p.excerpt)}</p>
+      ${fichaHTML(p, 160)}
+      <div class="rv">${btn('#/projects/' + p.slug, T('View full project', 'Ver proyecto completo'))}</div>
+    </div>
+  </article>`;
+
+const catSection = (k, i, showHead) => {
+  const list = byCat(k), c = CATS[k];
+  return `<section class="cat" id="cat-${k}">
+    ${showHead ? `<div class="cat__h rv"><h2><small>${pad(i + 1)}</small>${L(c.name)}</h2><a href="#/projects/category/${k}">${L(c.desc)}</a></div>` : ''}
+    ${list.length ? list.map(prow).join('') : `<div class="empty rv"><p>${T(`We take ${L(c.name).toLowerCase()} architecture and interior design from concept to construction.`, `Llevamos la arquitectura y el interiorismo de ${L(c.name).toLowerCase()} del concepto a la obra.`)}</p>${btn('#/contact', T('Ask for references', 'Consultar referencias'))}</div>`}
+  </section>`;
+};
+
+const vProjects = (k) => {
+  const c = k && CATS[k];
   return `
-  <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">${c ? `<a href="#/proyectos">Proyectos</a> / ${c.desc}` : '(Portfolio)'}</div>
-    <h1 class="rv" style="--d:60ms">${c ? c.name : 'Proyectos'}</h1>
-    <div class="ph__grid"><p class="ph__lead rv" style="--d:140ms">${c ? (c.lead || c.desc + '. Cada proyecto parte de una escucha atenta y termina en el detalle construido.') : 'Arquitectura residencial, comercial, de oficinas y hospitality. Cada proyecto parte de una escucha atenta y termina en el detalle construido.'}</p></div>
+  <section class="ph" style="padding-bottom:0"><div class="wrap">
+    <div class="ph__crumb rv">${c ? `<a href="#/projects">${T('Projects', 'Proyectos')}</a> / ${L(c.desc)}` : '(Portfolio)'}</div>
+    <h1 class="rv" style="--d:60ms;margin-bottom:clamp(28px,3vw,44px)">${c ? L(c.name) : T('Projects', 'Proyectos')}</h1>
+    ${c && c.lead ? `<div class="g12" style="margin-bottom:clamp(28px,3vw,44px)"><p class="ph__lead rv" style="margin-top:0">${L(c.lead)}</p></div>` : ''}
+    ${chipsHTML(k)}
   </div></section>
-  <section style="padding-bottom:clamp(80px,10vw,150px)"><div class="wrap">
-    <div class="chips rv" role="tablist" aria-label="Filtrar proyectos">
-      <button class="chip" data-f="all" role="tab">Todos</button>
-      ${Object.entries(CATS).map(([k, v]) => `<button class="chip" data-f="${k}" role="tab">${v.name}</button>`).join('')}
-    </div>
-    <div class="pgrid" id="pgrid">
-      ${PROJECTS.map((p, i) => card(p, '', (i % 2) * 120)).join('')}
-      <div class="empty" id="empty"><p>Llevamos la arquitectura y el interiorismo de <span id="emptyCat">workplace</span> del concepto a la obra.</p>${btn('#/contacto', 'Consultar referencias')}</div>
-    </div>
-  </div></section>
-  <section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap">
-    <div class="head"><span class="label rv">(Por ámbito)</span></div>
-    <div class="amb__list">${Object.entries(CATS).map(([k, v], i) => `<a href="#/proyectos/categoria/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>0${i + 1}</small><b>${v.name}</b><span>${v.desc}</span></a>`).join('')}</div>
-  </div></section>
+  <div class="wrap" style="padding-bottom:clamp(40px,6vw,90px)">${c ? catSection(k, catOrder.indexOf(k), false) : catOrder.map((kk, i) => catSection(kk, i, true)).join('')}</div>
   ${ctaFoot()}`;
 };
 
 const vProject = (p) => {
-  const i = PROJECTS.indexOf(p), nx = PROJECTS[(i + 1) % PROJECTS.length];
+  const ordered = catOrder.flatMap(byCat), i = ordered.indexOf(p), nx = ordered[(i + 1) % ordered.length];
   return `
   <section class="ph" style="padding-bottom:0"><div class="wrap">
-    <div class="ph__crumb rv"><a href="#/proyectos">Proyectos</a> / <a href="#/proyectos/categoria/${p.cat}">${CATS[p.cat].name}</a></div>
+    <div class="ph__crumb rv"><a href="#/projects">${T('Projects', 'Proyectos')}</a> / <a href="#/projects/category/${p.cat}">${L(CATS[p.cat].name)}</a></div>
     <div class="pd-head">
-      <div class="pd-head__t"><h1 class="rv" style="--d:60ms">${p.title}</h1><p class="ph__sub rv" style="--d:140ms">${p.sub}</p></div>
-      <dl class="ficha">${p.ficha.map((f, j) => `<div class="rv" style="--d:${120 + j * 50}ms"><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>
+      <div class="pd-head__t"><h1 class="rv" style="--d:60ms">${L(p.title)}</h1><p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
+      ${fichaHTML(p, 120)}
     </div>
   </div></section>
-  <div class="wrap cover">${media(p.cover, p.title + ' — ' + p.sub, '', 200, true)}</div>
-  <section class="pd-txt"><div class="wrap pd-txt__grid">
-    <span class="label rv">(El proyecto)</span>
-    <h2 class="rv" style="--d:60ms">${p.h2}</h2>
-    <div class="pd-txt__body">${p.body.map((b, j) => `<p class="rv" style="--d:${100 + j * 40}ms">${b}</p>`).join('')}</div>
+  <div class="wrap cover">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, true)}</div>
+  <section class="pd-txt"><div class="wrap g12">
+    <span class="label rv">(${T('The project', 'El proyecto')})</span>
+    <h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>
+    <div class="pd-txt__body">${p.body.map((b, j) => `<p class="rv" style="--d:${100 + j * 40}ms">${L(b)}</p>`).join('')}</div>
   </div></section>
   ${p.obra ? `<section><div class="wrap obra">
-    <div class="obra__txt"><span class="label rv">(La obra)</span><p class="rv" style="--d:80ms">De una nave en bruto a un espacio de marca: replanteo, construcción de los vasos expositivos, instalaciones y acabados, con un único equipo coordinando diseño y obra.</p></div>
+    <div class="obra__txt"><span class="label rv">(${T('The build', 'La obra')})</span><p class="rv" style="--d:80ms">${T('From a raw industrial unit to a brand space: setting out, construction of the display pools, installations and finishes, with a single team coordinating design and construction.', 'De una nave en bruto a un espacio de marca: replanteo, construcción de los vasos expositivos, instalaciones y acabados, con un único equipo coordinando diseño y obra.')}</p></div>
     <div class="obra__imgs">
-      <figure>${media('renolit-obra-1', 'Replanteo sobre la solera de la nave', '', 0)}<figcaption>01 · Replanteo</figcaption></figure>
-      <figure>${media('renolit-obra-2', 'Construcción de los vasos expositivos', '', 100)}<figcaption>02 · Vasos expositivos</figcaption></figure>
-      <figure>${media('renolit-obra-3', 'Revestimiento de los vasos', '', 200)}<figcaption>03 · Revestimientos</figcaption></figure>
+      <figure>${media('renolit-obra-1', T('Setting out on the slab', 'Replanteo sobre la solera'), '', 0)}<figcaption>01 · ${T('Setting out', 'Replanteo')}</figcaption></figure>
+      <figure>${media('renolit-obra-2', T('Building the display pools', 'Construcción de los vasos expositivos'), '', 100)}<figcaption>02 · ${T('Display pools', 'Vasos expositivos')}</figcaption></figure>
+      <figure>${media('renolit-obra-3', T('Lining the display pools', 'Revestimiento de los vasos'), '', 200)}<figcaption>03 · ${T('Finishes', 'Revestimientos')}</figcaption></figure>
     </div>
   </div></section>` : ''}
-  <section class="quote"><div class="wrap"><span class="label rv">Concepto de diseño</span><blockquote class="rv" style="--d:80ms">“${p.quote}”</blockquote></div></section>
-  ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => `<figure class="${g.k}">${g.zoom ? `<button style="display:block;width:100%;cursor:zoom-in" data-lb="${g.n}" data-cap="${g.cap}">${media(g.n, g.alt, '', (j % 2) * 100)}</button>` : media(g.n, g.alt, '', (j % 2) * 100)}<figcaption class="rv">${g.cap}</figcaption></figure>`).join('')}</div>` : ''}
+  <section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>
+  ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
   ${p.laminas ? `<section><div class="wrap">
-    <div class="head"><span class="label rv">(Propuestas de interiorismo)</span><div class="head__side"><p class="rv" style="--d:80ms">Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.</p></div></div>
-    <div class="lam">${p.laminas.map((l, j) => `<button data-lb="${l[0]}" data-cap="${l[1]} — ${l[2]}">${media(l[0], l[1] + ' — ' + l[2], '', (j % 2) * 100)}<div class="lam__cap rv"><span>${l[1]}</span><span>${l[2]}</span></div></button>`).join('')}</div>
+    <div class="head"><span class="label rv">(${T('Interior design proposals', 'Propuestas de interiorismo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
+    <div class="lam">${p.laminas.map((l, j) => `<button class="zoom" data-lb="${l[0]}" data-cap="${L(l[1])} — ${T('Interior design proposal', 'Propuesta de interiorismo')}">${media(l[0], L(l[1]), '', (j % 2) * 100)}<div class="lam__cap rv"><span>${L(l[1])}</span><span>${T('Interior design proposal', 'Propuesta de interiorismo')}</span></div></button>`).join('')}</div>
   </div></section>` : ''}
-  <a href="#/proyectos/${nx.slug}" class="next"><div class="wrap next__in">
-    <div class="next__l"><small>Siguiente proyecto</small><b>${nx.title}</b></div>
-    ${media(nx.card, nx.title)}
+  <a href="#/projects/${nx.slug}" class="next"><div class="wrap next__in">
+    <div class="next__l"><small>${T('Next project', 'Siguiente proyecto')}</small><b>${L(nx.title)}</b></div>
+    ${media(nx.cover, L(nx.title))}
   </div></a>
   ${ctaFoot()}`;
 };
 
 const vServices = () => `
   <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">(Servicios)</div>
-    <h1 class="ph--md rv" style="--d:60ms">Todo el proyecto, en las <span class="it">mismas manos.</span></h1>
-    <div class="ph__grid"><p class="ph__lead rv" style="--d:140ms">Arquitectura, interiorismo, reformas y fit-out en Madrid con gestión integral: un único equipo responsable del diseño y de la obra.</p></div>
+    <div class="ph__crumb rv">(${T('Services', 'Servicios')})</div>
+    <h1 class="rv" style="--d:60ms;font-size:clamp(40px,6.2vw,104px);line-height:.95;max-width:14ch">${T('The whole project, in the <span class="it">same hands.</span>', 'Todo el proyecto, en las <span class="it">mismas manos.</span>')}</h1>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Architecture, interiors, landscape, events and renovations in Madrid with integrated management: one team responsible for design and construction.', 'Arquitectura, interiorismo, paisajismo, eventos y reformas en Madrid con gestión integral: un único equipo responsable del diseño y de la obra.')}</p></div>
   </div></section>
   <section><div class="wrap">
-    ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">0${i + 1}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${s.t}</h2><p class="rv" style="--d:120ms">${s.d}</p><ul class="tags">${s.tags.map((t, j) => `<li class="rv" style="--d:${160 + j * 40}ms">${t}</li>`).join('')}</ul></div>${media(s.img, s.t, '', 100)}</article>`).join('')}
+    ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">${pad(i + 1)}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${L(s.t)}</h2><p class="rv" style="--d:120ms">${L(s.d)}</p><ul class="tags">${s.tags.map((t, j) => `<li class="rv" style="--d:${160 + j * 40}ms">${T(t[0], t[1])}</li>`).join('')}</ul></div><div class="sd__ph rv" style="--d:100ms"><b>${pad(i + 1)}</b><span>${T('Reference image (pending)', 'Imagen de referencia (pendiente)')}</span></div></article>`).join('')}
   </div></section>
-  <section class="statement"><div class="wrap"><p class="rv">Materia, junta y proporción: el detalle como método.</p><div class="rv" style="--d:100ms">${btn('#/proyectos', 'Ver proyectos')}</div></div></section>
+  <section class="statement"><div class="wrap"><p class="rv">${T('Material, joint and proportion: detail as method.', 'Materia, junta y proporción: el detalle como método.')}</p><div class="rv" style="--d:100ms">${btn('#/projects', T('View projects', 'Ver proyectos'))}</div></div></section>
+  ${ctaFoot()}`;
+
+const vNews = () => `
+  <section class="ph"><div class="wrap">
+    <div class="ph__crumb rv">(${T('News', 'Noticias')})</div>
+    <h1 class="rv" style="--d:60ms">${T('News', 'Noticias')}</h1>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Projects, publications and news from the studio.', 'Proyectos, publicaciones y novedades del estudio.')}</p></div>
+  </div></section>
+  <div class="wrap news-empty"><div class="news-empty__card rv"><p>${T('Coming soon. The first news from the studio will be published here.', 'Muy pronto. Aquí publicaremos las primeras noticias del estudio.')}</p><div>${btn('#/contact', T('Contact', 'Contacto'))}</div></div></div>
+  ${ctaFoot()}`;
+
+const vTestimonials = () => `
+  <section class="ph" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
+    <div class="ph__crumb rv">(${T('Testimonials', 'Testimonios')})</div>
+    <h1 class="rv" style="--d:60ms">${T('Testimonials', 'Testimonios')}</h1>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div>
+  </div></section>
+  ${testiBlock(false)}
   ${ctaFoot()}`;
 
 const vContact = () => `
   <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">(Contacto)</div>
-    <h1 class="rv" style="--d:60ms">Cuéntanos<br>tu <span class="it">proyecto.</span></h1>
+    <div class="ph__crumb rv">(${T('Contact', 'Contacto')})</div>
+    <h1 class="rv" style="--d:60ms">${T('Tell us about<br><span class="it">your project.</span>', 'Cuéntanos<br>tu <span class="it">proyecto.</span>')}</h1>
   </div></section>
   <section><div class="wrap ct">
     <div class="ct__info">
-      <p class="rv">Vivienda, reforma, local comercial, showroom u oficina. Te respondemos personalmente para concertar una primera conversación.</p>
+      <p class="rv">${T('Home, renovation, retail space, showroom or office. We reply personally to arrange a first conversation.', 'Vivienda, reforma, local comercial, showroom u oficina. Te respondemos personalmente para concertar una primera conversación.')}</p>
       <dl class="ct__dl">
         <div class="rv" style="--d:60ms"><dt>Email</dt><dd><a href="mailto:info@sstudioarquitectos.com" class="link" style="font-size:15px">info@sstudioarquitectos.com</a></dd></div>
-        <div class="rv" style="--d:110ms"><dt>Estudio</dt><dd>Asura 77, Madrid</dd></div>
+        <div class="rv" style="--d:110ms"><dt>${T('Studio', 'Estudio')}</dt><dd>Asura 77, Madrid</dd></div>
       </dl>
     </div>
     <form class="form rv" style="--d:120ms" id="form" novalidate>
-      <div class="fld"><label for="f-n">Nombre</label><input id="f-n" name="nombre" autocomplete="name" required><span class="err"></span></div>
+      <div class="fld"><label for="f-n">${T('Name', 'Nombre')}</label><input id="f-n" name="name" autocomplete="name" required><span class="err"></span></div>
       <div class="fld"><label for="f-e">Email</label><input id="f-e" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
-      <div class="fld"><label for="f-t">Teléfono (opcional)</label><input id="f-t" name="telefono" type="tel" autocomplete="tel"></div>
-      <div class="fld"><label for="f-p">Tipo de proyecto</label><select id="f-p" name="tipo" required><option value="">Selecciona una opción</option>${Object.values(CATS).map(c => `<option>${c.name} — ${c.desc}</option>`).join('')}<option>Otro</option></select><span class="err"></span></div>
-      <div class="fld fld--full"><label for="f-m">Mensaje</label><textarea id="f-m" name="mensaje" required></textarea><span class="err"></span></div>
-      <div class="form__foot"><small>Al enviar se abrirá tu correo con la consulta preparada para info@sstudioarquitectos.com.</small><button type="submit" class="btn"><span class="btn__txt">Enviar consulta</span><span class="btn__ico">${ARROW}</span></button></div>
+      <div class="fld"><label for="f-t">${T('Phone (optional)', 'Teléfono (opcional)')}</label><input id="f-t" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="f-p">${T('Project type', 'Tipo de proyecto')}</label><select id="f-p" name="type" required><option value="">${T('Select an option', 'Selecciona una opción')}</option>${catOrder.map(k => `<option>${L(CATS[k].name)} — ${L(CATS[k].desc)}</option>`).join('')}<option>${T('Other', 'Otro')}</option></select><span class="err"></span></div>
+      <div class="fld fld--full"><label for="f-m">${T('Message', 'Mensaje')}</label><textarea id="f-m" name="message" required></textarea><span class="err"></span></div>
+      <div class="form__foot"><small>${T('Sending will open your email app with the enquiry ready for info@sstudioarquitectos.com.', 'Al enviar se abrirá tu correo con la consulta preparada para info@sstudioarquitectos.com.')}</small><button type="submit" class="btn"><span class="btn__txt">${T('Send enquiry', 'Enviar consulta')}</span><span class="btn__ico">${ARROW}</span></button></div>
     </form>
-    <div class="sent" id="sent"><h2>Gracias, ya casi está.</h2><p class="mute">Hemos preparado tu consulta en tu aplicación de correo. Envíala y te responderemos personalmente.</p></div>
+    <div class="sent" id="sent"><h2>${T('Thank you, almost there.', 'Gracias, ya casi está.')}</h2><p class="mute">${T('We’ve prepared your enquiry in your email app. Send it and we’ll reply personally.', 'Hemos preparado tu consulta en tu aplicación de correo. Envíala y te responderemos personalmente.')}</p></div>
   </div></section>
   ${ctaFoot()}`;
 
-/* ---------------- Router ---------------- */
+/* ================= Router ================= */
 const app = document.getElementById('app');
 const nav = document.getElementById('nav');
+const navIn = document.getElementById('navIn');
+const mm = document.getElementById('mm');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let route = '', cleanups = [];
 
 function parse() {
   const h = (location.hash || '#/').replace(/^#/, '');
-  if (!h.startsWith('/')) return null; // in-page anchor
+  if (!h.startsWith('/')) return null;
   const seg = h.split('/').filter(Boolean);
-  if (!seg.length) return { key: 'home', view: vHome };
-  if (seg[0] === 'studio') return { key: 'studio', view: vStudio };
-  if (seg[0] === 'servicios') return { key: 'servicios', view: vServices };
-  if (seg[0] === 'contacto') return { key: 'contacto', view: vContact };
-  if (seg[0] === 'proyectos') {
-    if (seg[1] === 'categoria' && CATS[seg[2]]) return { key: 'proyectos', view: () => vProjects(seg[2]), cat: seg[2] };
-    const p = PROJECTS.find(x => x.slug === seg[1]);
-    if (p) return { key: 'proyectos', view: () => vProject(p) };
-    return { key: 'proyectos', view: () => vProjects() };
+  const r = (key, view, title) => ({ key, view, title });
+  if (!seg.length) return r('home', vHome, T('Designing spaces. Creating experiences.', 'Diseñando espacios. Creando experiencias.'));
+  switch (seg[0]) {
+    case 'team': return r('team', vTeam, T('Team', 'Equipo'));
+    case 'services': return r('services', vServices, T('Services', 'Servicios'));
+    case 'news': return r('news', vNews, T('News', 'Noticias'));
+    case 'testimonials': return r('testimonials', vTestimonials, T('Testimonials', 'Testimonios'));
+    case 'contact': return r('contact', vContact, T('Contact', 'Contacto'));
+    case 'projects': {
+      if (seg[1] === 'category' && CATS[seg[2]]) return r('projects', () => vProjects(seg[2]), L(CATS[seg[2]].name));
+      const p = PROJECTS.find(x => x.slug === seg[1]);
+      if (p) return r('projects', () => vProject(p), L(p.title));
+      return r('projects', () => vProjects(), T('Projects', 'Proyectos'));
+    }
   }
-  return { key: 'home', view: vHome };
+  return r('home', vHome, '');
+}
+
+function render(r, keepScroll) {
+  cleanups.forEach(f => f()); cleanups = [];
+  const y = scrollY;
+  navIn.innerHTML = navHTML(r.key);
+  mm.innerHTML = mmHTML();
+  app.innerHTML = r.view();
+  document.documentElement.lang = LANG;
+  document.title = `${r.title ? r.title + ' — ' : ''}S Studio Arquitectos`;
+  window.scrollTo(0, keepScroll ? y : 0);
+  init(keepScroll);
 }
 
 function go(first) {
@@ -931,50 +890,39 @@ function go(first) {
   const path = location.hash || '#/';
   if (path === route) return;
   route = path;
-  const swap = () => {
-    cleanups.forEach(f => f()); cleanups = [];
-    app.innerHTML = r.view();
-    window.scrollTo(0, 0);
-    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('is-on', a.dataset.nav === r.key));
-    document.title = titleFor(r);
-    nav.dataset.page = r.key;
-    init(r);
-    app.classList.add('entering');
-    requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('entering')));
-  };
   closeMenu();
+  const swap = () => { render(r, false); app.classList.add('entering'); requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('entering'))); };
   if (first || reduce) { swap(); return; }
   app.classList.add('leaving');
   setTimeout(() => { app.classList.remove('leaving'); swap(); }, 220);
 }
-function titleFor(r) {
-  const base = 'S Studio Arquitectos';
-  const h = location.hash;
-  const p = PROJECTS.find(x => h.endsWith('/' + x.slug));
-  if (p) return `${p.title} — ${p.sub} | ${base}`;
-  return ({ home: `${base} — Arquitectura, interiorismo y reformas en Madrid`, studio: `Studio | ${base}`, servicios: `Servicios | ${base}`, contacto: `Contacto | ${base}`, proyectos: `Proyectos | ${base}` })[r.key];
+
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem('ss-lang', l); } catch (e) {}
+  const wasOpen = mm.classList.contains('is-open');
+  render(parse(), true);
+  if (wasOpen) mm.classList.add('is-open');
 }
 
-/* ---------------- Behaviours ---------------- */
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-function init(r) {
-  // reveals
+/* ================= Behaviours ================= */
+function init(instant) {
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  app.querySelectorAll('.rv,.media,.rule,[data-split]').forEach(el => io.observe(el));
+  app.querySelectorAll('.rv,.media,.rule,[data-split]').forEach(el => {
+    if (instant) { const b = el.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) { el.classList.add('in'); return; } }
+    io.observe(el);
+  });
   cleanups.push(() => io.disconnect());
 
-  // hero
   const hero = app.querySelector('#hero');
   if (hero) {
     const im = hero.querySelector('.hero__img img');
-    const start = () => { hero.classList.add('ready'); hero.querySelectorAll('.ch').forEach(c => c.classList.add('in')); };
-    if (im.complete) requestAnimationFrame(start); else { im.addEventListener('load', start, { once: true }); setTimeout(start, 1200); }
+    const start = () => { hero.classList.add('ready'); app.querySelector('#lockup').classList.add('in'); hero.querySelectorAll('.ch,.lockup .rv').forEach(c => c.classList.add('in')); };
+    if (im.complete || instant) requestAnimationFrame(start); else { im.addEventListener('load', start, { once: true }); setTimeout(start, 1200); }
   }
   app.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('intro').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
 
-  // word-by-word scroll reveal
   const words = app.querySelectorAll('.words');
   words.forEach(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
   const onScrollWords = () => words.forEach(p => {
@@ -985,58 +933,12 @@ function init(r) {
   });
   if (words.length) { onScrollWords(); addEventListener('scroll', onScrollWords, { passive: true }); cleanups.push(() => removeEventListener('scroll', onScrollWords)); }
 
-  // services cursor preview (spring, critically damped)
-  const list = app.querySelector('#svcList');
-  if (list && fine && !reduce) cleanups.push(peek(list));
-
-  // project filters
-  const grid = app.querySelector('#pgrid');
-  if (grid) {
-    const chips = app.querySelectorAll('.chip');
-    const apply = (f) => {
-      chips.forEach(c => { const on = c.dataset.f === f; c.classList.toggle('is-on', on); c.setAttribute('aria-selected', on); });
-      let shown = 0;
-      grid.querySelectorAll('.card').forEach(cd => { const ok = f === 'all' || cd.dataset.cat === f; cd.classList.toggle('is-hidden', !ok); if (ok) { shown++; cd.querySelectorAll('.media,.rv').forEach(m => m.classList.add('in')); } });
-      const em = app.querySelector('#empty'); em.classList.toggle('on', shown === 0);
-      if (CATS[f]) app.querySelector('#emptyCat').textContent = CATS[f].name.toLowerCase();
-      // keep first visible card wide
-      let k = 0; grid.querySelectorAll('.card').forEach(cd => { if (!cd.classList.contains('is-hidden')) { cd.style.gridColumn = (k % 3 === 0) ? '1 / -1' : ''; k++; } });
-    };
-    chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.f)));
-    apply(r.cat || 'all');
-  }
-
-  // lightbox
-  app.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => openLb(b.dataset.lb, b.dataset.cap, b)));
-
-  // form
-  const form = app.querySelector('#form');
-  if (form) form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('[required]').forEach(f => {
-      const err = f.parentElement.querySelector('.err');
-      let msg = '';
-      if (!f.value.trim()) msg = 'Este campo es obligatorio.';
-      else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) msg = 'Revisa el email.';
-      if (err) err.textContent = msg;
-      if (msg) ok = false;
-    });
-    if (!ok) { form.querySelector('.err:not(:empty)')?.parentElement.querySelector('input,select,textarea').focus(); return; }
-    const d = Object.fromEntries(new FormData(form));
-    const body = `Nombre: ${d.nombre}\nEmail: ${d.email}\nTeléfono: ${d.telefono || '-'}\nTipo de proyecto: ${d.tipo}\n\n${d.mensaje}`;
-    location.href = `mailto:info@sstudioarquitectos.com?subject=${encodeURIComponent('Nuevo proyecto — ' + d.nombre)}&body=${encodeURIComponent(body)}`;
-    form.style.display = 'none'; app.querySelector('#sent').classList.add('on');
-  });
-  form?.querySelectorAll('input,select,textarea').forEach(f => f.addEventListener('input', () => { const e = f.parentElement.querySelector('.err'); if (e) e.textContent = ''; }));
-
-  // testimonials slider (native scroll-snap)
   const ts = app.querySelector('#ts');
   if (ts) {
     const slides = ts.children, prev = app.querySelector('#tsPrev'), next = app.querySelector('#tsNext'), n = app.querySelector('#tsN');
     const idx = () => Math.round(ts.scrollLeft / ts.clientWidth);
     const goTo = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); ts.scrollTo({ left: i * ts.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-    const sync = () => { const i = idx(); n.textContent = String(i + 1).padStart(2, '0'); prev.disabled = i === 0; next.disabled = i === slides.length - 1; [...slides].forEach((s, j) => { s.querySelectorAll('.media,.rv').forEach(m => { if (j === i) m.classList.add('in'); }); s.setAttribute('aria-hidden', j !== i); }); };
+    const sync = () => { const i = idx(); n.textContent = pad(i + 1); prev.disabled = i === 0; next.disabled = i === slides.length - 1; [...slides].forEach((s, j) => { if (j === i) s.querySelectorAll('.rv').forEach(m => m.classList.add('in')); s.setAttribute('aria-hidden', j !== i); }); };
     prev.addEventListener('click', () => goTo(idx() - 1));
     next.addEventListener('click', () => goTo(idx() + 1));
     ts.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx() - 1); } });
@@ -1044,64 +946,56 @@ function init(r) {
     sync();
   }
 
+  app.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => openLb(b.dataset.lb, b.dataset.cap, b)));
+
+  const form = app.querySelector('#form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll('[required]').forEach(f => {
+        const err = f.parentElement.querySelector('.err');
+        let msg = '';
+        if (!f.value.trim()) msg = T('This field is required.', 'Este campo es obligatorio.');
+        else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) msg = T('Please check the email address.', 'Revisa el email.');
+        if (err) err.textContent = msg;
+        if (msg) ok = false;
+      });
+      if (!ok) { form.querySelector('.err:not(:empty)')?.parentElement.querySelector('input,select,textarea').focus(); return; }
+      const d = Object.fromEntries(new FormData(form));
+      const body = `${T('Name', 'Nombre')}: ${d.name}\nEmail: ${d.email}\n${T('Phone', 'Teléfono')}: ${d.phone || '-'}\n${T('Project type', 'Tipo de proyecto')}: ${d.type}\n\n${d.message}`;
+      location.href = `mailto:info@sstudioarquitectos.com?subject=${encodeURIComponent(T('New project — ', 'Nuevo proyecto — ') + d.name)}&body=${encodeURIComponent(body)}`;
+      form.style.display = 'none'; app.querySelector('#sent').classList.add('on');
+    });
+    form.querySelectorAll('input,select,textarea').forEach(f => f.addEventListener('input', () => { const e = f.parentElement.querySelector('.err'); if (e) e.textContent = ''; }));
+  }
   navState();
 }
 
-function peek(list) {
-  const el = document.getElementById('peek'), inner = el.querySelector('.peek__in');
-  const imgs = {};
-  SERVICES.forEach(s => { if (!imgs[s.img]) { const i = new Image(); i.src = img(s.img); i.alt = ''; inner.appendChild(i); imgs[s.img] = i; } });
-  let x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, raf = 0, last = 0, active = false;
-  const k = 170, c = 26; // damping ratio = c / (2*sqrt(k)) = 1.0
-  const tick = (t) => {
-    const dt = Math.min(0.032, (t - (last || t)) / 1000 || 0.016); last = t;
-    vx += (k * (tx - x) - c * vx) * dt; vy += (k * (ty - y) - c * vy) * dt;
-    x += vx * dt; y += vy * dt;
-    el.style.transform = `translate3d(${x - 140}px,${y - 175}px,0)`;
-    if (active || Math.abs(vx) + Math.abs(vy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
-  };
-  const move = (e) => { tx = e.clientX + 40; ty = e.clientY; if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
-  const enterRow = (e) => {
-    const a = e.target.closest('[data-peek]'); if (!a) return;
-    Object.entries(imgs).forEach(([n, i]) => i.classList.toggle('on', n === a.dataset.peek));
-  };
-  const enter = (e) => { x = tx = e.clientX + 40; y = ty = e.clientY; vx = vy = 0; active = true; el.style.opacity = 1; el.classList.add('on'); move(e); };
-  const leave = () => { active = false; el.classList.remove('on'); };
-  list.addEventListener('pointerenter', enter);
-  list.addEventListener('pointermove', move);
-  list.addEventListener('pointerover', enterRow);
-  list.addEventListener('pointerleave', leave);
-  return () => { leave(); cancelAnimationFrame(raf); inner.innerHTML = ''; el.style.opacity = 0; };
-}
-
-/* nav colour state */
-function navState() {
-  const hero = app.querySelector('#hero');
-  const y = scrollY;
-  const overHero = hero && y < hero.offsetHeight - 80;
-  nav.classList.toggle('is-light', !!overHero);
-  nav.classList.toggle('is-solid', !overHero && y > 10);
-}
+function navState() { nav.classList.toggle('is-solid', scrollY > 10); }
 addEventListener('scroll', navState, { passive: true });
 
-/* menu */
-const mm = document.getElementById('mm'), mb = document.getElementById('menuBtn');
-function closeMenu() { mm.classList.remove('is-open'); mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
-mb.addEventListener('click', () => { mm.classList.add('is-open'); mb.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; });
-document.getElementById('menuClose').addEventListener('click', closeMenu);
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === (location.hash || '#/')) closeMenu(); }));
+/* menu + language (delegated, since nav is re-rendered) */
+function openMenu() { mm.classList.add('is-open'); document.body.style.overflow = 'hidden'; nav.querySelector('[data-menu]')?.setAttribute('aria-expanded', 'true'); }
+function closeMenu() { mm.classList.remove('is-open'); document.body.style.overflow = ''; nav.querySelector('[data-menu]')?.setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', (e) => {
+  const l = e.target.closest('[data-lang]'); if (l) { setLang(l.dataset.lang); return; }
+  if (e.target.closest('[data-menu]')) { openMenu(); return; }
+  if (e.target.closest('[data-close]')) { closeMenu(); return; }
+  const a = e.target.closest('.mm a'); if (a && a.getAttribute('href') === (location.hash || '#/')) closeMenu();
+});
 
 /* lightbox */
-const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb__cap');
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb__cap'), lbClose = document.getElementById('lbClose');
 let lbFrom = null;
-function openLb(n, cap, from) { lbFrom = from; lbImg.src = img(n); lbImg.alt = cap || ''; lbCap.textContent = cap || ''; lb.classList.add('on'); document.body.style.overflow = 'hidden'; document.getElementById('lbClose').focus(); }
+function openLb(n, cap, from) { lbFrom = from; lbImg.src = img(n); lbImg.alt = cap || ''; lbCap.textContent = cap || ''; lbClose.textContent = T('Close', 'Cerrar'); lb.classList.add('on'); document.body.style.overflow = 'hidden'; lbClose.focus(); }
 function closeLb() { lb.classList.remove('on'); document.body.style.overflow = ''; lbFrom?.focus(); }
-lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lbClose') closeLb(); });
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbClose) closeLb(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (lb.classList.contains('on')) closeLb(); else closeMenu(); } });
 
 addEventListener('hashchange', () => go(false));
 go(true);
-})();
+}
 </script>
 </body>
 </html>
