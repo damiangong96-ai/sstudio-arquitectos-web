@@ -238,6 +238,61 @@ section{position:relative}
 .tq__links{margin-left:auto}
 .note{margin-top:20px;font-size:13px;color:var(--mute);grid-column:1/-1}
 
+/* Client stories card (reference: Testimonial Studio) */
+.sc{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2vw,28px);background:#0f0f0f;color:#fff;border-radius:clamp(14px,1.4vw,22px);padding:clamp(14px,1.4vw,20px);overflow:hidden;isolation:isolate}
+.sc__l{position:relative;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,40px) clamp(12px,1.6vw,28px) clamp(20px,2.2vw,32px);min-height:clamp(380px,32vw,520px)}
+.sc__kick{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.sc__kick i{font-style:normal;color:#fff}
+.sc__qm{position:absolute;top:clamp(48px,5vw,72px);left:clamp(8px,1.2vw,22px);font-family:var(--serif);font-size:clamp(120px,12vw,200px);line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.sc__slides{position:relative;flex:1;display:grid;margin-top:clamp(36px,4vw,64px)}
+.sc__s{grid-area:1/1;display:flex;flex-direction:column;opacity:0;filter:blur(6px);transform:translateY(10px);transition:opacity 450ms var(--ease-out),filter 450ms var(--ease-out),transform 600ms var(--ease-out);pointer-events:none;visibility:hidden}
+.sc__s.on{opacity:1;filter:blur(0);transform:none;pointer-events:auto;visibility:visible}
+.sc__tag{align-self:flex-start;margin-bottom:18px;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:12px;color:rgba(255,255,255,.75)}
+.sc__q{margin:0;font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);line-height:1.18;letter-spacing:-.005em;text-wrap:pretty}
+.sc__q--desc{font-family:var(--sans);font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;line-height:1.3;color:rgba(255,255,255,.88)}
+.sc__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.sc__stars{display:flex;gap:3px;margin-bottom:8px;color:#fff}
+.sc__stars svg{width:12px;height:12px}
+.sc__who b{display:block;font-weight:500;font-size:15px}
+.sc__who a{border-bottom:1px solid rgba(255,255,255,.3)}
+.sc__who span{display:block;font-size:13px;color:rgba(255,255,255,.5)}
+.sc__ctrl{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sc__ctr{font-size:12px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;margin-right:6px}
+.sc__btn{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#222;color:#fff;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.sc__btn--next{background:#fff;color:#0f0f0f}
+.sc__btn svg{width:15px;height:15px}
+.sc__btn:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.sc__btn:hover{background:#333}.sc__btn--next:hover{background:#e9e9e9}}
+.sc__r{position:relative;border-radius:clamp(10px,1vw,14px);overflow:hidden;background:#1b1b1b;min-height:320px}
+.sc__m{position:absolute;inset:0;opacity:0;transition:opacity 500ms ease;visibility:hidden}
+.sc__m.on{opacity:1;visibility:visible}
+.sc__m video,.sc__m img{width:100%;height:100%;object-fit:cover;display:block}
+.sc__play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45));transition:opacity 300ms ease}
+.sc__play span{display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#0f0f0f;font-size:14px;font-weight:500;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform 160ms var(--ease-out)}
+.sc__play span i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0f0f0f;color:#fff}
+.sc__play span i svg{width:14px;height:14px;margin-left:2px}
+.sc__play:active span{transform:scale(.97)}
+.sc__m.playing .sc__play{opacity:0;pointer-events:none}
+.sc__type{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:clamp(24px,3vw,44px);background:radial-gradient(120% 90% at 100% 0%,#2a2724 0%,#161514 60%)}
+.sc__type b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,5vw,84px);line-height:.95}
+.sc__type span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.sc__dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.sc__dots button{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);transition:width 300ms var(--ease-out),background-color 300ms ease}
+.sc__dots button.on{width:22px;background:#fff}
+.sc__dots{transition:opacity 250ms ease}.sc.is-playing .sc__dots{opacity:0;pointer-events:none}
+.sc__bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(255,255,255,.08)}
+.sc__bar i{display:block;height:100%;width:100%;background:rgba(255,255,255,.7);transform-origin:left;transform:scaleX(0)}
+@media (max-width:860px){
+  .sc{grid-template-columns:1fr}
+  .sc__r{order:-1;aspect-ratio:16/10;min-height:0}
+  .sc__l{min-height:0;padding:20px 8px 18px}
+  .sc__qm{top:8px}
+  .sc__slides{margin-top:24px}
+  .sc__foot{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){.sc__s{transform:none;filter:none}.sc__bar{display:none}}
+.tfull{padding-top:clamp(60px,7vw,100px)}
+
 /* News */
 .ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) var(--pad);padding-bottom:clamp(80px,10vw,150px)}
 .ncard{display:flex;flex-direction:column}
@@ -602,6 +657,14 @@ const TESTI = {
   ]
 };
 
+// Client stories shown in the testimonial card (video first).
+const STORIES = [
+  { kind: 'video', name: 'Diego González Picazo', role: { en: 'CEO · DIEMAR Ingeniería S.L.', es: 'CEO · DIEMAR Ingeniería S.L.' },
+    text: { en: 'Diego González Picazo, CEO of DIEMAR Ingeniería, shares his experience working with S Studio Arquitectos.', es: 'Diego González Picazo, CEO de DIEMAR Ingeniería, cuenta su experiencia trabajando con S Studio Arquitectos.' },
+    video: 'video/diego-gonzalez-diemar.mp4', poster: 'testimonio-diego', lang: { en: 'Video in Spanish', es: 'Testimonio en vídeo' } },
+  { kind: 'quote', name: TESTI.name, url: TESTI.url, role: TESTI.role, text: TESTI.pull, project: TESTI.project }
+];
+
 // News supplied by the client (titles). img: optional photo of the related project.
 const NEWS = [
   { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'The RENOLIT ALKORPLAN HUB opens in Madrid: a training, showroom and networking space designed and managed by the studio.', es: 'Abre en Madrid el RENOLIT ALKORPLAN HUB: un espacio de formación, showroom y networking diseñado y gestionado por el estudio.' }, img: 'renolit-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
@@ -637,19 +700,50 @@ const stepsBlock = () => `
     <ol class="steps">${STEPS.map((s, i) => `<li class="step"><span class="rule" style="--d:${i * 60}ms"></span><span class="step__n rv" style="--d:${i * 60}ms">${pad(i + 1)}</span><h3 class="step__t rv" style="--d:${i * 60 + 60}ms">${L(s[0])}</h3><p class="step__d rv" style="--d:${i * 60 + 120}ms">${L(s[1])}</p></li>`).join('')}</ol>
   </div></section>`;
 
+const STAR = '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .8l1.5 3.2 3.5.4-2.6 2.4.7 3.4L6 8.5 2.9 10.2l.7-3.4L1 4.4l3.5-.4z"/></svg>';
+const storyCard = () => `
+  <div class="sc rv" id="sc" role="region" aria-roledescription="${T('carousel', 'carrusel')}" aria-label="${T('Client stories', 'Historias de clientes')}">
+    <div class="sc__l">
+      <span class="sc__kick"><i>✦</i>${T('Client stories', 'Historias de clientes')}</span>
+      <span class="sc__qm" aria-hidden="true">“</span>
+      <div class="sc__slides">${STORIES.map((st, i) => `
+        <div class="sc__s ${i === 0 ? 'on' : ''}" role="group" aria-roledescription="${T('testimonial', 'testimonio')}" aria-label="${i + 1} / ${STORIES.length}" aria-hidden="${i !== 0}">
+          ${st.kind === 'video' ? `<span class="sc__tag">${T('Video testimonial · in Spanish', 'Testimonio en vídeo')}</span><p class="sc__q sc__q--desc">${L(st.text)}</p>` : `<blockquote class="sc__q" style="margin:0">“${L(st.text)}”</blockquote>`}
+        </div>`).join('')}
+      </div>
+      <div class="sc__foot">
+        <div class="sc__who" aria-live="polite" id="scWho"></div>
+        <div class="sc__ctrl"><span class="sc__ctr" id="scCtr">01/${pad(STORIES.length)}</span>
+          <button class="sc__btn" id="scPrev" aria-label="${T('Previous testimonial', 'Testimonio anterior')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <button class="sc__btn sc__btn--next" id="scNext" aria-label="${T('Next testimonial', 'Testimonio siguiente')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="sc__r">${STORIES.map((st, i) => st.kind === 'video' ? `
+      <div class="sc__m ${i === 0 ? 'on' : ''}" data-i="${i}">
+        <video src="${st.video}" poster="${img(st.poster)}" preload="metadata" playsinline aria-label="${T('Video testimonial by', 'Testimonio en vídeo de')} ${st.name}"></video>
+        <button class="sc__play" aria-label="${T('Play video', 'Reproducir vídeo')}"><span><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></i>${T('Watch the video', 'Ver el vídeo')}</span></button>
+      </div>` : `
+      <div class="sc__m ${i === 0 ? 'on' : ''}" data-i="${i}"><a class="sc__type" href="#/projects/${st.project}"><span>${T('Project', 'Proyecto')}</span><b>RENOLIT<br>ALKORPLAN</b><span>${T('Corporate showroom · Madrid', 'Showroom corporativo · Madrid')} →</span></a></div>`).join('')}
+      <div class="sc__dots">${STORIES.map((_, i) => `<button aria-label="${i + 1}" class="${i === 0 ? 'on' : ''}"></button>`).join('')}</div>
+    </div>
+    <span class="sc__bar" aria-hidden="true"><i id="scBar"></i></span>
+  </div>`;
+
 const testiBlock = (full = false) => `
   <section class="testi" aria-label="${T('Testimonials', 'Testimonios')}"><div class="wrap">
-    ${!full ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div></div>` : ''}
-    <figure class="tq">
-      <blockquote class="tq__pull rv" style="--d:80ms">“${L(TESTI.pull)}”</blockquote>
-      ${full ? `<div class="tq__body">${TESTI.body.map((b, i) => `<p class="rv" style="--d:${120 + i * 40}ms">${L(b)}</p>`).join('')}</div>` : ''}
-      <figcaption class="tq__who rv" style="--d:160ms">
+    ${!full ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p><a href="#/testimonials" class="link rv" style="--d:140ms">${T('All testimonials', 'Todos los testimonios')}</a></div></div>` : ''}
+    ${storyCard()}
+    ${full ? `<figure class="tq tfull">
+      <span class="label rv" style="grid-column:1/5">(${TESTI.name} · RENOLIT)</span>
+      <div class="tq__body" style="margin-top:0">${TESTI.body.map((b, i) => `<p class="rv" style="--d:${60 + i * 40}ms">${L(b)}</p>`).join('')}</div>
+      <figcaption class="tq__who rv">
         <span class="tq__av" aria-hidden="true">ML</span>
         <span><a href="${TESTI.url}" target="_blank" rel="noopener" class="tq__name">${TESTI.name}</a><span>${L(TESTI.role)}</span></span>
-        <span class="tq__links">${full ? btn('#/projects/' + TESTI.project, T('View the project', 'Ver el proyecto')) : btn('#/testimonials', T('Read full testimonial', 'Leer testimonio completo'))}</span>
+        <span class="tq__links">${btn('#/projects/' + TESTI.project, T('View the project', 'Ver el proyecto'))}</span>
       </figcaption>
-      ${full && LANG === 'en' ? `<p class="note">Translated from Spanish.</p>` : ''}
-    </figure>
+      ${LANG === 'en' ? `<p class="note">Translated from Spanish.</p>` : ''}
+    </figure>` : ''}
   </div></section>`;
 
 const ctaFoot = () => `
@@ -977,6 +1071,9 @@ function init(instant) {
   });
   if (words.length) { onScrollWords(); addEventListener('scroll', onScrollWords, { passive: true }); cleanups.push(() => removeEventListener('scroll', onScrollWords)); }
 
+  const sc = app.querySelector('#sc');
+  if (sc) cleanups.push(storyInit(sc));
+
   app.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => openLb(b.dataset.lb, b.dataset.cap, b)));
 
   const form = app.querySelector('#form');
@@ -1001,6 +1098,52 @@ function init(instant) {
     form.querySelectorAll('input,select,textarea').forEach(f => f.addEventListener('input', () => { const e = f.parentElement.querySelector('.err'); if (e) e.textContent = ''; }));
   }
   navState();
+}
+
+function storyInit(sc) {
+  const slides = sc.querySelectorAll('.sc__s'), meds = sc.querySelectorAll('.sc__m'), dots = sc.querySelectorAll('.sc__dots button');
+  const who = sc.querySelector('#scWho'), ctr = sc.querySelector('#scCtr'), bar = sc.querySelector('#scBar');
+  const DUR = 9000; let i = 0, t0 = performance.now(), elapsed = 0, paused = false, raf = 0;
+  const videoPlaying = () => [...sc.querySelectorAll('video')].some(v => !v.paused && !v.ended);
+  const renderWho = () => {
+    const st = STORIES[i];
+    who.innerHTML = `<b>${st.url ? `<a href="${st.url}" target="_blank" rel="noopener">${st.name}</a>` : st.name}</b><span>${L(st.role)}</span>`;
+    ctr.textContent = `${pad(i + 1)}/${pad(STORIES.length)}`;
+  };
+  const show = (n) => {
+    sc.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
+    i = (n + STORIES.length) % STORIES.length;
+    slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-hidden', j !== i); });
+    meds.forEach((m, j) => m.classList.toggle('on', j === i));
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    elapsed = 0; t0 = performance.now(); renderWho();
+  };
+  const tick = (t) => {
+    const hold = paused || videoPlaying() || reduce;
+    if (hold) t0 = t - elapsed; else elapsed = t - t0;
+    bar.style.transform = `scaleX(${Math.min(1, elapsed / DUR)})`;
+    if (elapsed >= DUR) show(i + 1);
+    raf = requestAnimationFrame(tick);
+  };
+  sc.querySelector('#scPrev').addEventListener('click', () => show(i - 1));
+  sc.querySelector('#scNext').addEventListener('click', () => show(i + 1));
+  dots.forEach((d, j) => d.addEventListener('click', () => show(j)));
+  sc.addEventListener('pointerenter', () => paused = true);
+  sc.addEventListener('pointerleave', () => paused = false);
+  sc.addEventListener('focusin', () => paused = true);
+  sc.addEventListener('focusout', () => paused = false);
+  sc.addEventListener('keydown', (e) => { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  sc.querySelectorAll('.sc__m').forEach(m => {
+    const v = m.querySelector('video'), b = m.querySelector('.sc__play');
+    if (!v) return;
+    b.addEventListener('click', () => { v.controls = true; v.play(); });
+    v.addEventListener('play', () => { m.classList.add('playing'); sc.classList.add('is-playing'); });
+    v.addEventListener('pause', () => sc.classList.remove('is-playing'));
+    v.addEventListener('ended', () => { m.classList.remove('playing'); v.controls = false; });
+  });
+  renderWho();
+  raf = requestAnimationFrame(tick);
+  return () => { cancelAnimationFrame(raf); sc.querySelectorAll('video').forEach(v => v.pause()); };
 }
 
 function navState() { nav.classList.toggle('is-solid', scrollY > 10); }
