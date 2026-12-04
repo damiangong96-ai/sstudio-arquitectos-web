@@ -147,6 +147,12 @@ section{position:relative}
 
 /* Home: intro */
 .intro{padding:clamp(96px,12vw,180px) 0 clamp(64px,8vw,120px)}
+.intro--bg{isolation:isolate;overflow:hidden;background:#111;color:#fff;min-height:min(100vh,980px);display:flex;align-items:center}
+.intro--bg > .wrap{position:relative}
+.intro--bg .words .w{opacity:.22}
+.intro--bg .words .w.on{opacity:1}
+.intro--bg .ph__bg::after{background:linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 55%,rgba(10,10,10,.1) 100%),linear-gradient(180deg,rgba(13,13,13,.2) 0%,rgba(13,13,13,0) 40%,rgba(13,13,13,.6) 85%,#0d0d0d 100%)}
+.intro--bg .label{color:rgba(255,255,255,.8)}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
 .intro__txt{grid-column:4/13;margin:0;font-size:clamp(26px,3.3vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:400;text-indent:clamp(60px,10vw,160px)}
@@ -345,6 +351,8 @@ section{position:relative}
 .ph--dark .ph__bg::after{background:linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,.35) 45%,rgba(10,10,10,0) 75%),linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,0) 25%)}
 .ph--dark .ph__crumb{color:rgba(255,255,255,.7)}
 .nav.is-light{color:#fff}
+.nav.is-light.is-solid{background:rgba(13,13,13,.55)}
+.nav.is-light.is-solid::after{background:rgba(255,255,255,.1)}
 .nav.is-light .lang{border-color:rgba(255,255,255,.3)}
 .nav.is-light .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 @media (max-width:760px){
@@ -804,7 +812,7 @@ const vHome = () => `
     </div>
   </section>
 
-  <section class="intro" id="intro"><div class="wrap g12">
+  <section class="intro intro--bg" id="intro">${phBg('bg-escalera', '30% 40%')}<div class="wrap g12">
     <span class="label rv">(${T('The studio', 'El estudio')})</span>
     <p class="intro__txt words">${T('We design residential, commercial and workplace spaces with one clear idea: that architecture should solve, communicate and endure.', 'Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.')}</p>
   </div></section>
@@ -1173,10 +1181,10 @@ function storyInit(sc) {
 }
 
 function navState() {
-  const dh = app.querySelector('.ph--dark');
-  const overDark = dh && scrollY < dh.offsetHeight - 76;
-  nav.classList.toggle('is-light', !!overDark);
-  nav.classList.toggle('is-solid', !overDark && scrollY > 10);
+  const y = 38;
+  const overDark = [...app.querySelectorAll('.ph--dark,.intro--bg,.dark')].some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+  nav.classList.toggle('is-light', overDark);
+  nav.classList.toggle('is-solid', scrollY > 10);
 }
 addEventListener('scroll', navState, { passive: true });
 
