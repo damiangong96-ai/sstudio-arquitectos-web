@@ -331,6 +331,30 @@ section{position:relative}
 .ph__lead{grid-column:8/13;margin:clamp(30px,4vw,56px) 0 0;color:var(--ink-2);text-indent:44px;font-size:17px}
 .ph__sub{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,40px);letter-spacing:0;line-height:1.1;margin:18px 0 0}
 
+/* Page header with background photo (Contact, News, Testimonials) */
+.ph--bg{isolation:isolate;overflow:hidden;min-height:min(88vh,860px);display:flex;align-items:flex-end;padding-bottom:clamp(48px,6vw,96px)}
+.ph--bg > .wrap{position:relative}
+.ph__bg{position:absolute;inset:0;z-index:-1}
+.ph__bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2200ms var(--ease-out)}
+.ph__bg.in img{transform:none}
+.ph__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,249,246,.9) 0%,rgba(251,249,246,.62) 38%,rgba(251,249,246,0) 72%),linear-gradient(180deg,rgba(251,249,246,.55) 0%,rgba(251,249,246,0) 22%,rgba(251,249,246,0) 70%,rgba(255,255,255,.85) 100%)}
+.ph--bg .ph__crumb{color:var(--ink-2)}
+.ph--bg .ph__lead{color:var(--ink)}
+/* dark variant (Contact) */
+.ph--dark{color:#fff;background:#141414}
+.ph--dark .ph__bg::after{background:linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,.35) 45%,rgba(10,10,10,0) 75%),linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,0) 25%)}
+.ph--dark .ph__crumb{color:rgba(255,255,255,.7)}
+.nav.is-light{color:#fff}
+.nav.is-light .lang{border-color:rgba(255,255,255,.3)}
+.nav.is-light .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+@media (max-width:760px){
+  .ph--dark .ph__bg::after{background:linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,.15) 35%,rgba(10,10,10,.65) 100%)}
+}
+@media (max-width:760px){
+  .ph--bg{min-height:76vh}
+  .ph__bg::after{background:linear-gradient(180deg,rgba(251,249,246,.55) 0%,rgba(251,249,246,.2) 30%,rgba(251,249,246,.75) 62%,rgba(255,255,255,.95) 100%)}
+}
+
 /* Projects listing */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
@@ -524,6 +548,7 @@ const MARK = `<span class="mark">${SS}</span>`;
 const LOGO = (sup = false) => `${MARK}<span class="logo__txt"><span class="logo__w">S Studio${sup ? '<sup>®</sup>' : ''}</span><span class="logo__s">ARQUITECTOS</span></span>`;
 const img = (n) => `img/${n}.webp`;
 const btn = (href, txt, light) => `<a href="${href}" class="btn${light ? ' btn--light' : ''}"><span class="btn__txt">${txt}</span><span class="btn__ico">${ARROW}</span></a>`;
+const phBg = (n, pos = '50% 50%') => `<div class="ph__bg" data-bg><img src="${img(n)}" alt="" style="object-position:${pos}" decoding="async"></div>`;
 const media = (n, alt, cls = '', d = 0, eager = false, tag = 'div', attrs = '') => `<${tag} class="media ${cls}" style="--d:${d}ms" ${attrs}><div class="media__c"><img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div></${tag}>`;
 const chars = (t, d = 0) => [...t].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i};--d:${d}ms">${c}</span>`).join('');
 const pad = (n) => String(n).padStart(2, '0');
@@ -930,7 +955,7 @@ const vServices = () => `
   ${ctaFoot()}`;
 
 const vNews = () => `
-  <section class="ph"><div class="wrap">
+  <section class="ph ph--bg">${phBg('bg-madera', '60% 50%')}<div class="wrap">
     <div class="ph__crumb rv">(${T('News', 'Noticias')})</div>
     <h1 class="rv" style="--d:60ms">${T('News', 'Noticias')}</h1>
     <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Projects, openings and news from the studio.', 'Proyectos, inauguraciones y novedades del estudio.')}</p></div>
@@ -947,7 +972,7 @@ const vNews = () => `
   ${ctaFoot()}`;
 
 const vTestimonials = () => `
-  <section class="ph" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
+  <section class="ph ph--bg">${phBg('bg-salon', '70% 60%')}<div class="wrap">
     <div class="ph__crumb rv">(${T('Testimonials', 'Testimonios')})</div>
     <h1 class="rv" style="--d:60ms">${T('Testimonials', 'Testimonios')}</h1>
     <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div>
@@ -956,7 +981,7 @@ const vTestimonials = () => `
   ${ctaFoot()}`;
 
 const vContact = () => `
-  <section class="ph"><div class="wrap">
+  <section class="ph ph--bg ph--dark">${phBg('bg-escalera', '50% 35%')}<div class="wrap">
     <div class="ph__crumb rv">(${T('Contact', 'Contacto')})</div>
     <h1 class="rv" style="--d:60ms">${T('Tell us about<br><span class="it">your project.</span>', 'Cuéntanos<br>tu <span class="it">proyecto.</span>')}</h1>
   </div></section>
@@ -1053,6 +1078,7 @@ function init(instant) {
   });
   cleanups.push(() => io.disconnect());
 
+  app.querySelectorAll('[data-bg]').forEach(b => requestAnimationFrame(() => b.classList.add('in')));
   const hero = app.querySelector('#hero');
   if (hero) {
     const im = hero.querySelector('.hero__img img');
@@ -1146,7 +1172,12 @@ function storyInit(sc) {
   return () => { cancelAnimationFrame(raf); sc.querySelectorAll('video').forEach(v => v.pause()); };
 }
 
-function navState() { nav.classList.toggle('is-solid', scrollY > 10); }
+function navState() {
+  const dh = app.querySelector('.ph--dark');
+  const overDark = dh && scrollY < dh.offsetHeight - 76;
+  nav.classList.toggle('is-light', !!overDark);
+  nav.classList.toggle('is-solid', !overDark && scrollY > 10);
+}
 addEventListener('scroll', navState, { passive: true });
 
 /* menu + language (delegated, since nav is re-rendered) */
