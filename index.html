@@ -64,6 +64,17 @@ section{position:relative}
 .brand__name b{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .brand__name span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
 
+/* Logo lockup (same as hero, scaled by font-size) */
+.logo{display:flex;align-items:center;gap:.16em;font-size:30px;flex-shrink:0;line-height:1}
+.logo .mark{width:.92em;height:.92em}
+.logo__txt{display:flex;flex-direction:column}
+.logo__w{display:flex;align-items:flex-start;font-weight:500;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
+.logo__w sup{font-size:.22em;font-weight:400;letter-spacing:0;margin:.05em 0 0 .2em}
+.logo__s{margin-top:.24em;padding-left:.04em;font-size:max(8.5px,.29em);font-weight:500;letter-spacing:.52em;line-height:1;white-space:nowrap}
+.foot .logo{font-size:clamp(44px,4.8vw,76px)}
+.foot .logo .mark{width:.82em;height:.82em}
+.foot .logo__s{font-size:max(10px,.16em);letter-spacing:.62em;margin-top:.2em;color:rgba(255,255,255,.75)}
+
 /* Nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--ink);transition:background-color 300ms ease,backdrop-filter 300ms ease}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -144,7 +155,7 @@ section{position:relative}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
 .intro__txt{grid-column:4/13;margin:0;font-size:clamp(26px,3.3vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:400;text-indent:clamp(60px,10vw,160px)}
-.spaces{padding:0 0 clamp(80px,10vw,150px)}
+.spaces{padding:clamp(96px,12vw,170px) 0 clamp(80px,10vw,150px)}
 .spaces__grid{align-items:end}
 .spaces__title{grid-column:1/8}
 .spaces__title h2{margin:0;white-space:nowrap;font-weight:400;font-size:clamp(60px,10.6vw,176px);line-height:.85;letter-spacing:-.06em}
@@ -462,6 +473,7 @@ const L = (o) => (o && typeof o === 'object' && 'en' in o) ? o[LANG] : o;
 const ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M4.5 3H11v6.5"/></svg>';
 const SS = '<svg viewBox="0 0 397 431" aria-hidden="true"><g fill="currentColor"><path d="M119 0A119 119 0 0 0 119 238Z"/><path d="M0 311H119V430A119 119 0 0 1 0 311Z"/><path d="M267 0A119 119 0 0 0 267 238Z"/><path d="M129 191A120 120 0 0 1 129 431Z"/><path d="M277 0A120 120 0 0 1 397 120H277Z"/><path d="M277 191A120 120 0 0 1 277 431Z"/></g></svg>';
 const MARK = `<span class="mark">${SS}</span>`;
+const LOGO = (sup = false) => `${MARK}<span class="logo__txt"><span class="logo__w">S Studio${sup ? '<sup>®</sup>' : ''}</span><span class="logo__s">ARQUITECTOS</span></span>`;
 const img = (n) => `img/${n}.webp`;
 const btn = (href, txt, light) => `<a href="${href}" class="btn${light ? ' btn--light' : ''}"><span class="btn__txt">${txt}</span><span class="btn__ico">${ARROW}</span></a>`;
 const media = (n, alt, cls = '', d = 0, eager = false, tag = 'div', attrs = '') => `<${tag} class="media ${cls}" style="--d:${d}ms" ${attrs}><div class="media__c"><img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div></${tag}>`;
@@ -610,11 +622,11 @@ const byCat = (k) => PROJECTS.filter(p => p.cat === k || (p.also || []).includes
 /* ================= Shared blocks ================= */
 const langHTML = () => `<div class="lang" role="group" aria-label="${T('Language', 'Idioma')}"><button data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button><button data-lang="es" aria-pressed="${LANG === 'es'}" lang="es">ES</button></div>`;
 const navHTML = (key) => `
-  <a href="#/" class="brand" aria-label="S Studio Arquitectos — Home">${MARK}<span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span></a>
+  <a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO()}</a>
   <nav class="nav__links" aria-label="${T('Main', 'Principal')}">${NAV.map(n => `<a href="${n[1]}" class="${n[0] === key ? 'is-on' : ''}">${L(n[2])}</a>`).join('')}</nav>
   <div class="nav__end">${langHTML()}<button class="menu-btn" data-menu aria-expanded="false" aria-controls="mm">${T('Menu', 'Menú')}</button></div>`;
 const mmHTML = () => `
-  <div class="mm__top"><a href="#/" class="brand">${MARK}<span class="brand__name"><b>S Studio</b><span>Arquitectos</span></span></a><button class="menu-btn" data-close style="display:inline-flex">${T('Close', 'Cerrar')}</button></div>
+  <div class="mm__top"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO()}</a><button class="menu-btn" data-close style="display:inline-flex">${T('Close', 'Cerrar')}</button></div>
   <nav class="mm__links">${NAV.map((n, i) => `<a href="${n[1]}" style="transition-delay:${60 + i * 40}ms"><small>${pad(i + 1)}</small>${L(n[2])}</a>`).join('')}</nav>
   <div class="mm__foot">${langHTML()}<a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a></div>`;
 
@@ -655,7 +667,7 @@ const ctaFoot = () => `
     </div></div>
     <footer class="foot"><div class="wrap">
       <div class="g12">
-        <div class="foot__brand"><div class="flock">${MARK}<div><div class="flock__w">S Studio<sup>®</sup></div><span class="flock__s">ARQUITECTOS</span></div></div></div>
+        <div class="foot__brand"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO(true)}</a></div>
         <div class="foot__col"><h3>${T('Navigation', 'Navegación')}</h3>${NAV.map(n => `<a href="${n[1]}">${L(n[2])}</a>`).join('')}</div>
         <div class="foot__col"><h3>${T('Projects', 'Proyectos')}</h3>${catOrder.map(k => `<a href="#/projects/category/${k}">${L(CATS[k].name)}</a>`).join('')}</div>
         <div class="foot__col foot__col--wide"><h3>${T('Contact', 'Contacto')}</h3><a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a><span>Asura 77, Madrid</span></div>
@@ -685,6 +697,14 @@ const vHome = () => `
     <p class="intro__txt words">${T('We design residential, commercial and workplace spaces with one clear idea: that architecture should solve, communicate and endure.', 'Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.')}</p>
   </div></section>
 
+  <section class="dark svc"><div class="wrap">
+    <div class="head">
+      <span class="label rv">(${T('Services', 'Servicios')})</span>
+      <div class="head__side"><p class="rv" style="--d:80ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
+    </div>
+    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.s)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
+  </div></section>
+
   <section class="spaces"><div class="wrap">
     <div class="g12 spaces__grid">
       <div class="spaces__title">
@@ -709,14 +729,6 @@ const vHome = () => `
       <div class="head__side"><p class="rv" style="--d:80ms">${T('Residential, commercial, workplace and hospitality architecture. Every project begins with attentive listening and ends in the built detail.', 'Arquitectura residencial, comercial, de oficinas y hospitality. Cada proyecto parte de una escucha atenta y termina en el detalle construido.')}</p><a href="#/projects" class="link rv" style="--d:140ms">${T('View all projects', 'Ver todos los proyectos')}</a></div>
     </div>
     <div class="wgrid">${card(PROJECTS[0], 'w1')}${card(PROJECTS[1], 'w2', 120)}${card(PROJECTS[2], 'w3')}</div>
-  </div></section>
-
-  <section class="dark svc"><div class="wrap">
-    <div class="head">
-      <span class="label rv">(${T('Services', 'Servicios')})</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
-    </div>
-    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.s)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
   </div></section>
 
   ${stepsBlock()}
