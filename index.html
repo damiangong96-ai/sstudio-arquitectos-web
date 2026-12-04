@@ -65,15 +65,14 @@ section{position:relative}
 .brand__name span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
 
 /* Logo lockup (same as hero, scaled by font-size) */
-.logo{display:flex;align-items:center;gap:.16em;font-size:30px;flex-shrink:0;line-height:1}
-.logo .mark{width:.92em;height:.92em}
+.logo{display:flex;align-items:center;gap:.18em;font-size:30px;flex-shrink:0;line-height:1}
+.logo .mark{width:.95em;height:.95em;border-width:max(1px,.022em)}
 .logo__txt{display:flex;flex-direction:column}
 .logo__w{display:flex;align-items:flex-start;font-weight:500;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
 .logo__w sup{font-size:.22em;font-weight:400;letter-spacing:0;margin:.05em 0 0 .2em}
-.logo__s{margin-top:.24em;padding-left:.04em;font-size:max(8.5px,.29em);font-weight:500;letter-spacing:.52em;line-height:1;white-space:nowrap}
+.logo__s{margin-top:.26em;padding-left:.04em;font-size:.28em;font-weight:500;letter-spacing:.5em;line-height:1;white-space:nowrap}
 .foot .logo{font-size:clamp(44px,4.8vw,76px)}
-.foot .logo .mark{width:.82em;height:.82em}
-.foot .logo__s{font-size:max(10px,.16em);letter-spacing:.62em;margin-top:.2em;color:rgba(255,255,255,.75)}
+.foot .logo__s{color:rgba(255,255,255,.75)}
 
 /* Nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--ink);transition:background-color 300ms ease,backdrop-filter 300ms ease}
@@ -142,13 +141,9 @@ section{position:relative}
 .scroll{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.3;opacity:.8}
 .scroll i{display:block;width:1px;height:36px;margin-top:10px;background:currentColor;opacity:.5;transform-origin:top;animation:drip 2.2s var(--ease-io) infinite}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.lockup{margin-top:auto;display:flex;align-items:center;gap:.1em;font-size:clamp(66px,17.2vw,290px);padding-bottom:clamp(18px,2.4vw,36px)}
-.lockup .mark{width:.76em;height:.76em;border-width:max(1px,.006em);transform:scale(.85);opacity:0;transition:transform 1200ms var(--ease-out),opacity 700ms ease;transition-delay:200ms}
-.lockup.in .mark{transform:none;opacity:1}
-.lockup__txt{display:flex;flex-direction:column}
-.lockup__word{display:flex;align-items:flex-start;font-weight:500;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
-.lockup__word sup{font-size:.13em;letter-spacing:0;font-weight:400;margin:.1em 0 0 .25em}
-.lockup__sub{margin-top:.14em;padding-left:.04em;font-size:.088em;font-weight:500;letter-spacing:.62em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.hero .logo{margin-top:auto;font-size:clamp(50px,13vw,220px);padding-bottom:clamp(22px,3vw,44px)}
+.hero .logo .mark{transform:scale(.85);opacity:0;transition:transform 1200ms var(--ease-out),opacity 700ms ease;transition-delay:200ms}
+.hero .logo.in .mark{transform:none;opacity:1}
 
 /* Home: intro */
 .intro{padding:clamp(96px,12vw,180px) 0 clamp(64px,8vw,120px)}
@@ -438,8 +433,6 @@ section{position:relative}
   .scroll{display:none}
   .next .media{margin-top:24px}
   .news-empty__card div{justify-self:start}
-  .lockup{gap:.08em}
-  .lockup__sub{letter-spacing:.42em}
   .cat__h{flex-direction:column;gap:6px}
   .tq__pull,.tq__body{grid-column:1/-1}.tq__body{columns:1}.tq__links{margin-left:0}
   .ngrid{grid-template-columns:1fr}
@@ -447,8 +440,8 @@ section{position:relative}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .rv,.media,.media__c,.media img,.ch,.rule,.hero__img img,.mm__links a,.svc__t,.next__l b,.lockup .mark{transform:none!important;clip-path:none!important;transition-property:opacity!important;transition-duration:300ms!important}
-  .media,.media__c,.ch,.rule,.lockup .mark{opacity:1}
+  .rv,.media,.media__c,.media img,.ch,.rule,.hero__img img,.mm__links a,.svc__t,.next__l b,.hero .logo .mark{transform:none!important;clip-path:none!important;transition-property:opacity!important;transition-duration:300ms!important}
+  .media,.media__c,.ch,.rule,.hero .logo .mark{opacity:1}
   .marquee,.scroll i{animation:none}
   #app,#app.leaving,#app.entering{transform:none}
 }
@@ -688,7 +681,7 @@ const vHome = () => `
         </div>
         <a href="#intro" class="scroll rv" style="--d:240ms" data-scroll><span>Scroll</span><span>Down</span><i></i></a>
       </div>
-      <div class="lockup" id="lockup" role="img" aria-label="S Studio Arquitectos">${MARK}<div class="lockup__txt"><div class="lockup__word"><span class="line">${chars('S Studio', 250)}</span><sup class="rv" style="--d:700ms">®</sup></div><span class="lockup__sub rv" style="--d:650ms">ARQUITECTOS</span></div></div>
+      <div class="logo" id="lockup" role="img" aria-label="S Studio Arquitectos">${MARK}<span class="logo__txt"><span class="logo__w"><span class="line">${chars('S Studio', 250)}</span><sup class="rv" style="--d:700ms">®</sup></span><span class="logo__s rv" style="--d:650ms">ARQUITECTOS</span></span></div>
     </div>
   </section>
 
@@ -969,7 +962,7 @@ function init(instant) {
   const hero = app.querySelector('#hero');
   if (hero) {
     const im = hero.querySelector('.hero__img img');
-    const start = () => { hero.classList.add('ready'); app.querySelector('#lockup').classList.add('in'); hero.querySelectorAll('.ch,.lockup .rv').forEach(c => c.classList.add('in')); };
+    const start = () => { hero.classList.add('ready'); app.querySelector('#lockup').classList.add('in'); hero.querySelectorAll('.ch,.logo .rv').forEach(c => c.classList.add('in')); };
     if (im.complete || instant) requestAnimationFrame(start); else { im.addEventListener('load', start, { once: true }); setTimeout(start, 1200); }
   }
   app.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('intro').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
