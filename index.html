@@ -212,32 +212,35 @@ section{position:relative}
 .marquee a:nth-child(even) .mq__t{font-family:var(--serif);font-style:italic;letter-spacing:-.01em}
 .mq__dot{width:.14em;height:.14em;border-radius:50%;background:currentColor;opacity:.25}
 @keyframes mq{to{transform:translateX(-50%)}}
-.amb__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
+.amb__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--pad);margin-top:clamp(40px,5vw,64px)}
 .amb__i{display:block;border-top:1px solid var(--line);padding-top:16px}
 .amb__i b{display:block;font-weight:500;font-size:17px;letter-spacing:-.02em;margin:6px 0 4px}
 .amb__i span{font-size:14px;color:var(--mute)}
 .amb__i small{font-size:13px;color:var(--mute)}
 
-/* Testimonials (text only) */
+/* Testimonial */
 .testi{background:var(--tile);padding:clamp(80px,10vw,140px) 0}
-.ts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
-.ts::-webkit-scrollbar{display:none}
-.ts__s{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-content:start}
-.ts__q{grid-column:1/11;margin:0;font-size:clamp(30px,4vw,64px);line-height:1.1;letter-spacing:-.04em;font-weight:400;text-wrap:pretty}
-.ts__who{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin-top:clamp(32px,4vw,56px)}
-.ts__who .mark{width:56px;height:56px}
-.ts__who b{display:block;font-weight:400;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.025em}
-.ts__who span span{display:block;font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
-.ts__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(28px,3vw,44px);padding-top:20px;border-top:1px solid rgba(13,13,13,.12)}
-.ts__ctr{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ts__ctr b{color:var(--ink);font-weight:500}
-.ts__btns{display:flex;gap:8px}
-.ts__btn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(13,13,13,.18);transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out),opacity 200ms ease}
-.ts__btn svg{width:16px;height:16px}
-.ts__btn:active{transform:scale(.95)}
-.ts__btn:disabled{opacity:.3;cursor:default}
-@media (hover:hover) and (pointer:fine){.ts__btn:not(:disabled):hover{background:var(--ink);color:#fff;border-color:var(--ink)}}
-.note{margin-top:20px;font-size:13px;color:var(--mute)}
+.tq{margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
+.tq__pull{grid-column:1/11;margin:0;font-size:clamp(30px,4vw,64px);line-height:1.1;letter-spacing:-.04em;font-weight:400;text-wrap:pretty}
+.tq__body{grid-column:5/12;margin-top:clamp(36px,4vw,64px);columns:2;column-gap:var(--pad)}
+.tq__body p{margin:0 0 16px;color:var(--ink-2);font-size:16px;line-height:1.6;break-inside:avoid}
+.tq__who{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px);padding-top:24px;border-top:1px solid rgba(13,13,13,.12)}
+.tq__av{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:500;letter-spacing:.04em;flex-shrink:0}
+.tq__name{display:inline-block;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.025em;border-bottom:1px solid rgba(13,13,13,.25);transition:border-color 200ms ease}
+@media (hover:hover) and (pointer:fine){.tq__name:hover{border-color:var(--ink)}}
+.tq__who > span:nth-child(2) > span{display:block;font-size:clamp(15px,1.2vw,18px);color:var(--mute)}
+.tq__links{margin-left:auto}
+.note{margin-top:20px;font-size:13px;color:var(--mute);grid-column:1/-1}
+
+/* News */
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) var(--pad);padding-bottom:clamp(80px,10vw,150px)}
+.ncard{display:flex;flex-direction:column}
+.ncard .media,.ncard__ph{aspect-ratio:4/3}
+.ncard__ph{background:var(--tile);display:flex;align-items:flex-end;padding:clamp(20px,2.4vw,32px)}
+.ncard__ph b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(48px,6vw,96px);line-height:.9;letter-spacing:-.01em}
+.ncard__tag{margin:18px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ncard h2{margin:0 0 12px;font-weight:400;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.045em;line-height:1.05}
+.ncard p{margin:0 0 20px;color:var(--ink-2);max-width:46ch}
 
 /* CTA + Footer */
 .cta{padding:clamp(80px,10vw,150px) 0 clamp(70px,9vw,120px)}
@@ -344,9 +347,10 @@ section{position:relative}
 .sd__n{grid-column:1/2;font-size:14px;color:var(--mute);padding-top:12px}
 .sd__b{grid-column:2/7}
 .sd__b h2{margin:0 0 18px;font-weight:400;font-size:clamp(32px,3.8vw,60px);letter-spacing:-.05em;line-height:1}
-.sd__b p{margin:0 0 24px;color:var(--ink-2);max-width:46ch}
+.sd__b p{margin:0;color:var(--ink-2);max-width:46ch;font-size:17px;line-height:1.6}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .tags li{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--tile);font-size:13px;font-weight:500}
+.sd__img{grid-column:8/13;aspect-ratio:4/3}
 .sd__ph{grid-column:8/13;aspect-ratio:4/3;background:var(--tile);display:flex;flex-direction:column;justify-content:space-between;padding:20px}
 .sd__ph b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(64px,7vw,120px);line-height:.8;color:var(--tile-2)}
 .sd__ph span{font-size:13px;color:var(--mute)}
@@ -398,7 +402,7 @@ section{position:relative}
 @media (max-width:760px){
   .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.step__n,.step__t,.step__d,.ph__lead,
   .pd-head__t,.pd-head .ficha,.pd-txt .label,.pd-txt h2,.pd-txt__body,.g-l,.g-r,.g-mid,.obra__txt,.obra__imgs,.next__l,.next .media,
-  .sd__n,.sd__b,.sd__ph,.ct__info,.form,.sent,.foot__brand,.prow > a.media,.prow__b,.ts__q,.news-empty__card p,.news-empty__card div{grid-column:1/-1}
+  .sd__n,.sd__b,.sd__ph,.sd__img,.ct__info,.form,.sent,.foot__brand,.prow > a.media,.prow__b,.ts__q,.news-empty__card p,.news-empty__card div{grid-column:1/-1}
   .intro__txt{text-indent:40px}
   .spaces__title h2{white-space:normal}
   .spaces__title p{margin-right:0}
@@ -426,6 +430,8 @@ section{position:relative}
   .lockup{gap:.08em}
   .lockup__sub{letter-spacing:.42em}
   .cat__h{flex-direction:column;gap:6px}
+  .tq__pull,.tq__body{grid-column:1/-1}.tq__body{columns:1}.tq__links{margin-left:0}
+  .ngrid{grid-template-columns:1fr}
   .nav .lang{height:36px}.nav .lang button{height:28px;min-width:34px;padding:0 8px}
 }
 
@@ -478,7 +484,8 @@ const CATS = {
   'comercial-retail': { name: { en: 'Commercial & Retail', es: 'Comercial & Retail' }, desc: { en: 'Retail premises, shops and showrooms', es: 'Locales comerciales, tiendas y showrooms' } },
   'residencial': { name: { en: 'Residential', es: 'Residencial' }, desc: { en: 'Homes, renovations and interiors', es: 'Viviendas, reformas e interiorismo' } },
   'hospitality': { name: { en: 'Hospitality', es: 'Hospitality' }, desc: { en: 'Hotels, restaurants and leisure venues', es: 'Hoteles, restauración y espacios de ocio' }, lead: { en: 'Hotels, restaurants and leisure venues where architecture and interior design give shape to hospitality.', es: 'Hoteles, restaurantes y espacios de ocio donde la arquitectura y el interiorismo dan forma a la hospitalidad.' } },
-  'workplace': { name: { en: 'Workplace', es: 'Workplace' }, desc: { en: 'Offices and fit-out', es: 'Oficinas y fit-out' }, lead: { en: 'Office design and fit-out: efficient, flexible workspaces aligned with each company’s culture.', es: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' } }
+  'workplace': { name: { en: 'Workplace', es: 'Workplace' }, desc: { en: 'Offices and fit-out', es: 'Oficinas y fit-out' }, lead: { en: 'Office design and fit-out: efficient, flexible workspaces aligned with each company’s culture.', es: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' } },
+  'landscape': { name: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' }, desc: { en: 'Gardens, terraces, beach clubs and outdoor spaces', es: 'Jardines, terrazas, beach clubs y espacios exteriores' }, lead: { en: 'Outdoor spaces that establish a natural dialogue between architecture and landscape.', es: 'Espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje.' } }
 };
 const FICHA_L = [{ en: 'Project', es: 'Proyecto' }, { en: 'Typology', es: 'Tipología' }, { en: 'Sector', es: 'Sector' }, { en: 'Location', es: 'Ubicación' }, { en: 'Project type', es: 'Tipo de proyecto' }];
 
@@ -504,7 +511,7 @@ const PROJECTS = [
     obra: true
   },
   {
-    slug: 'mediterranean-outdoor-living', cat: 'residencial', title: { en: 'Mediterranean Outdoor Living', es: 'Mediterranean Outdoor Living' }, sub: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' }, place: 'Ibiza',
+    slug: 'mediterranean-outdoor-living', cat: 'residencial', also: ['landscape'], title: { en: 'Mediterranean Outdoor Living', es: 'Mediterranean Outdoor Living' }, sub: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' }, place: 'Ibiza',
     cover: 'med-lounge',
     excerpt: { en: 'Outdoor spaces that become a natural extension of the architecture: a garden and lounge area with natural stone, Mediterranean planting and ambient lighting.', es: 'Espacios exteriores que se convierten en una extensión natural de la arquitectura: jardín y zona lounge con piedra natural, vegetación mediterránea e iluminación ambiental.' },
     ficha: [['Private residence', 'Vivienda particular'], ['Garden and lounge area', 'Jardín y zona lounge'], ['Residential', 'Residencial'], ['Ibiza, Spain', 'Ibiza, España'], ['Architecture, interior design and landscaping', 'Arquitectura, interiorismo y paisajismo']],
@@ -545,13 +552,26 @@ const PROJECTS = [
   }
 ];
 
-// Five services in the client’s order. Final texts and reference photos pending from the client.
+// Six services, texts supplied by the client (EN) with Spanish translation. img: reference photo (null = pending).
 const SERVICES = [
-  { t: { en: 'Architecture', es: 'Arquitectura' }, d: { en: 'New builds, refurbishments and extensions. Basic and execution projects, permits and site supervision.', es: 'Obra nueva, rehabilitación y ampliaciones. Proyecto básico y de ejecución, licencias y dirección facultativa.' }, tags: [['Single-family homes', 'Viviendas unifamiliares'], ['Building refurbishment', 'Rehabilitación de edificios'], ['Change of use', 'Cambios de uso'], ['Permits and licensing', 'Licencias y tramitación']] },
-  { t: { en: 'Interior Design', es: 'Interiorismo' }, d: { en: 'Residential and corporate interiors: layout, materials, lighting, bespoke furniture and final styling.', es: 'Diseño interior residencial y corporativo: distribución, materiales, iluminación, mobiliario a medida y estilismo final.' }, tags: [['Residential interiors', 'Interiorismo residencial'], ['Corporate interiors', 'Interiorismo corporativo'], ['Bespoke furniture', 'Mobiliario a medida'], ['Lighting', 'Iluminación']] },
-  { t: { en: 'Landscape & Outdoor Design', es: 'Paisajismo y diseño exterior' }, d: { en: 'Gardens, terraces and outdoor living areas designed as a natural extension of the architecture.', es: 'Jardines, terrazas y zonas de estar exteriores diseñados como una extensión natural de la arquitectura.' }, tags: [['Gardens', 'Jardines'], ['Terraces and lounges', 'Terrazas y zonas lounge'], ['Outdoor lighting', 'Iluminación exterior'], ['Mediterranean planting', 'Vegetación mediterránea']] },
-  { t: { en: 'Events & Ephemeral Architecture', es: 'Eventos y arquitectura efímera' }, d: { en: 'Temporary spaces, stands and installations that turn a brand or a celebration into an experience.', es: 'Espacios temporales, stands e instalaciones que convierten una marca o una celebración en una experiencia.' }, tags: [['Stands and showrooms', 'Stands y showrooms'], ['Events', 'Eventos'], ['Installations', 'Instalaciones'], ['Brand experience', 'Experiencia de marca']] },
-  { t: { en: 'Renovations & Integrated Project Management', es: 'Reformas y gestión integral de proyectos' }, d: { en: 'Home and commercial renovations with a single point of contact: budgets, contracting, cost control, quality, timelines and turnkey delivery.', es: 'Reformas de viviendas y locales con un único interlocutor: presupuestos, contratación, control de costes, calidad, plazos y entrega llave en mano.' }, tags: [['Home renovations', 'Reforma de viviendas'], ['Kitchens and bathrooms', 'Cocinas y baños'], ['Project management', 'Project management'], ['Turnkey delivery', 'Entrega llave en mano']] }
+  { img: 'svc-arquitectura', t: { en: 'Architecture', es: 'Arquitectura' },
+    s: { en: 'Distinctive architectural spaces that balance aesthetics, functionality and identity.', es: 'Espacios arquitectónicos singulares que equilibran estética, funcionalidad e identidad.' },
+    d: { en: 'We create distinctive architectural spaces that balance aesthetics, functionality and identity. Our approach combines contemporary design, sensitivity to the surroundings and attention to detail, with a special focus on residential, hospitality and commercial projects.', es: 'Creamos espacios arquitectónicos singulares que equilibran estética, funcionalidad e identidad. Nuestro enfoque combina diseño contemporáneo, sensibilidad hacia el entorno y atención al detalle, con especial foco en proyectos residenciales, de hospitality y comerciales.' } },
+  { img: 'svc-interiorismo', t: { en: 'Interior Design', es: 'Interiorismo' },
+    s: { en: 'Sophisticated, timeless interiors that reflect the identity and lifestyle of each client.', es: 'Interiores sofisticados y atemporales que reflejan la identidad y el estilo de vida de cada cliente.' },
+    d: { en: 'We design sophisticated and timeless interiors, carefully selecting materials, textures, lighting and furniture to create unique atmospheres that reflect the identity and lifestyle of each client.', es: 'Diseñamos interiores sofisticados y atemporales, seleccionando cuidadosamente materiales, texturas, iluminación y mobiliario para crear atmósferas únicas que reflejan la identidad y el estilo de vida de cada cliente.' } },
+  { img: 'svc-landscape', t: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' },
+    s: { en: 'Outdoor spaces in natural dialogue between architecture and landscape.', es: 'Espacios exteriores en diálogo natural entre arquitectura y paisaje.' },
+    d: { en: 'We create outdoor spaces that establish a natural dialogue between architecture and landscape. Specialising in Mediterranean design, beach clubs, private villas, terraces and hospitality environments, we combine vegetation, materials, lighting and outdoor furniture to enhance the experience of living outdoors.', es: 'Creamos espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje. Especializados en diseño mediterráneo, beach clubs, villas privadas, terrazas y entornos de hospitality, combinamos vegetación, materiales, iluminación y mobiliario exterior para potenciar la experiencia de vivir al aire libre.' } },
+  { img: null, t: { en: 'Events & Ephemeral Architecture', es: 'Events & Ephemeral Architecture' },
+    s: { en: 'Temporary spaces and immersive experiences for exclusive events, weddings and brand activations.', es: 'Espacios temporales y experiencias inmersivas para eventos exclusivos, bodas y activaciones de marca.' },
+    d: { en: 'We design temporary spaces and immersive experiences for exclusive events, weddings, brand activations and private celebrations. From creative direction and spatial design to scenography, decorative lighting and technical coordination, we transform spaces into memorable experiences.', es: 'Diseñamos espacios temporales y experiencias inmersivas para eventos exclusivos, bodas, activaciones de marca y celebraciones privadas. Desde la dirección creativa y el diseño espacial hasta la escenografía, la iluminación decorativa y la coordinación técnica, transformamos los espacios en experiencias memorables.' } },
+  { img: null, t: { en: 'Renovation & Refurbishment', es: 'Reformas y rehabilitación' },
+    s: { en: 'Comprehensive architecture and interior solutions that transform existing properties.', es: 'Soluciones integrales de arquitectura e interiorismo que transforman inmuebles existentes.' },
+    d: { en: 'We transform existing properties through comprehensive architectural and interior design solutions, enhancing their functionality, aesthetics and value while respecting the character of each space.', es: 'Transformamos inmuebles existentes mediante soluciones integrales de arquitectura e interiorismo, mejorando su funcionalidad, su estética y su valor, respetando el carácter de cada espacio.' } },
+  { img: 'svc-gestion', t: { en: 'Integrated Project Management', es: 'Gestión integral de proyectos' },
+    s: { en: 'Every stage overseen, from initial concept to final delivery.', es: 'Supervisamos cada fase, desde el concepto inicial hasta la entrega final.' },
+    d: { en: 'We provide comprehensive project management services, overseeing every stage from initial concept to final delivery. Our services include technical coordination, permits and licences, procurement, budget and schedule management, construction supervision and quality control.', es: 'Ofrecemos servicios de gestión integral de proyectos y supervisamos cada fase, desde el concepto inicial hasta la entrega final. Nuestros servicios incluyen coordinación técnica, licencias y permisos, compras, gestión de presupuesto y plazos, dirección de obra y control de calidad.' } }
 ];
 
 const STEPS = [
@@ -561,16 +581,31 @@ const STEPS = [
   [{ en: 'Construction management', es: 'Dirección y gestión de obra' }, { en: 'Trade coordination, timelines, quality and handover.', es: 'Coordinación de oficios, plazos, calidad y entrega.' }]
 ];
 
-// Sample content: replace with real client testimonials (quote, name and project).
-const TESTI = [
-  { q: { en: 'This is where a real client testimonial will go: how they experienced the process with the studio and how it feels to live in their space today.', es: 'Aquí irá el testimonio real de un cliente: cómo vivió el proceso con el estudio y qué siente hoy al habitar su espacio.' }, who: { en: 'Client name', es: 'Nombre del cliente' }, role: { en: 'Family home in Aravaca', es: 'Vivienda unifamiliar en Aravaca' } },
-  { q: { en: 'This is where a second testimonial will go: the support, the care for detail and the final result.', es: 'Aquí irá el testimonio de un segundo cliente: el acompañamiento, el cuidado del detalle y el resultado final.' }, who: { en: 'Client name', es: 'Nombre del cliente' }, role: { en: 'Mediterranean Outdoor Living · Ibiza', es: 'Mediterranean Outdoor Living · Ibiza' } },
-  { q: { en: 'This is where a business client testimonial will go: how the space conveys their brand and works day to day.', es: 'Aquí irá el testimonio de un cliente de empresa: cómo el espacio traslada su marca y funciona en el día a día.' }, who: { en: 'Name and position', es: 'Nombre y cargo' }, role: { en: 'RENOLIT ALKORPLAN showroom', es: 'Showroom RENOLIT ALKORPLAN' } }
+// Real testimonial (original in Spanish; English is a translation).
+const TESTI = {
+  name: 'Miquel López', url: 'https://es.linkedin.com/in/miquel-lopez-garcia-general-manager/es',
+  role: { en: 'Sales & Marketing Director SMU Pool · RENOLIT', es: 'Sales & Marketing Director SMU Pool · RENOLIT' },
+  project: 'showroom-renolit-alkorplan',
+  pull: { en: 'The result is a space that reflects our brand identity and meets our functional and commercial needs.', es: 'El resultado es un espacio que refleja nuestra identidad de marca y responde a nuestras necesidades funcionales y comerciales.' },
+  body: [
+    { en: 'From the start of the RENOLIT showroom project, we relied on S Studio Arquitectos for the integrated management of the entire process, from processing licences and permits to developing the architecture and engineering project, construction management and final handover.', es: 'Desde el inicio del proyecto del showroom de RENOLIT, hemos contado con S Studio Arquitectos para la gestión integral de todo el proceso, desde la tramitación de licencias y permisos hasta el desarrollo del proyecto de arquitectura e ingeniería, la dirección de obra y la entrega final.' },
+    { en: 'I would particularly highlight their professionalism, coordination skills, approachability and commitment throughout every phase of the project.', es: 'Destacaría especialmente su profesionalidad, capacidad de coordinación, cercanía y compromiso durante todas las fases del proyecto.' },
+    { en: 'The result is a space that reflects our brand identity and meets our functional and commercial needs. We are very satisfied with the experience and with the final result.', es: 'El resultado es un espacio que refleja nuestra identidad de marca y responde a nuestras necesidades funcionales y comerciales. Estamos muy satisfechos con la experiencia y con el resultado final.' },
+    { en: 'Working with S Studio Arquitectos on the development of the RENOLIT showroom has been a very positive experience.', es: 'Colaborar con S Studio Arquitectos en el desarrollo del showroom de RENOLIT ha sido una experiencia muy positiva.' },
+    { en: 'I would highlight their global vision of the project, their ability to coordinate the different technical teams and their involvement throughout the entire execution process.', es: 'Destacaría su visión global del proyecto, su capacidad para coordinar a los diferentes equipos técnicos y su implicación durante todo el proceso de ejecución.' },
+    { en: 'Their attention to detail, problem-solving ability and balance between design, functionality and client needs have been key to achieving the final result.', es: 'Su atención al detalle, capacidad resolutiva y equilibrio entre diseño, funcionalidad y necesidades del cliente han sido fundamentales para conseguir el resultado final.' }
+  ]
+};
+
+// News supplied by the client (titles). img: optional photo of the related project.
+const NEWS = [
+  { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'The RENOLIT ALKORPLAN HUB opens in Madrid: a training, showroom and networking space designed and managed by the studio.', es: 'Abre en Madrid el RENOLIT ALKORPLAN HUB: un espacio de formación, showroom y networking diseñado y gestionado por el estudio.' }, img: 'renolit-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
+  { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project: Cabo Verde', es: 'Nuevo proyecto: Cabo Verde' }, text: { en: 'The studio begins a new project in Cabo Verde. More details coming soon.', es: 'El estudio inicia un nuevo proyecto en Cabo Verde. Pronto compartiremos más detalles.' }, img: null, place: 'Cabo Verde' }
 ];
 
 const HAS_MATERIALS = false; // set to true once img/studio-materiales.webp is added
 const catOrder = Object.keys(CATS);
-const byCat = (k) => PROJECTS.filter(p => p.cat === k);
+const byCat = (k) => PROJECTS.filter(p => p.cat === k || (p.also || []).includes(k));
 
 /* ================= Shared blocks ================= */
 const langHTML = () => `<div class="lang" role="group" aria-label="${T('Language', 'Idioma')}"><button data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button><button data-lang="es" aria-pressed="${LANG === 'es'}" lang="es">ES</button></div>`;
@@ -597,23 +632,19 @@ const stepsBlock = () => `
     <ol class="steps">${STEPS.map((s, i) => `<li class="step"><span class="rule" style="--d:${i * 60}ms"></span><span class="step__n rv" style="--d:${i * 60}ms">${pad(i + 1)}</span><h3 class="step__t rv" style="--d:${i * 60 + 60}ms">${L(s[0])}</h3><p class="step__d rv" style="--d:${i * 60 + 120}ms">${L(s[1])}</p></li>`).join('')}</ol>
   </div></section>`;
 
-const testiBlock = (withHead = true) => `
-  <section class="testi" aria-roledescription="${T('carousel', 'carrusel')}" aria-label="${T('Testimonials', 'Testimonios')}"><div class="wrap">
-    ${withHead ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div></div>` : ''}
-    <div class="ts" id="ts" tabindex="0">${TESTI.map((t, i) => `
-      <figure class="ts__s" role="group" aria-roledescription="${T('testimonial', 'testimonio')}" aria-label="${i + 1} / ${TESTI.length}">
-        <blockquote class="ts__q rv" style="--d:100ms">“${L(t.q)}”</blockquote>
-        <figcaption class="ts__who rv" style="--d:180ms">${MARK}<span><b>${L(t.who)}</b><span>${L(t.role)}</span></span></figcaption>
-      </figure>`).join('')}
-    </div>
-    <div class="ts__nav rv">
-      <span class="ts__ctr" aria-live="polite"><b id="tsN">01</b> / ${pad(TESTI.length)}</span>
-      <div class="ts__btns">
-        <button class="ts__btn" id="tsPrev" aria-label="${T('Previous testimonial', 'Testimonio anterior')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3L5 8l5 5"/></svg></button>
-        <button class="ts__btn" id="tsNext" aria-label="${T('Next testimonial', 'Testimonio siguiente')}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l5 5-5 5"/></svg></button>
-      </div>
-    </div>
-    <p class="note">${T('Sample content — real client testimonials pending.', 'Contenido de ejemplo — pendiente de los testimonios reales de clientes.')}</p>
+const testiBlock = (full = false) => `
+  <section class="testi" aria-label="${T('Testimonials', 'Testimonios')}"><div class="wrap">
+    ${!full ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div></div>` : ''}
+    <figure class="tq">
+      <blockquote class="tq__pull rv" style="--d:80ms">“${L(TESTI.pull)}”</blockquote>
+      ${full ? `<div class="tq__body">${TESTI.body.map((b, i) => `<p class="rv" style="--d:${120 + i * 40}ms">${L(b)}</p>`).join('')}</div>` : ''}
+      <figcaption class="tq__who rv" style="--d:160ms">
+        <span class="tq__av" aria-hidden="true">ML</span>
+        <span><a href="${TESTI.url}" target="_blank" rel="noopener" class="tq__name">${TESTI.name}</a><span>${L(TESTI.role)}</span></span>
+        <span class="tq__links">${full ? btn('#/projects/' + TESTI.project, T('View the project', 'Ver el proyecto')) : btn('#/testimonials', T('Read full testimonial', 'Leer testimonio completo'))}</span>
+      </figcaption>
+      ${full && LANG === 'en' ? `<p class="note">Translated from Spanish.</p>` : ''}
+    </figure>
   </div></section>`;
 
 const ctaFoot = () => `
@@ -666,8 +697,8 @@ const vHome = () => `
       </div>
     </div>
     <div class="stats">
-      <div class="stat rv"><b>04</b><span>${T('Sectors', 'Ámbitos de trabajo')}</span></div>
-      <div class="stat rv" style="--d:80ms"><b>05</b><span>${T('Integrated services', 'Servicios integrados')}</span></div>
+      <div class="stat rv"><b>05</b><span>${T('Sectors', 'Ámbitos de trabajo')}</span></div>
+      <div class="stat rv" style="--d:80ms"><b>06</b><span>${T('Integrated services', 'Servicios integrados')}</span></div>
       <div class="stat rv" style="--d:160ms"><b>01</b><span>${T('Single point of contact', 'Único interlocutor')}</span></div>
     </div>
   </div></section>
@@ -683,15 +714,15 @@ const vHome = () => `
   <section class="dark svc"><div class="wrap">
     <div class="head">
       <span class="label rv">(${T('Services', 'Servicios')})</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">${T('From the first sketch to the handover of keys. Architecture, interiors, landscape, events and renovations with integrated management: one team responsible for design and construction.', 'Del primer boceto a la entrega de llaves. Arquitectura, interiorismo, paisajismo, eventos y reformas con gestión integral: un único equipo responsable del diseño y de la obra.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
+      <div class="head__side"><p class="rv" style="--d:80ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
     </div>
-    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.d)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
+    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.s)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
   </div></section>
 
   ${stepsBlock()}
 
   <section class="amb">
-    <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(${T('Sectors', 'Ámbitos de trabajo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Retail spaces, homes, hospitality venues and offices. Four scales, one method.', 'Locales comerciales, viviendas, hospitality y oficinas. Cuatro escalas, un mismo método.')}</p></div></div></div>
+    <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(${T('Sectors', 'Ámbitos de trabajo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Retail spaces, homes, hospitality venues, offices and outdoor spaces. Five scales, one method.', 'Locales comerciales, viviendas, hospitality, oficinas y espacios exteriores. Cinco escalas, un mismo método.')}</p></div></div></div>
     <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${catOrder.map(k => `<a href="#/projects/category/${k}" tabindex="-1"><span class="mq__t">${L(CATS[k].name)}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
     <div class="wrap"><div class="amb__list">${catOrder.map((k, i) => `<a href="#/projects/category/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>${pad(i + 1)}</small><b>${L(CATS[k].name)}</b><span>${L(CATS[k].desc)}</span></a>`).join('')}</div></div>
   </section>
@@ -751,7 +782,7 @@ const vProjects = (k) => {
 };
 
 const vProject = (p) => {
-  const ordered = catOrder.flatMap(byCat), i = ordered.indexOf(p), nx = ordered[(i + 1) % ordered.length];
+  const ordered = [...new Set(catOrder.flatMap(byCat))], i = ordered.indexOf(p), nx = ordered[(i + 1) % ordered.length];
   return `
   <section class="ph" style="padding-bottom:0"><div class="wrap">
     <div class="ph__crumb rv"><a href="#/projects">${T('Projects', 'Proyectos')}</a> / <a href="#/projects/category/${p.cat}">${L(CATS[p.cat].name)}</a></div>
@@ -790,11 +821,11 @@ const vProject = (p) => {
 const vServices = () => `
   <section class="ph"><div class="wrap">
     <div class="ph__crumb rv">(${T('Services', 'Servicios')})</div>
-    <h1 class="rv" style="--d:60ms;font-size:clamp(40px,6.2vw,104px);line-height:.95;max-width:14ch">${T('The whole project, in the <span class="it">same hands.</span>', 'Todo el proyecto, en las <span class="it">mismas manos.</span>')}</h1>
-    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Architecture, interiors, landscape, events and renovations in Madrid with integrated management: one team responsible for design and construction.', 'Arquitectura, interiorismo, paisajismo, eventos y reformas en Madrid con gestión integral: un único equipo responsable del diseño y de la obra.')}</p></div>
+    <h1 class="rv" style="--d:60ms">${T('Our Services', 'Nuestros servicios')}</h1>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p></div>
   </div></section>
   <section><div class="wrap">
-    ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">${pad(i + 1)}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${L(s.t)}</h2><p class="rv" style="--d:120ms">${L(s.d)}</p><ul class="tags">${s.tags.map((t, j) => `<li class="rv" style="--d:${160 + j * 40}ms">${T(t[0], t[1])}</li>`).join('')}</ul></div><div class="sd__ph rv" style="--d:100ms"><b>${pad(i + 1)}</b><span>${T('Reference image (pending)', 'Imagen de referencia (pendiente)')}</span></div></article>`).join('')}
+    ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">${pad(i + 1)}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${L(s.t)}</h2><p class="rv" style="--d:120ms">${L(s.d)}</p></div>${s.img ? media(s.img, T('Reference image: ', 'Imagen de referencia: ') + L(s.t), 'sd__img', 100) : `<div class="sd__ph rv" style="--d:100ms"><b>${pad(i + 1)}</b><span>${T('Reference image (pending)', 'Imagen de referencia (pendiente)')}</span></div>`}</article>`).join('')}
   </div></section>
   <section class="statement"><div class="wrap"><p class="rv">${T('Material, joint and proportion: detail as method.', 'Materia, junta y proporción: el detalle como método.')}</p><div class="rv" style="--d:100ms">${btn('#/projects', T('View projects', 'Ver proyectos'))}</div></div></section>
   ${ctaFoot()}`;
@@ -803,9 +834,17 @@ const vNews = () => `
   <section class="ph"><div class="wrap">
     <div class="ph__crumb rv">(${T('News', 'Noticias')})</div>
     <h1 class="rv" style="--d:60ms">${T('News', 'Noticias')}</h1>
-    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Projects, publications and news from the studio.', 'Proyectos, publicaciones y novedades del estudio.')}</p></div>
+    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Projects, openings and news from the studio.', 'Proyectos, inauguraciones y novedades del estudio.')}</p></div>
   </div></section>
-  <div class="wrap news-empty"><div class="news-empty__card rv"><p>${T('Coming soon. The first news from the studio will be published here.', 'Muy pronto. Aquí publicaremos las primeras noticias del estudio.')}</p><div>${btn('#/contact', T('Contact', 'Contacto'))}</div></div></div>
+  <div class="wrap ngrid">${NEWS.map((n, i) => `
+    <article class="ncard">
+      ${n.img ? media(n.img, L(n.title), '', i * 100, false, n.link ? 'a' : 'div', n.link ? `href="${n.link}"` : '') : `<div class="ncard__ph rv" style="--d:${i * 100}ms"><b>${n.place}</b></div>`}
+      <p class="ncard__tag rv">${L(n.tag)}</p>
+      <h2 class="rv" style="--d:60ms">${L(n.title)}</h2>
+      <p class="rv" style="--d:100ms">${L(n.text)}</p>
+      ${n.link ? `<div class="rv">${btn(n.link, L(n.linkTxt))}</div>` : ''}
+    </article>`).join('')}
+  </div>
   ${ctaFoot()}`;
 
 const vTestimonials = () => `
@@ -814,7 +853,7 @@ const vTestimonials = () => `
     <h1 class="rv" style="--d:60ms">${T('Testimonials', 'Testimonios')}</h1>
     <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p></div>
   </div></section>
-  ${testiBlock(false)}
+  ${testiBlock(true)}
   ${ctaFoot()}`;
 
 const vContact = () => `
@@ -932,19 +971,6 @@ function init(instant) {
     ws.forEach((w, i) => w.classList.toggle('on', i < n || reduce));
   });
   if (words.length) { onScrollWords(); addEventListener('scroll', onScrollWords, { passive: true }); cleanups.push(() => removeEventListener('scroll', onScrollWords)); }
-
-  const ts = app.querySelector('#ts');
-  if (ts) {
-    const slides = ts.children, prev = app.querySelector('#tsPrev'), next = app.querySelector('#tsNext'), n = app.querySelector('#tsN');
-    const idx = () => Math.round(ts.scrollLeft / ts.clientWidth);
-    const goTo = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); ts.scrollTo({ left: i * ts.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-    const sync = () => { const i = idx(); n.textContent = pad(i + 1); prev.disabled = i === 0; next.disabled = i === slides.length - 1; [...slides].forEach((s, j) => { if (j === i) s.querySelectorAll('.rv').forEach(m => m.classList.add('in')); s.setAttribute('aria-hidden', j !== i); }); };
-    prev.addEventListener('click', () => goTo(idx() - 1));
-    next.addEventListener('click', () => goTo(idx() + 1));
-    ts.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx() - 1); } });
-    let t; ts.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 60); }, { passive: true });
-    sync();
-  }
 
   app.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => openLb(b.dataset.lb, b.dataset.cap, b)));
 
