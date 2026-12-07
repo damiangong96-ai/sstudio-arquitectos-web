@@ -377,6 +377,11 @@ section{position:relative}
 .pfull{padding-top:clamp(40px,5vw,72px)}
 .pfull + .pfull{margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
 .pt{margin:0;font-weight:400;font-size:clamp(40px,5.6vw,96px);letter-spacing:-.06em;line-height:.92}
+.hcat{margin-top:clamp(40px,5vw,64px)}
+.hcat__panel{margin-top:clamp(32px,4vw,56px);transition:opacity 260ms ease,transform 360ms var(--ease-out),filter 260ms ease}
+.hcat__panel.swap{opacity:0;transform:translateY(8px);filter:blur(4px)}
+.hcat__panel .prow:last-child{padding-bottom:0}
+.prow__x{margin:0 0 24px;color:var(--ink-2)}
 .prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start;padding-bottom:clamp(48px,6vw,90px)}
 .prow > a.media{grid-column:1/8;aspect-ratio:16/10.5}
 .prow__b{grid-column:8/13}
@@ -888,7 +893,10 @@ const vHome = () => `
   <section class="amb">
     <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(${T('Sectors', 'Ámbitos de trabajo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Retail spaces, homes, hospitality venues, offices and outdoor spaces. Five scales, one method.', 'Locales comerciales, viviendas, hospitality, oficinas y espacios exteriores. Cinco escalas, un mismo método.')}</p></div></div></div>
     <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${catOrder.map(k => `<a href="#/projects/category/${k}" tabindex="-1"><span class="mq__t">${L(CATS[k].name)}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
-    <div class="wrap"><div class="amb__list">${catOrder.map((k, i) => `<a href="#/projects/category/${k}" class="amb__i rv" style="--d:${i * 60}ms"><small>${pad(i + 1)}</small><b>${L(CATS[k].name)}</b><span>${L(CATS[k].desc)}</span></a>`).join('')}</div></div>
+    <div class="wrap hcat">
+      <div class="chips rv" role="tablist" aria-label="${T('Sectors', 'Ámbitos de trabajo')}">${catOrder.map((k, i) => `<button class="chip ${i === 0 ? 'is-on' : ''}" role="tab" aria-selected="${i === 0}" data-hcat="${k}">${L(CATS[k].name)}</button>`).join('')}</div>
+      <div class="hcat__panel" id="hcatPanel" role="tabpanel">${homeCat(catOrder[0])}</div>
+    </div>
   </section>
 
   ${testiBlock()}
@@ -910,6 +918,23 @@ const vTeam = () => `
   ${ctaFoot()}`;
 
 const chipsHTML = (active) => `<div class="chips rv" style="--d:140ms"><a href="#/projects" class="chip ${!active ? 'is-on' : ''}">${T('All', 'Todos')}</a>${catOrder.map(k => `<a href="#/projects/category/${k}" class="chip ${active === k ? 'is-on' : ''}">${L(CATS[k].name)}</a>`).join('')}</div>`;
+
+const prow = (p) => `
+  <article class="prow">
+    ${media(p.cover, L(p.title) + ' — ' + L(p.sub), 'in', 0, true, 'a', `href="#/projects/${p.slug}"`)}
+    <div class="prow__b">
+      <h3 class="prow__t">${L(p.title)}</h3>
+      <p class="prow__k">${L(CATS[p.cat].name)} · ${L(p.short || p.sub)}</p>
+      <p class="prow__h">${L(p.h2 || p.sub)}</p>
+      <p class="prow__x">${L(p.excerpt)}</p>
+      <dl class="ficha">${p.ficha.map((f, j) => `<div><dt>${f.length === 3 ? L(f[0]) : L(FICHA_L[j])}</dt><dd>${f.length === 3 ? T(f[1], f[2]) : T(f[0], f[1])}</dd></div>`).join('')}</dl>
+      ${btn('#/projects/' + p.slug, T('View full project', 'Ver proyecto completo'))}
+    </div>
+  </article>`;
+const homeCat = (k) => {
+  const list = byCat(k), c = CATS[k];
+  return list.length ? list.map(prow).join('') : `<div class="empty"><p>${T(`We take ${L(c.name).toLowerCase()} architecture and interior design from concept to construction.`, `Llevamos la arquitectura y el interiorismo de ${L(c.name).toLowerCase()} del concepto a la obra.`)}</p>${btn('#/contact', T('Ask for references', 'Consultar referencias'))}</div>`;
+};
 
 const catSection = (k, i, showHead) => {
   const list = byCat(k), c = CATS[k];
@@ -1129,6 +1154,15 @@ function init(instant) {
     ws.forEach((w, i) => w.classList.toggle('on', i < n || reduce));
   });
   if (words.length) { onScrollWords(); addEventListener('scroll', onScrollWords, { passive: true }); cleanups.push(() => removeEventListener('scroll', onScrollWords)); }
+
+  const hp = app.querySelector('#hcatPanel');
+  if (hp) app.querySelectorAll('[data-hcat]').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('is-on')) return;
+    app.querySelectorAll('[data-hcat]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
+    const swap = () => { hp.innerHTML = homeCat(b.dataset.hcat); requestAnimationFrame(() => hp.classList.remove('swap')); };
+    if (reduce) { swap(); return; }
+    hp.classList.add('swap'); setTimeout(swap, 200);
+  }));
 
   const sc = app.querySelector('#sc');
   if (sc) cleanups.push(storyInit(sc));
