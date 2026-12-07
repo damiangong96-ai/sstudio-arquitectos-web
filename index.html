@@ -169,6 +169,21 @@ section{position:relative}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
 .intro__txt{grid-column:4/13;margin:0;font-size:clamp(26px,3.3vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:400;text-indent:clamp(60px,10vw,160px)}
+/* Intro: stair photo behind the text, fading into black */
+.intro--bg{position:relative;min-height:min(100vh,980px);display:flex;align-items:center}
+.intro--bg > .intro__grid{display:block;position:static;width:100%}
+.intro--bg .intro__l{position:relative;z-index:1;max-width:min(1100px,72%)}
+.intro--bg .intro__txt{text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.intro--bg .intro__img{position:absolute;z-index:0;top:0;bottom:0;right:0;height:100%;min-height:0;width:auto;aspect-ratio:1086/1448;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 22%,#000 62%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 22%,#000 62%)}
+.intro--bg .intro__img img{object-fit:cover;object-position:50% 50%}
+.intro--bg .intro__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0f0f0f 0,transparent 7%,transparent 95%,#0f0f0f 100%)}
+@media (max-width:760px){
+  .intro--bg{min-height:max(100svh,620px);align-items:flex-end}
+  .intro--bg .intro__l{max-width:none}
+  .intro--bg .intro__img{order:0;left:0;width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
+  .intro--bg .intro__img::after{background:linear-gradient(to bottom,rgba(15,15,15,.35) 0,rgba(15,15,15,.55) 45%,#0f0f0f 92%)}
+}
 .spaces{padding:clamp(96px,12vw,170px) 0 clamp(80px,10vw,150px)}
 .spaces__grid{align-items:end}
 .spaces__title{grid-column:1/8}
