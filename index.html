@@ -117,6 +117,8 @@ section{position:relative}
 .media__c{position:relative;width:100%;height:100%;overflow:hidden;background:var(--tile);clip-path:inset(100% 0 0 0);transition:clip-path 1300ms var(--ease-out);transition-delay:var(--d,0ms)}
 .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1800ms var(--ease-out);transition-delay:var(--d,0ms)}
 .media.in .media__c{clip-path:inset(0 0 0 0)}
+.media--ph .media__c{background:linear-gradient(135deg,#ece7df,#ddd5c9)}
+.media__ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,.42)}
 .media.in img{transform:scale(1)}
 .line{display:block;overflow:hidden;padding-bottom:.04em}
 .ch{display:inline-block;transform:translateY(108%);transition:transform 1100ms var(--ease-out);transition-delay:calc(var(--i,0) * 38ms + var(--d,0ms))}
@@ -416,6 +418,7 @@ section{position:relative}
 .pd-head .ficha{grid-column:9/13;margin:0}
 .cover{margin-top:clamp(40px,5vw,72px)}
 .cover .media{height:min(88vh,980px)}
+.cover--ph .media{height:clamp(220px,34vw,460px)}
 .pd-txt{padding:clamp(80px,10vw,150px) 0 clamp(60px,7vw,100px)}
 .pd-txt .label{grid-column:1/4}
 .pd-txt h2{grid-column:4/8;margin:0;font-size:clamp(30px,3vw,48px);font-weight:400;letter-spacing:-.045em;line-height:1.02}
@@ -476,6 +479,17 @@ section{position:relative}
 .statement p{margin:0 auto 36px;font-family:var(--serif);font-style:italic;font-size:clamp(40px,6vw,104px);line-height:.98;letter-spacing:-.01em;max-width:15ch}
 
 /* Team page */
+.disc{padding:clamp(20px,3vw,40px) 0 clamp(60px,7vw,100px)}
+.disc .label{grid-column:1/4}
+.disc__txt{grid-column:4/13;margin:0 0 clamp(40px,5vw,72px);font-size:clamp(22px,2.2vw,34px);line-height:1.2;letter-spacing:-.035em}
+.disc__groups{grid-column:4/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pad)}
+.disc__groups h3{margin:0 0 14px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.disc__list{list-style:none;margin:0;padding:0}
+.disc__list li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.disc__list li:last-child{border-bottom:1px solid var(--line)}
+.disc__list li span{color:var(--mute);font-size:13px;min-width:20px;padding-top:2px}
+@media (max-width:760px){.disc .label,.disc__txt,.disc__groups{grid-column:1/-1}.disc__groups{grid-template-columns:1fr;row-gap:32px}}
+
 .team-img{aspect-ratio:16/8}
 .team-ph{aspect-ratio:16/7;background:var(--tile);display:grid;place-items:center;color:var(--mute);font-size:14px}
 
@@ -583,7 +597,7 @@ const LOGO = (sup = false) => `${MARK}<span class="logo__txt"><span class="logo_
 const img = (n) => `img/${n}.webp`;
 const btn = (href, txt, light) => `<a href="${href}" class="btn${light ? ' btn--light' : ''}"><span class="btn__txt">${txt}</span><span class="btn__ico">${ARROW}</span></a>`;
 const phBg = (n, pos = '50% 50%') => `<div class="ph__bg" data-bg><img src="${img(n)}" alt="" style="object-position:${pos}" decoding="async"></div>`;
-const media = (n, alt, cls = '', d = 0, eager = false, tag = 'div', attrs = '') => `<${tag} class="media ${cls}" style="--d:${d}ms" ${attrs}><div class="media__c"><img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async"></div></${tag}>`;
+const media = (n, alt, cls = '', d = 0, eager = false, tag = 'div', attrs = '') => `<${tag} class="media ${cls}${n ? '' : ' media--ph'}" style="--d:${d}ms" ${attrs}><div class="media__c">${n ? `<img src="${img(n)}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async">` : `<span class="media__ph" role="img" aria-label="${alt}">${T('Images coming soon', 'Imágenes próximamente')}</span>`}</div></${tag}>`;
 const chars = (t, d = 0) => [...t].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i};--d:${d}ms">${c}</span>`).join('');
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -690,6 +704,59 @@ const PROJECTS = [
       ['aravaca-dormitorio', { en: 'Main bedroom', es: 'Dormitorio principal' }], ['aravaca-bano', { en: 'Main bathroom', es: 'Baño principal' }],
       ['aravaca-bodega', { en: 'Wine cellar', es: 'Bodega' }], ['aravaca-gym', { en: 'Gym · Sunken courtyard', es: 'Gym · Patio inglés' }]
     ]
+  },
+  {
+    slug: 'office-fit-out-madrid', cat: 'workplace', title: { en: 'Office Fit-Out', es: 'Office Fit-Out' }, place: 'Madrid',
+    sub: { en: 'Office design and full fit-out in an industrial building.', es: 'Diseño y adecuación integral de oficinas en un edificio industrial.' },
+    short: { en: '400 m² offices', es: 'Oficinas de 400 m²' },
+    cover: 'office-coffee',
+    excerpt: { en: 'Design and full fit-out of 400 m² of offices on the top floor of an industrial building in Madrid: reception, workstations, meeting rooms, coffee area and break zones.', es: 'Diseño y adecuación integral de 400 m² de oficinas en la planta superior de un edificio industrial en Madrid: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
+    ficha: [
+      [{ en: 'Location', es: 'Localización' }, 'Madrid, Spain', 'Madrid, España'],
+      [{ en: 'Area', es: 'Superficie' }, '400 m²', '400 m²'],
+      [{ en: 'Typology', es: 'Tipología' }, 'Office fit-out', 'Adecuación de oficinas'],
+      [{ en: 'Sector', es: 'Sector' }, 'Workplace', 'Workplace'],
+      [{ en: 'Delivery', es: 'Modalidad' }, 'Turnkey project', 'Proyecto llave en mano']
+    ],
+    h2: { en: 'From an industrial space to a contemporary workplace.', es: 'De un espacio industrial a un entorno de trabajo contemporáneo.' },
+    body: [
+      { en: 'Design and full fit-out of 400 m² of offices, located on the top floor of an industrial building in Madrid.', es: 'Proyecto de diseño y adecuación integral de oficinas de 400 m², ubicadas en la planta superior de un edificio de carácter industrial en Madrid.' },
+      { en: 'The project transforms an industrial space into a contemporary, functional and welcoming workplace, bringing together different areas: reception, workstations, meeting rooms, a coffee area and break zones.', es: 'El proyecto transforma un espacio industrial en un entorno de trabajo contemporáneo, funcional y acogedor, integrando diferentes áreas: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
+      { en: 'The architecture and interior design proposal sets out to strengthen the corporate identity, the wellbeing of its users and interaction between teams, through a careful selection of materials, lighting and furniture.', es: 'La propuesta arquitectónica y de interiorismo busca potenciar la identidad corporativa, el bienestar de los usuarios y la interacción entre equipos, mediante una cuidada selección de materiales, iluminación y mobiliario.' },
+      { en: 'The project was delivered on a turnkey basis, covering the architecture project, interior design, building services, permit processing and construction management through to final handover.', es: 'El proyecto se desarrolla bajo un modelo llave en mano, abarcando el proyecto de arquitectura, interiorismo, instalaciones, tramitación de licencias y dirección de obra hasta su entrega final.' }
+    ],
+    scope: [
+      ['Architecture project', 'Proyecto de arquitectura'],
+      ['Interior design', 'Interiorismo'],
+      ['Building services', 'Instalaciones'],
+      ['Permit processing', 'Tramitación de licencias'],
+      ['Construction management', 'Dirección de obra'],
+      ['Turnkey delivery', 'Entrega llave en mano']
+    ],
+    quote: null,
+    gallery: [
+      { k: 'g-wide', n: 'office-puestos', cap: { en: 'Workstations and meeting rooms', es: 'Puestos de trabajo y salas de reuniones' } },
+      { k: 'g-l', n: 'office-escalera', cap: { en: 'Stair core and access', es: 'Núcleo de escalera y acceso' } },
+      { k: 'g-r g-off', n: 'office-reunion', cap: { en: 'Glazed meeting room', es: 'Sala de reuniones acristalada' } },
+      { k: 'g-wide', n: 'office-sala', cap: { en: 'Glass partitions and open-plan area', es: 'Mamparas de vidrio y zona diáfana' } }
+    ]
+  },
+  {
+    slug: 'hotel-ibiza', cat: 'hospitality', title: { en: 'Hotel Ibiza', es: 'Hotel Ibiza' }, place: 'Ibiza',
+    sub: { en: 'Mediterranean architecture', es: 'Arquitectura mediterránea' },
+    short: { en: 'Boutique hotel', es: 'Hotel boutique' },
+    cover: null,
+    excerpt: { en: 'A contemporary reinterpretation of Mediterranean architecture: independent units set into the landscape, natural materials and light, for a calm, intimate and restorative experience.', es: 'Una reinterpretación contemporánea de la arquitectura mediterránea: unidades independientes integradas en el paisaje, materiales naturales y luz, para una experiencia tranquila, íntima y reparadora.' },
+    ficha: [['Mediterranean Hotel Ibiza', 'Mediterranean Hotel Ibiza'], ['Boutique hotel', 'Hotel boutique'], ['Hospitality', 'Hospitality'], ['Ibiza, Balearic Islands, Spain', 'Ibiza, Islas Baleares, España'], ['Architecture, interior design and outdoor space design', 'Arquitectura, interiorismo y diseño de espacios exteriores']],
+    h2: { en: 'Discreet luxury, rooted in authenticity.', es: 'Lujo discreto, basado en la autenticidad.' },
+    body: [
+      { en: 'The project stems from a contemporary reinterpretation of Mediterranean architecture, in which integration with the landscape, materiality and natural light define the identity of the hotel complex.', es: 'El proyecto nace de una reinterpretación contemporánea de la arquitectura mediterránea, en la que la integración con el paisaje, la materialidad y la luz natural definen la identidad del conjunto hotelero.' },
+      { en: 'The architecture is organised as independent units set into the natural surroundings, respecting the essence and character of Ibiza and encouraging an experience of privacy, wellbeing and connection with nature.', es: 'La arquitectura se articula a través de unidades independientes integradas en el entorno natural, respetando la esencia y el carácter de Ibiza y favoreciendo una experiencia de privacidad, bienestar y conexión con la naturaleza.' },
+      { en: 'The materials evoke the essence of the Mediterranean landscape and create a refuge shaped by natural materials, soft tones and organic textures, establishing a fluid connection between interior comfort and the surrounding landscape.', es: 'La materialidad busca evocar la esencia del paisaje mediterráneo y crear un refugio modelado por materiales naturales, tonos suaves y texturas orgánicas, estableciendo una conexión fluida entre el confort interior y el paisaje que lo rodea.' },
+      { en: 'Natural stone, wood, mineral finishes and natural fibres make up a warm, timeless and sensory architectural language. The continuity between indoor and outdoor spaces, together with carefully designed lighting, reinforces the feeling of calm and harmony.', es: 'La piedra natural, la madera, los revestimientos minerales y las fibras naturales configuran un lenguaje arquitectónico cálido, atemporal y sensorial. La continuidad entre los espacios interiores y exteriores, junto con una cuidada iluminación, refuerza la sensación de calma y armonía.' },
+      { en: 'The result is a tranquil, intimate and restorative atmosphere, where architecture and interior design become an experience of wellbeing. An expression of discreet luxury, far from ostentation and based on authenticity, simplicity and connection with the surroundings.', es: 'El resultado es una atmósfera tranquila, íntima y reparadora, donde la arquitectura y el interiorismo se convierten en una experiencia de bienestar. Una expresión del lujo discreto, alejada de la ostentación y basada en la autenticidad, la sencillez y la conexión con el entorno.' }
+    ],
+    quote: { en: 'Architecture and interior design as an experience of wellbeing.', es: 'La arquitectura y el interiorismo como experiencia de bienestar.' }
   }
 ];
 
@@ -909,18 +976,33 @@ const vHome = () => `
   ${testiBlock()}
   ${ctaFoot()}`;
 
+const TEAM_PROS = [['Architects', 'Arquitectos'], ['Technical architects', 'Arquitectos técnicos'], ['Interior designers', 'Interioristas'], ['Landscape architects', 'Paisajistas'], ['Building services engineers', 'Ingenieros de instalaciones'], ['Structural engineers', 'Especialistas en cálculo de estructuras'], ['Project Managers', 'Project Managers']];
+const TEAM_CONS = [['Lighting', 'Iluminación'], ['Sustainability', 'Sostenibilidad'], ['Acoustics', 'Acústica'], ['Wellbeing', 'Bienestar']];
 const vTeam = () => `
   <section class="ph"><div class="wrap">
     <div class="ph__crumb rv">(${T('Team', 'Equipo')})</div>
-    <h1 class="rv" style="--d:60ms">${T('Team', 'Equipo')}</h1>
-    <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('S Studio Arquitectos is a studio specialising in architecture, interior design and integrated project management. We work for private clients, brands and companies on residential, commercial, workplace and hospitality projects.', 'S Studio Arquitectos es un estudio especializado en arquitectura, interiorismo y gestión integral de proyectos. Trabajamos para particulares, marcas y empresas en proyectos residenciales, comerciales, de oficinas y hospitality.')}</p></div>
+    <h1 class="rv" style="--d:60ms">${T('Our team', 'Nuestro equipo')}</h1>
+    <p class="ph__sub rv" style="--d:120ms">${T('A shared vision, multiple disciplines.', 'Una visión compartida, múltiples disciplinas.')}</p>
+    <div class="g12"><p class="ph__lead rv" style="--d:180ms">${T('At S STUDIO ARQUITECTOS we understand architecture as the result of collaboration between specialised professionals who share the same vision of design, technical excellence and attention to detail.', 'En S STUDIO ARQUITECTOS entendemos la arquitectura como el resultado de la colaboración entre profesionales especializados que comparten una misma visión del diseño, la excelencia técnica y el cuidado por el detalle.')}</p></div>
   </div></section>
-  <div class="wrap">${HAS_MATERIALS ? media('studio-materiales', T('Material samples on the studio table', 'Muestras de materiales sobre la mesa del estudio'), 'team-img', 0, true) : `<div class="team-ph rv">${T('Photo: material samples (pending)', 'Foto: muestras de materiales (pendiente)')}</div>`}</div>
+  <section class="disc"><div class="wrap g12">
+    <span class="label rv">(${T('Disciplines', 'Disciplinas')})</span>
+    <p class="disc__txt rv" style="--d:60ms">${T('Our multidisciplinary team brings together architects, technical architects, interior designers, landscape architects, building services engineers, structural engineers and Project Managers, as well as consultants specialising in lighting, sustainability, acoustics and wellbeing.', 'Nuestro equipo multidisciplinar integra arquitectos, arquitectos técnicos, interioristas, paisajistas, ingenieros de instalaciones, especialistas en cálculo de estructuras y Project Managers, así como consultores especializados en iluminación, sostenibilidad, acústica y bienestar.')}</p>
+    <div class="disc__groups">
+      <div><h3 class="rv">${T('Team', 'Equipo')}</h3><ul class="disc__list">${TEAM_PROS.map((x, i) => `<li class="rv" style="--d:${i * 40}ms"><span>${pad(i + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>
+      <div><h3 class="rv">${T('Specialist consultants', 'Consultores especializados')}</h3><ul class="disc__list">${TEAM_CONS.map((x, i) => `<li class="rv" style="--d:${i * 40}ms"><span>${pad(i + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>
+    </div>
+  </div></section>
   <section class="pd-txt"><div class="wrap g12">
-    <span class="label rv">(${T('Vision', 'Visión')})</span>
-    <h2 class="rv" style="--d:60ms">${T('A single point of contact, from idea to handover.', 'Un único interlocutor, de la idea a la entrega.')}</h2>
-    <div class="pd-txt__body"><p class="rv" style="--d:120ms">${T('We see every project as a whole: space, materials, light, furniture and construction. That complete view allows us to offer a single point of contact from the idea to the handover.', 'Entendemos cada proyecto como un todo: el espacio, los materiales, la luz, el mobiliario y la obra. Esa visión completa nos permite ofrecer un único interlocutor desde la idea hasta la entrega.')}</p><p class="rv" style="--d:160ms">${T('We support private clients and companies with a careful eye for detail and rigorous delivery on time and on budget: design, interiors, permits, site management and trade coordination.', 'Acompañamos a particulares y empresas con una mirada atenta al detalle y una ejecución rigurosa en plazos y costes: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios.')}</p></div>
+    <span class="label rv">(${T('How we work', 'Cómo trabajamos')})</span>
+    <h2 class="rv" style="--d:60ms">${T('Every project is unique.', 'Cada proyecto es único.')}</h2>
+    <div class="pd-txt__body">
+      <p class="rv" style="--d:100ms">${T('That is why we select the most suitable professionals according to its nature, scale and complexity, bringing together experience and specialist knowledge under a single direction.', 'Por ello, seleccionamos a los profesionales más adecuados en función de su naturaleza, escala y complejidad, reuniendo experiencia y conocimiento especializado bajo una dirección común.')}</p>
+      <p class="rv" style="--d:140ms">${T('This way of working allows us to offer a comprehensive service, from conceptualisation and design to execution and final handover, coordinating every discipline and optimising quality, costs and timelines.', 'Esta metodología de trabajo nos permite ofrecer un servicio integral, desde la conceptualización y el diseño hasta la ejecución y entrega final, coordinando todas las disciplinas y optimizando la calidad, los costes y los plazos.')}</p>
+      <p class="rv" style="--d:180ms">${T('Through a single point of contact, we support our clients throughout the entire process, ensuring coherence between the architectural vision, technical rigour and its materialisation.', 'A través de un único interlocutor, acompañamos a nuestros clientes durante todo el proceso, garantizando la coherencia entre la visión arquitectónica, el rigor técnico y la materialización.')}</p>
+    </div>
   </div></section>
+  <section class="statement"><div class="wrap"><p class="rv" style="max-width:18ch">${T('We believe that the excellence of a project is born from the excellence of the people who make it possible.', 'Creemos que la excelencia de un proyecto nace de la excelencia de las personas que lo hacen posible.')}</p></div></section>
   ${stepsBlock()}
   ${ctaFoot()}`;
 
@@ -969,7 +1051,7 @@ const projectBody = (p, inList = false) => `
     <div class="pd-head__t">${inList ? `<h2 class="pt rv">${L(p.title)}</h2>` : `<h1 class="rv" style="--d:60ms">${L(p.title)}</h1>`}<p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
     ${fichaHTML(p, 120)}
   </div></div>
-  <div class="wrap cover">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, !inList)}</div>
+  <div class="wrap cover${p.cover ? '' : ' cover--ph'}">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, !inList)}</div>
   <section class="pd-txt"><div class="wrap g12">
     <span class="label rv">(${T('The project', 'El proyecto')})</span>
     ${p.h2 ? `<h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>` : ''}
