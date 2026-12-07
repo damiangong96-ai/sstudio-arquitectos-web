@@ -374,6 +374,9 @@ section{position:relative}
 .cat__h h2{margin:0;font-weight:400;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.05em;line-height:1}
 .cat__h h2 small{font-size:14px;letter-spacing:0;color:var(--mute);margin-right:14px;vertical-align:middle}
 .cat__h a{font-size:14px;color:var(--mute)}
+.pfull{padding-top:clamp(40px,5vw,72px)}
+.pfull + .pfull{margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
+.pt{margin:0;font-weight:400;font-size:clamp(40px,5.6vw,96px);letter-spacing:-.06em;line-height:.92}
 .prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start;padding-bottom:clamp(48px,6vw,90px)}
 .prow > a.media{grid-column:1/8;aspect-ratio:16/10.5}
 .prow__b{grid-column:8/13}
@@ -908,24 +911,11 @@ const vTeam = () => `
 
 const chipsHTML = (active) => `<div class="chips rv" style="--d:140ms"><a href="#/projects" class="chip ${!active ? 'is-on' : ''}">${T('All', 'Todos')}</a>${catOrder.map(k => `<a href="#/projects/category/${k}" class="chip ${active === k ? 'is-on' : ''}">${L(CATS[k].name)}</a>`).join('')}</div>`;
 
-const prow = (p) => `
-  <article class="prow">
-    ${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 0, false, 'a', `href="#/projects/${p.slug}"`)}
-    <div class="prow__b">
-      <h3 class="prow__t rv">${L(p.title)}</h3>
-      <p class="prow__k rv" style="--d:60ms">${L(CATS[p.cat].name)} · ${L(p.short || p.sub)}</p>
-      <p class="prow__h rv" style="--d:100ms">${L(p.h2 || p.sub)}</p>
-      <p class="rv" style="--d:130ms">${L(p.excerpt)}</p>
-      ${fichaHTML(p, 160)}
-      <div class="rv">${btn('#/projects/' + p.slug, T('View full project', 'Ver proyecto completo'))}</div>
-    </div>
-  </article>`;
-
 const catSection = (k, i, showHead) => {
   const list = byCat(k), c = CATS[k];
   return `<section class="cat" id="cat-${k}">
-    ${showHead ? `<div class="cat__h rv"><h2><small>${pad(i + 1)}</small>${L(c.name)}</h2><a href="#/projects/category/${k}">${L(c.desc)}</a></div>` : ''}
-    ${list.length ? list.map(prow).join('') : `<div class="empty rv"><p>${T(`We take ${L(c.name).toLowerCase()} architecture and interior design from concept to construction.`, `Llevamos la arquitectura y el interiorismo de ${L(c.name).toLowerCase()} del concepto a la obra.`)}</p>${btn('#/contact', T('Ask for references', 'Consultar referencias'))}</div>`}
+    ${showHead ? `<div class="wrap"><div class="cat__h rv"><h2><small>${pad(i + 1)}</small>${L(c.name)}</h2><a href="#/projects/category/${k}">${L(c.desc)}</a></div></div>` : ''}
+    ${list.length ? list.map(p => `<article class="pfull" id="p-${p.slug}">${projectBody(p, true)}</article>`).join('') : `<div class="wrap"><div class="empty rv"><p>${T(`We take ${L(c.name).toLowerCase()} architecture and interior design from concept to construction.`, `Llevamos la arquitectura y el interiorismo de ${L(c.name).toLowerCase()} del concepto a la obra.`)}</p>${btn('#/contact', T('Ask for references', 'Consultar referencias'))}</div></div>`}
   </section>`;
 };
 
@@ -938,21 +928,16 @@ const vProjects = (k) => {
     ${c && c.lead ? `<div class="g12" style="margin-bottom:clamp(28px,3vw,44px)"><p class="ph__lead rv" style="margin-top:0">${L(c.lead)}</p></div>` : ''}
     ${chipsHTML(k)}
   </div></section>
-  <div class="wrap" style="padding-bottom:clamp(40px,6vw,90px)">${c ? catSection(k, catOrder.indexOf(k), false) : catOrder.map((kk, i) => catSection(kk, i, true)).join('')}</div>
+  <div style="padding-bottom:clamp(40px,6vw,90px)">${c ? catSection(k, catOrder.indexOf(k), false) : catOrder.map((kk, i) => catSection(kk, i, true)).join('')}</div>
   ${ctaFoot()}`;
 };
 
-const vProject = (p) => {
-  const ordered = [...new Set(catOrder.flatMap(byCat))], i = ordered.indexOf(p), nx = ordered[(i + 1) % ordered.length];
-  return `
-  <section class="ph" style="padding-bottom:0"><div class="wrap">
-    <div class="ph__crumb rv"><a href="#/projects">${T('Projects', 'Proyectos')}</a> / <a href="#/projects/category/${p.cat}">${L(CATS[p.cat].name)}</a></div>
-    <div class="pd-head">
-      <div class="pd-head__t"><h1 class="rv" style="--d:60ms">${L(p.title)}</h1><p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
-      ${fichaHTML(p, 120)}
-    </div>
-  </div></section>
-  <div class="wrap cover">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, true)}</div>
+const projectBody = (p, inList = false) => `
+  <div class="wrap"><div class="pd-head">
+    <div class="pd-head__t">${inList ? `<h2 class="pt rv">${L(p.title)}</h2>` : `<h1 class="rv" style="--d:60ms">${L(p.title)}</h1>`}<p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
+    ${fichaHTML(p, 120)}
+  </div></div>
+  <div class="wrap cover">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, !inList)}</div>
   <section class="pd-txt"><div class="wrap g12">
     <span class="label rv">(${T('The project', 'El proyecto')})</span>
     ${p.h2 ? `<h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>` : ''}
@@ -973,6 +958,16 @@ const vProject = (p) => {
     <div class="head"><span class="label rv">(${T('Interior design proposals', 'Propuestas de interiorismo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
     <div class="lam">${p.laminas.map((l, j) => `<button class="zoom" data-lb="${l[0]}" data-cap="${L(l[1])} — ${T('Interior design proposal', 'Propuesta de interiorismo')}">${media(l[0], L(l[1]), '', (j % 2) * 100)}<div class="lam__cap rv"><span>${L(l[1])}</span><span>${T('Interior design proposal', 'Propuesta de interiorismo')}</span></div></button>`).join('')}</div>
   </div></section>` : ''}
+`;
+
+const vProject = (p) => {
+  const ordered = [...new Set(catOrder.flatMap(byCat))], i = ordered.indexOf(p), nx = ordered[(i + 1) % ordered.length];
+  return `
+  <section class="ph" style="padding-bottom:0"><div class="wrap">
+    <div class="ph__crumb rv"><a href="#/projects">${T('Projects', 'Proyectos')}</a> / <a href="#/projects/category/${p.cat}">${L(CATS[p.cat].name)}</a></div>
+  </div>
+  ${projectBody(p)}
+  </section>
   <a href="#/projects/${nx.slug}" class="next"><div class="wrap next__in">
     <div class="next__l"><small>${T('Next project', 'Siguiente proyecto')}</small><b>${L(nx.title)}</b></div>
     ${media(nx.cover, L(nx.title))}
