@@ -403,6 +403,12 @@ section{position:relative}
 .pd-txt__body{grid-column:8/13}
 .pd-txt__body p{margin:0 0 18px;color:var(--ink-2);line-height:1.6}
 .pd-txt__body p:first-child{text-indent:44px;color:var(--ink)}
+.scope{grid-column:4/8;padding-right:clamp(0px,2vw,32px)}
+.scope h3{margin:0 0 14px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.scope ul{list-style:none;margin:0;padding:0}
+.scope li{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.scope li:last-child{border-bottom:1px solid var(--line)}
+.scope li span{color:var(--mute);font-size:13px;min-width:20px}
 .quote{padding:clamp(60px,8vw,120px) 0;text-align:center}
 .quote .label{display:block;margin-bottom:28px;color:var(--mute);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .quote blockquote{margin:0 auto;max-width:22ch;font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.4vw,72px);line-height:1.04;letter-spacing:-.01em}
@@ -494,7 +500,7 @@ section{position:relative}
 /* Responsive */
 @media (max-width:760px){
   .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.step__n,.step__t,.step__d,.ph__lead,
-  .pd-head__t,.pd-head .ficha,.pd-txt .label,.pd-txt h2,.pd-txt__body,.g-l,.g-r,.g-mid,.obra__txt,.obra__imgs,.next__l,.next .media,
+  .pd-head__t,.pd-head .ficha,.pd-txt .label,.pd-txt h2,.pd-txt__body,.scope,.g-l,.g-r,.g-mid,.obra__txt,.obra__imgs,.next__l,.next .media,
   .sd__n,.sd__b,.sd__ph,.sd__img,.ct__info,.form,.sent,.foot__brand,.prow > a.media,.prow__b,.ts__q,.news-empty__card p,.news-empty__card div{grid-column:1/-1}
   .intro__txt{text-indent:40px}
   .spaces__title h2{white-space:normal}
@@ -508,6 +514,7 @@ section{position:relative}
   .foot__col,.foot__col--wide{grid-column:span 6}
   .foot__brand{margin-bottom:24px}
   .pd-head .ficha{margin-top:24px}
+  .scope{margin-bottom:28px;padding-right:0}
   .ficha div{grid-template-columns:110px minmax(0,1fr)}
   .cover .media{height:62vh}
   .g-half{grid-column:span 6}
@@ -584,22 +591,44 @@ const FICHA_L = [{ en: 'Project', es: 'Proyecto' }, { en: 'Typology', es: 'Tipol
 
 const PROJECTS = [
   {
-    slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: { en: 'RENOLIT ALKORPLAN', es: 'RENOLIT ALKORPLAN' }, sub: { en: 'Corporate showroom', es: 'Showroom corporativo' }, place: 'Madrid',
-    cover: 'renolit-showroom',
-    excerpt: { en: 'A corporate space for presenting pool solutions and materials, where commercial architecture becomes a communication tool.', es: 'Un espacio corporativo para la presentación de soluciones y materiales para piscinas, donde la arquitectura comercial se convierte en herramienta de comunicación.' },
-    ficha: [['RENOLIT ALKORPLAN', 'RENOLIT ALKORPLAN'], ['Corporate showroom', 'Showroom corporativo'], ['Commercial & Retail', 'Comercial & Retail'], ['Madrid, Spain', 'Madrid, España'], ['Commercial architecture and corporate interior design', 'Arquitectura comercial e interiorismo corporativo']],
-    h2: { en: 'Brand identity, materiality and experience.', es: 'Identidad de marca, materialidad y experiencia.' },
-    body: [
-      { en: 'The RENOLIT ALKORPLAN showroom project creates a corporate space dedicated to presenting pool solutions and materials, integrating the brand’s visual identity into a functional, contemporary setting.', es: 'El proyecto del showroom RENOLIT ALKORPLAN plantea la creación de un espacio corporativo dedicado a la presentación de soluciones y materiales para piscinas, integrando la identidad visual de la marca con un entorno funcional y contemporáneo.' },
-      { en: 'The proposal organises the display elements and visitor areas through a composition of simple volumes, light surfaces and corporate graphics.', es: 'La propuesta organiza los elementos expositivos y las zonas de atención al visitante mediante una composición de volúmenes sencillos, superficies claras y elementos gráficos corporativos.' },
-      { en: 'The reception desk, display panels and digital media shape a space focused on the customer experience and on communicating the product.', es: 'El mostrador de recepción, los paneles expositivos y los soportes digitales configuran un espacio orientado a la experiencia del cliente y a la comunicación de producto.' }
+    slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: { en: 'RENOLIT HUB', es: 'RENOLIT HUB' }, place: 'Fuenlabrada, Madrid',
+    sub: { en: 'Corporate architecture, interior design and turnkey project.', es: 'Arquitectura corporativa, interiorismo y proyecto llave en mano.' },
+    short: { en: 'Showroom and training centre', es: 'Showroom y centro de formación' },
+    cover: 'renolit-hub-showroom',
+    excerpt: { en: 'Transformation of a 600 m² industrial space into a multifunctional corporate centre: product showroom, installer training academy, networking areas and offices.', es: 'Transformación de un espacio industrial de 600 m² en un centro corporativo multifuncional: showroom de producto, academia de formación de instaladores, networking y oficinas.' },
+    ficha: [
+      [{ en: 'Location', es: 'Localización' }, 'Fuenlabrada, Madrid, Spain', 'Fuenlabrada, Madrid, España'],
+      [{ en: 'Area', es: 'Superficie' }, '600 m²', '600 m²'],
+      [{ en: 'Typology', es: 'Tipología' }, 'Corporate architecture, showroom and training centre', 'Arquitectura corporativa, showroom y centro de formación'],
+      [{ en: 'Delivery', es: 'Modalidad' }, 'Turnkey project', 'Proyecto llave en mano'],
+      [{ en: 'Client', es: 'Cliente' }, 'RENOLIT', 'RENOLIT'],
+      [{ en: 'Year', es: 'Año' }, '2026', '2026']
     ],
-    quote: { en: 'A space where commercial architecture becomes a communication tool, connecting product, brand and visitor.', es: 'Un espacio donde la arquitectura comercial se convierte en una herramienta de comunicación, conectando el producto, la marca y el visitante.' },
+    h2: null,
+    body: [
+      { en: 'The RENOLIT HUB project stems from the transformation of a 600 m² industrial space, spread over two floors, into a multifunctional corporate centre designed to strengthen brand identity, technical training and the meeting of industry professionals.', es: 'El proyecto RENOLIT HUB nace de la transformación de un espacio industrial de 600 m², distribuido en dos plantas, en un centro corporativo multifuncional concebido para potenciar la identidad de marca, la formación técnica y el encuentro entre profesionales del sector.' },
+      { en: 'The programme brings together a product showroom, an academy specialising in training installers of pool waterproofing systems, networking spaces, training areas and corporate offices.', es: 'El programa integra un showroom de producto, una academia especializada en la formación de instaladores de sistemas de impermeabilización de piscinas, espacios de networking, áreas de training y oficinas corporativas.' },
+      { en: 'The architectural proposal seeks a balance between functionality, aesthetics and corporate identity, creating contemporary spaces that encourage learning, collaboration and the brand experience. The interior design reinforces RENOLIT’s positioning, translating its values of innovation, quality and technical specialisation into architectural language.', es: 'La propuesta arquitectónica busca establecer un equilibrio entre funcionalidad, estética e identidad corporativa, creando espacios contemporáneos que favorecen el aprendizaje, la colaboración y la experiencia de marca. El diseño interior refuerza el posicionamiento de RENOLIT, trasladando sus valores de innovación, calidad y especialización técnica al lenguaje arquitectónico.' },
+      { en: 'At S STUDIO ARQUITECTOS we developed a comprehensive turnkey project, taking on every phase of the process, from conceptualisation and initial design to execution and final handover, ensuring coherence between the architectural concept, the corporate identity and the built result.', es: 'Desde S STUDIO ARQUITECTOS hemos desarrollado un proyecto integral llave en mano, asumiendo todas las fases del proceso, desde la conceptualización y el diseño inicial hasta la ejecución y entrega final del espacio, garantizando la coherencia entre el concepto arquitectónico, la identidad corporativa y el resultado construido.' }
+    ],
+    scope: [
+      ['Conceptualisation and architectural design', 'Conceptualización y diseño arquitectónico'],
+      ['Basic and execution project', 'Proyecto básico y de ejecución'],
+      ['Interior design', 'Diseño de interiores'],
+      ['Building services design', 'Proyecto de instalaciones'],
+      ['Permit processing', 'Tramitación de licencias'],
+      ['Construction management', 'Dirección de obra'],
+      ['Integrated project management and coordination', 'Gestión y coordinación integral del proyecto'],
+      ['Turnkey delivery', 'Entrega llave en mano']
+    ],
+    quote: null,
     gallery: [
-      { k: 'g-wide', n: 'renolit-fachada', cap: { en: 'Façade and entrance · RENOLIT ALKORPLAN HUB', es: 'Fachada y acceso · RENOLIT ALKORPLAN HUB' } },
-      { k: 'g-l', n: 'renolit-acceso', cap: { en: 'Main entrance', es: 'Acceso principal' } },
-      { k: 'g-r g-off', n: 'renolit-jardin', cap: { en: 'Entrance garden', es: 'Jardín de acceso' } },
-      { k: 'g-wide', n: 'renolit-valores', cap: { en: 'Reception and values wall', es: 'Recepción y muro de valores' } }
+      { k: 'g-wide', n: 'renolit-hub-fachada', cap: { en: 'Façade · RENOLIT ALKORPLAN HUB', es: 'Fachada · RENOLIT ALKORPLAN HUB' } },
+      { k: 'g-l', n: 'renolit-hub-esquina', cap: { en: 'Façade signage', es: 'Rótulos de fachada' } },
+      { k: 'g-r g-off', n: 'renolit-hub-valores', cap: { en: 'Showroom · reception and values wall', es: 'Showroom · recepción y muro de valores' } },
+      { k: 'g-wide', n: 'renolit-hub-academia', cap: { en: 'Academy · training room', es: 'Academia · aula de formación' } },
+      { k: 'g-half', n: 'renolit-hub-vasos', cap: { en: 'Academy · practice pools', es: 'Academia · vasos de prácticas' } },
+      { k: 'g-half', n: 'renolit-hub-training', cap: { en: 'Training area', es: 'Área de training' } }
     ],
     obra: true
   },
@@ -700,7 +729,7 @@ const STORIES = [
 
 // News supplied by the client (titles). img: optional photo of the related project.
 const NEWS = [
-  { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'The RENOLIT ALKORPLAN HUB opens in Madrid: a training, showroom and networking space designed and managed by the studio.', es: 'Abre en Madrid el RENOLIT ALKORPLAN HUB: un espacio de formación, showroom y networking diseñado y gestionado por el estudio.' }, img: 'renolit-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
+  { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'RENOLIT HUB opens in Fuenlabrada (Madrid): a showroom, training academy and networking space designed and delivered turnkey by the studio.', es: 'Abre en Fuenlabrada (Madrid) el RENOLIT HUB: showroom, academia de formación y espacio de networking, diseñado y entregado llave en mano por el estudio.' }, img: 'renolit-hub-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
   { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project: Cabo Verde', es: 'Nuevo proyecto: Cabo Verde' }, text: { en: 'The studio begins a new project in Cabo Verde. More details coming soon.', es: 'El estudio inicia un nuevo proyecto en Cabo Verde. Pronto compartiremos más detalles.' }, img: null, place: 'Cabo Verde' }
 ];
 
@@ -719,12 +748,12 @@ const mmHTML = () => `
   <nav class="mm__links">${NAV.map((n, i) => `<a href="${n[1]}" style="transition-delay:${60 + i * 40}ms"><small>${pad(i + 1)}</small>${L(n[2])}</a>`).join('')}</nav>
   <div class="mm__foot">${langHTML()}<a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a></div>`;
 
-const fichaHTML = (p, delay = 0) => `<dl class="ficha">${p.ficha.map((f, j) => `<div class="rv" style="--d:${delay + j * 50}ms"><dt>${L(FICHA_L[j])}</dt><dd>${T(f[0], f[1])}</dd></div>`).join('')}</dl>`;
+const fichaHTML = (p, delay = 0) => `<dl class="ficha">${p.ficha.map((f, j) => `<div class="rv" style="--d:${delay + j * 50}ms"><dt>${f.length === 3 ? L(f[0]) : L(FICHA_L[j])}</dt><dd>${f.length === 3 ? T(f[1], f[2]) : T(f[0], f[1])}</dd></div>`).join('')}</dl>`;
 
 const card = (p, cls = '', d = 0) => `
   <a href="#/projects/${p.slug}" class="card ${cls}">
     ${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', d)}
-    <div class="card__meta rv" style="--d:${d + 120}ms"><span>${L(p.title)}<span class="card__tag">${L(CATS[p.cat].name)} · ${L(p.sub)}</span></span><span>${p.place}</span></div>
+    <div class="card__meta rv" style="--d:${d + 120}ms"><span>${L(p.title)}<span class="card__tag">${L(CATS[p.cat].name)} · ${L(p.short || p.sub)}</span></span><span>${p.place}</span></div>
   </a>`;
 
 const stepsBlock = () => `
@@ -757,7 +786,7 @@ const storyCard = () => `
         <video src="${st.video}" poster="${img(st.poster)}" preload="metadata" playsinline aria-label="${T('Video testimonial by', 'Testimonio en vídeo de')} ${st.name}"></video>
         <button class="sc__play" aria-label="${T('Play video', 'Reproducir vídeo')}"><span><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></i>${T('Watch the video', 'Ver el vídeo')}</span></button>
       </div>` : `
-      <div class="sc__m ${i === 0 ? 'on' : ''}" data-i="${i}"><a class="sc__type" href="#/projects/${st.project}"><span>${T('Project', 'Proyecto')}</span><b>RENOLIT<br>ALKORPLAN</b><span>${T('Corporate showroom · Madrid', 'Showroom corporativo · Madrid')} →</span></a></div>`).join('')}
+      <div class="sc__m ${i === 0 ? 'on' : ''}" data-i="${i}"><a class="sc__type" href="#/projects/${st.project}"><span>${T('Project', 'Proyecto')}</span><b>RENOLIT<br>HUB</b><span>${T('Showroom and training centre · Madrid', 'Showroom y centro de formación · Madrid')} →</span></a></div>`).join('')}
       <div class="sc__dots">${STORIES.map((_, i) => `<button aria-label="${i + 1}" class="${i === 0 ? 'on' : ''}"></button>`).join('')}</div>
     </div>
     <span class="sc__bar" aria-hidden="true"><i id="scBar"></i></span>
@@ -884,8 +913,8 @@ const prow = (p) => `
     ${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 0, false, 'a', `href="#/projects/${p.slug}"`)}
     <div class="prow__b">
       <h3 class="prow__t rv">${L(p.title)}</h3>
-      <p class="prow__k rv" style="--d:60ms">${L(CATS[p.cat].name)} · ${L(p.sub)}</p>
-      <p class="prow__h rv" style="--d:100ms">${L(p.h2)}</p>
+      <p class="prow__k rv" style="--d:60ms">${L(CATS[p.cat].name)} · ${L(p.short || p.sub)}</p>
+      <p class="prow__h rv" style="--d:100ms">${L(p.h2 || p.sub)}</p>
       <p class="rv" style="--d:130ms">${L(p.excerpt)}</p>
       ${fichaHTML(p, 160)}
       <div class="rv">${btn('#/projects/' + p.slug, T('View full project', 'Ver proyecto completo'))}</div>
@@ -926,18 +955,19 @@ const vProject = (p) => {
   <div class="wrap cover">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, true)}</div>
   <section class="pd-txt"><div class="wrap g12">
     <span class="label rv">(${T('The project', 'El proyecto')})</span>
-    <h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>
+    ${p.h2 ? `<h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>` : ''}
+    ${p.scope ? `<div class="scope"><h3 class="rv">${T('Scope of services', 'Alcance de los servicios')}</h3><ul>${p.scope.map((x, j) => `<li class="rv" style="--d:${80 + j * 40}ms"><span>${pad(j + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>` : ''}
     <div class="pd-txt__body">${p.body.map((b, j) => `<p class="rv" style="--d:${100 + j * 40}ms">${L(b)}</p>`).join('')}</div>
   </div></section>
   ${p.obra ? `<section><div class="wrap obra">
-    <div class="obra__txt"><span class="label rv">(${T('The build', 'La obra')})</span><p class="rv" style="--d:80ms">${T('From a raw industrial unit to a brand space: setting out, construction of the display pools, installations and finishes, with a single team coordinating design and construction.', 'De una nave en bruto a un espacio de marca: replanteo, construcción de los vasos expositivos, instalaciones y acabados, con un único equipo coordinando diseño y obra.')}</p></div>
+    <div class="obra__txt"><span class="label rv">(${T('The build', 'La obra')})</span><p class="rv" style="--d:80ms">${T('From a raw industrial unit to a corporate centre: setting out, construction of the training pools, installations and finishes, with a single team coordinating design and construction.', 'De una nave en bruto a un centro corporativo: replanteo, construcción de los vasos de formación, instalaciones y acabados, con un único equipo coordinando diseño y obra.')}</p></div>
     <div class="obra__imgs">
       <figure>${media('renolit-obra-1', T('Setting out on the slab', 'Replanteo sobre la solera'), '', 0)}<figcaption>01 · ${T('Setting out', 'Replanteo')}</figcaption></figure>
-      <figure>${media('renolit-obra-2', T('Building the display pools', 'Construcción de los vasos expositivos'), '', 100)}<figcaption>02 · ${T('Display pools', 'Vasos expositivos')}</figcaption></figure>
-      <figure>${media('renolit-obra-3', T('Lining the display pools', 'Revestimiento de los vasos'), '', 200)}<figcaption>03 · ${T('Finishes', 'Revestimientos')}</figcaption></figure>
+      <figure>${media('renolit-obra-2', T('Building the training pools', 'Construcción de los vasos de formación'), '', 100)}<figcaption>02 · ${T('Training pools', 'Vasos de formación')}</figcaption></figure>
+      <figure>${media('renolit-obra-3', T('Lining the training pools', 'Revestimiento de los vasos'), '', 200)}<figcaption>03 · ${T('Finishes', 'Revestimientos')}</figcaption></figure>
     </div>
   </div></section>` : ''}
-  <section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>
+  ${p.quote ? `<section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>` : ''}
   ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
   ${p.laminas ? `<section><div class="wrap">
     <div class="head"><span class="label rv">(${T('Interior design proposals', 'Propuestas de interiorismo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
