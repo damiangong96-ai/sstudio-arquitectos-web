@@ -147,11 +147,22 @@ section{position:relative}
 
 /* Home: intro */
 .intro{padding:clamp(96px,12vw,180px) 0 clamp(64px,8vw,120px)}
-.intro--bg{isolation:isolate;overflow:hidden;background:#111;color:#fff;min-height:min(100vh,980px);display:flex;align-items:center}
+.intro--bg{isolation:isolate;overflow:hidden;background:#0f0f0f;color:#fff;min-height:min(100vh,980px);display:flex;align-items:center}
 .intro--bg > .wrap{position:relative}
 .intro--bg .words .w{opacity:.22}
 .intro--bg .words .w.on{opacity:1}
-.intro--bg .ph__bg::after{background:linear-gradient(90deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 55%,rgba(10,10,10,.1) 100%),linear-gradient(180deg,rgba(13,13,13,.2) 0%,rgba(13,13,13,0) 40%,rgba(13,13,13,.6) 85%,#0d0d0d 100%)}
+.intro--bg .ph__bg{left:auto;right:0;width:auto;height:100%;aspect-ratio:1086/1448;max-width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+.intro--bg .ph__bg img{object-fit:cover;object-position:50% 50%!important}
+.intro--bg .label{grid-column:1/-1;margin-bottom:clamp(20px,2.4vw,36px)}
+.intro--bg .intro__txt{grid-column:1/7;text-indent:clamp(40px,6vw,96px);text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.intro--bg .g12{align-content:center}
+@media (max-width:760px){
+  .intro--bg{display:block;min-height:0;padding-top:0}
+  .intro--bg .ph__bg{position:relative;inset:auto;width:100%;max-width:none;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
+  .intro--bg .intro__txt{grid-column:1/-1}
+  .intro--bg > .wrap{margin-top:28px}
+}
+.intro--bg .ph__bg::after{background:none}
 .intro--bg .label{color:rgba(255,255,255,.8)}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
@@ -880,13 +891,7 @@ const vHome = () => `
     </div>
   </div></section>
 
-  <section class="work"><div class="wrap">
-    <div class="head">
-      <span class="label rv">(${T('Selected projects', 'Proyectos seleccionados')})</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">${T('Residential, commercial, workplace and hospitality architecture. Every project begins with attentive listening and ends in the built detail.', 'Arquitectura residencial, comercial, de oficinas y hospitality. Cada proyecto parte de una escucha atenta y termina en el detalle construido.')}</p><a href="#/projects" class="link rv" style="--d:140ms">${T('View all projects', 'Ver todos los proyectos')}</a></div>
-    </div>
-    <div class="wgrid">${card(PROJECTS[0], 'w1')}${card(PROJECTS[1], 'w2', 120)}${card(PROJECTS[2], 'w3')}</div>
-  </div></section>
+
 
   ${stepsBlock()}
 
