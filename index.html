@@ -151,18 +151,18 @@ section{position:relative}
 .intro--bg > .wrap{position:relative}
 .intro--bg .words .w{opacity:.22}
 .intro--bg .words .w.on{opacity:1}
-.intro--bg .ph__bg{left:auto;right:0;width:auto;height:100%;aspect-ratio:1086/1448;max-width:58%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
-.intro--bg .ph__bg img{object-fit:cover;object-position:50% 50%!important}
-.intro--bg .label{grid-column:1/-1;margin-bottom:clamp(20px,2.4vw,36px)}
-.intro--bg .intro__txt{grid-column:1/7;text-indent:clamp(40px,6vw,96px);text-shadow:0 1px 24px rgba(0,0,0,.35)}
-.intro--bg .g12{align-content:center}
-@media (max-width:760px){
-  .intro--bg{display:block;min-height:0;padding-top:0}
-  .intro--bg .ph__bg{position:relative;inset:auto;width:100%;max-width:none;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
-  .intro--bg .intro__txt{grid-column:1/-1}
-  .intro--bg > .wrap{margin-top:28px}
+.intro--bg{min-height:0;display:block;padding:clamp(110px,10vw,150px) 0 clamp(60px,7vw,110px)}
+.intro__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,72px);align-items:center}
+.intro__l{display:flex;flex-direction:column}
+.intro--bg .label{margin-bottom:clamp(20px,2.4vw,36px)}
+.intro--bg .intro__txt{text-indent:clamp(40px,6vw,96px)}
+.intro__img{margin:0;height:min(calc(100vh - 170px),940px);min-height:420px;aspect-ratio:1086/1448}
+.intro__img img{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:860px){
+  .intro__grid{grid-template-columns:1fr}
+  .intro__img{order:-1;height:auto;min-height:0;width:100%}
+  .intro--bg{padding-top:96px}
 }
-.intro--bg .ph__bg::after{background:none}
 .intro--bg .label{color:rgba(255,255,255,.8)}
 .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad)}
 .intro .label{grid-column:1/4}
@@ -860,9 +860,11 @@ const vHome = () => `
     </div>
   </section>
 
-  <section class="intro intro--bg" id="intro">${phBg('bg-escalera', '30% 40%')}<div class="wrap g12">
-    <span class="label rv">(${T('The studio', 'El estudio')})</span>
+  <section class="intro intro--bg" id="intro"><div class="wrap intro__grid">
+    <div class="intro__l"><span class="label rv">(${T('The studio', 'El estudio')})</span>
     <p class="intro__txt words">${T('We design residential, commercial and workplace spaces with one clear idea: that architecture should solve, communicate and endure.', 'Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.')}</p>
+  </div>
+    <figure class="intro__img rv" style="--d:120ms"><img src="${img('bg-escalera')}" alt="${T('Concrete staircase with a line of light', 'Escalera de hormigón con una línea de luz')}" width="1086" height="1448" loading="lazy" decoding="async"></figure>
   </div></section>
 
   <section class="dark svc"><div class="wrap">
