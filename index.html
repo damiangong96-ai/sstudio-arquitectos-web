@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S Studio Arquitectos — Designing spaces. Creating experiences.</title>
-<meta name="description" content="Architecture studio in Madrid. Architecture, interior design, landscape & outdoor design, events & ephemeral architecture, renovations and integrated project management.">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="description" content="Architecture studio. Architecture, interior design, landscape & outdoor design, events & ephemeral architecture, renovations and integrated project management.">
+<meta name="theme-color" content="#4A4A3D">
 <link rel="icon" type="image/svg+xml" href="img/logo-ss.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,9 @@ TYPE   Inter (tight tracking) + Instrument Serif italic accents
 LAYOUT 12-col editorial grid, numbered labels in parentheses, dark services/CTA/footer bands
 */
 :root{
-  --bg:#ffffff; --ink:#0d0d0d; --ink-2:#4a4a4a; --mute:#8d8a86; --line:rgba(13,13,13,.12);
-  --tile:#f1eeea; --tile-2:#e7e2db; --dark:#0d0d0d; --dark-line:rgba(255,255,255,.14);
+  --bg:#F6F3ED; --ink:#2E2E25; --ink-2:#5b584f; --mute:#8E8375; --line:rgba(74,74,61,.16);
+  --marfil:#F6F3ED; --arena:#E5D9CC; --piedra:#C7B9A8; --topo:#8E8375; --oliva:#4A4A3D;
+  --tile:#E5D9CC; --tile-2:#C7B9A8; --dark:#4A4A3D; --dark-line:rgba(246,243,237,.18);
   --pad:clamp(16px,2.2vw,32px); --max:1600px;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-io:cubic-bezier(.77,0,.175,1);
@@ -45,8 +46,8 @@ section{position:relative}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:4px;height:44px;-webkit-tap-highlight-color:transparent}
-.btn__txt{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;transition:transform 160ms var(--ease-out)}
-.btn__ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;transition:transform 160ms var(--ease-out)}
+.btn__txt{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--oliva);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;transition:transform 160ms var(--ease-out)}
+.btn__ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--oliva);color:#fff;transition:transform 160ms var(--ease-out)}
 .btn__ico svg{width:14px;height:14px;transition:transform 300ms var(--ease-out)}
 .btn:active .btn__txt,.btn:active .btn__ico{transform:scale(.97)}
 .btn--light .btn__txt,.btn--light .btn__ico{background:#fff;color:var(--ink)}
@@ -57,7 +58,7 @@ section{position:relative}
 
 /* Brand */
 .mark{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;flex-shrink:0}
-.mark svg{width:42%;height:auto}
+.mark svg{width:54%;height:auto}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand .mark{width:40px;height:40px}
 .brand__name{display:flex;flex-direction:column;line-height:1.05}
@@ -65,8 +66,8 @@ section{position:relative}
 .brand__name span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.75}
 
 /* Logo lockup (same as hero, scaled by font-size) */
-.logo{display:flex;align-items:center;gap:.18em;font-size:30px;flex-shrink:0;line-height:1}
-.logo .mark{width:.95em;height:.95em;border-width:max(1px,.022em)}
+.logo{display:flex;align-items:center;gap:.2em;font-size:30px;flex-shrink:0;line-height:1}
+.logo .mark{width:1.16em;height:1.16em;align-self:center;border-width:max(1px,.02em)}
 .logo__txt{display:flex;flex-direction:column}
 .logo__w{display:flex;align-items:flex-start;font-weight:500;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
 .logo__w sup{font-size:.22em;font-weight:400;letter-spacing:0;margin:.05em 0 0 .2em}
@@ -77,7 +78,7 @@ section{position:relative}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--ink);transition:background-color 300ms ease,backdrop-filter 300ms ease}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.nav.is-solid{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.nav.is-solid{background:rgba(246,243,237,.78);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 .nav.is-solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
 .nav__links{display:flex;gap:clamp(16px,1.8vw,28px);font-size:14px;font-weight:500}
 .nav__links a{position:relative;padding:6px 0;opacity:.62;transition:opacity 200ms ease;white-space:nowrap}
@@ -86,7 +87,7 @@ section{position:relative}
 @media (hover:hover) and (pointer:fine){.nav__links a:hover{opacity:1}}
 .lang{display:flex;align-items:center;height:40px;padding:3px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em}
 .lang button{height:32px;min-width:40px;padding:0 10px;border-radius:999px;opacity:.55;transition:background-color 200ms ease,color 200ms ease,opacity 200ms ease,transform 160ms var(--ease-out)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff;opacity:1}
+.lang button[aria-pressed="true"]{background:var(--oliva);color:#fff;opacity:1}
 .lang button:active{transform:scale(.96)}
 .nav__end{display:flex;align-items:center;gap:10px}
 .menu-btn{display:none;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:500;transition:transform 160ms var(--ease-out)}
@@ -149,7 +150,7 @@ section{position:relative}
 
 /* Home: intro */
 .intro{padding:clamp(96px,12vw,180px) 0 clamp(64px,8vw,120px)}
-.intro--bg{isolation:isolate;overflow:hidden;background:#0f0f0f;color:#fff;min-height:min(100vh,980px);display:flex;align-items:center}
+.intro--bg{isolation:isolate;overflow:hidden;background:var(--oliva);color:#fff;min-height:min(100vh,980px);display:flex;align-items:center}
 .intro--bg > .wrap{position:relative}
 .intro--bg .words .w{opacity:.22}
 .intro--bg .words .w.on{opacity:1}
@@ -177,12 +178,12 @@ section{position:relative}
 .intro--bg .intro__img{position:absolute;z-index:0;top:0;bottom:0;right:0;height:100%;min-height:0;width:auto;aspect-ratio:1086/1448;pointer-events:none;
   -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 22%,#000 62%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 22%,#000 62%)}
 .intro--bg .intro__img img{object-fit:cover;object-position:50% 50%}
-.intro--bg .intro__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0f0f0f 0,transparent 7%,transparent 95%,#0f0f0f 100%)}
+.intro--bg .intro__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--oliva) 0,transparent 7%,transparent 95%,var(--oliva) 100%)}
 @media (max-width:760px){
   .intro--bg{min-height:max(100svh,620px);align-items:flex-end}
   .intro--bg .intro__l{max-width:none}
   .intro--bg .intro__img{order:0;left:0;width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
-  .intro--bg .intro__img::after{background:linear-gradient(to bottom,rgba(15,15,15,.35) 0,rgba(15,15,15,.55) 45%,#0f0f0f 92%)}
+  .intro--bg .intro__img::after{background:linear-gradient(to bottom,rgba(74,74,61,.35) 0,rgba(74,74,61,.6) 45%,var(--oliva) 92%)}
 }
 .spaces{padding:clamp(96px,12vw,170px) 0 clamp(80px,10vw,150px)}
 .spaces__grid{align-items:end}
@@ -389,11 +390,11 @@ section{position:relative}
 .ph--bg .ph__crumb{color:var(--ink-2)}
 .ph--bg .ph__lead{color:var(--ink)}
 /* dark variant (Contact) */
-.ph--dark{color:#fff;background:#141414}
+.ph--dark{color:#fff;background:var(--oliva)}
 .ph--dark .ph__bg::after{background:linear-gradient(90deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,.35) 45%,rgba(10,10,10,0) 75%),linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,0) 25%)}
 .ph--dark .ph__crumb{color:rgba(255,255,255,.7)}
 .nav.is-light{color:#fff}
-.nav.is-light.is-solid{background:rgba(13,13,13,.55)}
+.nav.is-light.is-solid{background:rgba(74,74,61,.62)}
 .nav.is-light.is-solid::after{background:rgba(255,255,255,.1)}
 .nav.is-light .lang{border-color:rgba(255,255,255,.3)}
 .nav.is-light .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
@@ -409,7 +410,7 @@ section{position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
 .chip:active{transform:scale(.97)}
-.chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.is-on{background:var(--oliva);color:#fff;border-color:var(--oliva)}
 @media (hover:hover) and (pointer:fine){.chip:not(.is-on):hover{border-color:var(--ink)}}
 .cat{padding-top:clamp(56px,7vw,100px)}
 .cat__h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,3vw,44px)}
@@ -541,7 +542,7 @@ section{position:relative}
 .fld--full{grid-column:1/-1}
 .fld label{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .fld input,.fld select,.fld textarea{width:100%;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;outline:none;transition:border-color 200ms ease;-webkit-appearance:none;appearance:none}
-.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230d0d0d' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 4px center}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232E2E25' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 4px center}
 .fld textarea{min-height:120px;resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
 .fld .err{font-size:13px;color:#a33a2a}
@@ -558,6 +559,113 @@ section{position:relative}
 .lb.on img{transform:none}
 .lb__close{position:absolute;top:18px;right:var(--pad);height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500}
 .lb__cap{position:absolute;left:var(--pad);bottom:20px;color:rgba(255,255,255,.75);font-size:14px}
+
+/* ===== One-page home (Dec 2026 client changes) ===== */
+.hs{padding:clamp(80px,10vw,150px) 0 clamp(40px,5vw,80px);scroll-margin-top:64px}
+.hs__head{margin-bottom:clamp(32px,4vw,56px)}
+.hs__head--split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start}
+.hs__head--split > div{grid-column:1/5}
+.hs__lead{grid-column:6/13;margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1.3;letter-spacing:-.03em;text-indent:clamp(40px,5vw,80px)}
+.hs--svc .sd:first-of-type{border-top:1px solid var(--line)}
+#projects .chips{margin-bottom:clamp(36px,4vw,60px)}
+.plist{transition:opacity 220ms ease,filter 220ms ease,transform 320ms var(--ease-out)}
+.plist.swap{opacity:0;filter:blur(4px);transform:translateY(8px)}
+.plist__i + .plist__i{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,90px)}
+.prow .ficha{display:none}
+
+/* Our clients say */
+.hs--cl{background:var(--arena)}
+.cl__title{margin:0 auto clamp(56px,6vw,90px);text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);align-items:start}
+.cl__c{margin:0;display:flex;flex-direction:column;align-items:center}
+.cl__ph{position:relative;z-index:1;width:clamp(96px,8vw,124px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--arena);margin-bottom:calc(clamp(96px,8vw,124px) / -2)}
+.cl__ph img{width:100%;height:100%;object-fit:cover}
+.cl__card{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--marfil);border-radius:clamp(18px,1.8vw,26px);padding:calc(clamp(96px,8vw,124px) / 2 + 26px) clamp(22px,2.4vw,36px) clamp(26px,2.6vw,38px)}
+.cl__stars{display:flex;gap:6px;color:var(--oliva);margin-bottom:20px}
+.cl__stars svg{width:18px;height:18px}
+.cl__q{margin:0 0 24px;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.cl__who b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.cl__who span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.cl__vid{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--piedra);margin-bottom:24px}
+.cl__vid video{width:100%;height:100%;object-fit:cover;display:block}
+.cl__play{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 6px;border-radius:999px;background:rgba(246,243,237,.94);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;transition:transform 160ms var(--ease-out),opacity 250ms ease}
+.cl__play i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--oliva);color:#fff}
+.cl__play i svg{width:13px;height:13px;margin-left:2px}
+.cl__play:active{transform:translateX(-50%) scale(.97)}
+.cl__vid.playing .cl__play{opacity:0;pointer-events:none}
+
+/* Team */
+.tm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start}
+.tm__bio{grid-column:1/8}
+.tm__bio p{margin:0 0 20px;color:var(--ink-2);font-size:17px;line-height:1.6;max-width:62ch}
+.tm__bio .tm__first{font-size:clamp(26px,2.6vw,40px);line-height:1.12;letter-spacing:-.04em;color:var(--ink);margin-bottom:32px}
+.tm__list{grid-column:9/13}
+.tm__list h3{margin:0 0 14px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* Contact */
+.hs--ct{padding-bottom:clamp(80px,10vw,140px)}
+.ct2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start}
+.ct2__l{grid-column:1/6}
+.ct2__r{grid-column:7/13;min-width:0}
+.ct2__r .form,.ct2__r .sent{grid-column:auto}
+.ct2__h{margin:0;font-weight:400;font-size:clamp(44px,5.6vw,88px);line-height:.92;letter-spacing:-.055em}
+.ct2__p{margin:24px 0 28px;color:var(--ink-2);font-size:17px;max-width:40ch}
+.ct2__btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(40px,5vw,64px)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--oliva);color:var(--oliva);font-size:14px;font-weight:500;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.pill svg{width:17px;height:17px}
+.pill:active{transform:scale(.97)}
+.pill--wa{background:var(--oliva);color:#fff}
+@media (hover:hover) and (pointer:fine){.pill:hover{background:var(--oliva);color:#fff}.pill--wa:hover{background:#3b3b30}}
+.form__st{min-height:1.4em}
+.form__st a{text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn[disabled]{opacity:.6;pointer-events:none}
+
+/* Business card (client's corporate image) */
+.biz{position:relative;padding:clamp(28px,3vw,44px) clamp(20px,2.4vw,36px) clamp(36px,4vw,56px);border-radius:clamp(14px,1.4vw,20px);background:radial-gradient(120% 120% at 15% 0%,#efe6db 0%,var(--arena) 55%,#d9ccbc 100%);overflow:hidden;isolation:isolate}
+.biz::before{content:"";position:absolute;inset:-20%;z-index:-1;background:repeating-linear-gradient(115deg,rgba(74,74,61,.05) 0 2px,transparent 2px 46px);filter:blur(6px)}
+.biz__a{display:flex;align-items:center;gap:18px;width:min(88%,380px);padding:clamp(22px,2.4vw,32px) clamp(22px,2.4vw,30px);background:var(--marfil);color:var(--oliva);box-shadow:0 18px 40px -18px rgba(74,74,61,.45);transform:rotate(-1.2deg)}
+.biz__a .mark{width:64px;height:64px;border-width:1px}
+.biz__a .mark svg{width:56%}
+.biz__an{display:flex;flex-direction:column;gap:4px}
+.biz__an b{font-weight:500;font-size:20px;letter-spacing:.24em}
+.biz__an span{font-size:12px;letter-spacing:.34em}
+.biz__b{position:relative;display:flex;flex-direction:column;gap:3px;width:min(86%,370px);margin:-14px 0 0 auto;padding:clamp(24px,2.6vw,34px) clamp(22px,2.4vw,30px);background:var(--oliva);color:var(--marfil);font-size:14px;box-shadow:0 22px 44px -18px rgba(46,46,37,.6);transform:rotate(.8deg)}
+.biz__name{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05}
+.biz__role{font-size:14px;opacity:.85;margin-bottom:6px}
+.biz__rule{display:block;width:44px;height:1px;background:currentColor;opacity:.7;margin:10px 0 12px}
+.biz__b a,.biz__b span:not(.biz__role){opacity:.92}
+
+/* WhatsApp widget */
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.wa__btn{pointer-events:auto;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);transition:transform 160ms var(--ease-out)}
+.wa__btn svg{width:30px;height:30px}
+.wa__btn:active{transform:scale(.95)}
+.wa__bub{pointer-events:none;position:relative;width:min(300px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 18px 50px -14px rgba(0,0,0,.3);opacity:0;transform:translateY(10px) scale(.97);transform-origin:100% 100%;transition:opacity 260ms ease,transform 360ms var(--ease-out)}
+.wa.open .wa__bub{opacity:1;transform:none;pointer-events:auto}
+.wa__bub b{display:block;font-size:14px;margin-bottom:4px}
+.wa__bub p{margin:0 0 12px;font-size:14px;color:var(--ink-2)}
+.wa__bub a{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:#25D366;color:#fff;font-size:13px;font-weight:600}
+.wa__x{position:absolute;top:6px;right:8px;width:30px;height:30px;font-size:20px;line-height:1;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.wa__bub{transition:opacity 200ms ease;transform:none}}
+
+/* Footer: centred, larger logo at the bottom */
+.foot--top{border-top:0}
+.foot__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad);max-width:900px;margin:0 auto;text-align:center}
+.foot__cols .foot__col{grid-column:auto}
+.foot .foot__brand{grid-column:auto;display:flex;justify-content:center;margin-top:clamp(56px,7vw,100px)}
+.foot .logo{font-size:clamp(64px,8.4vw,132px)}
+.foot__bar{justify-content:center;text-align:center;flex-direction:column;gap:10px}
+.dark .label,.hs--cl .label{color:inherit}
+
+@media (max-width:900px){
+  .hs__head--split > div,.hs__lead,.tm__bio,.tm__list,.ct2__l,.ct2__r{grid-column:1/-1}
+  .hs__lead{margin-top:16px}
+  .cl{grid-template-columns:1fr;gap:56px;max-width:520px;margin:0 auto}
+  .tm__list{margin-top:32px}
+  .ct2__r{margin-top:48px}
+  .foot__cols{grid-template-columns:1fr;gap:28px}
+}
 
 /* Responsive */
 @media (max-width:760px){
@@ -631,15 +739,23 @@ const chars = (t, d = 0) => [...t].map((c, i) => c === ' ' ? ' ' : `<span class=
 const pad = (n) => String(n).padStart(2, '0');
 
 /* ================= Content ================= */
+// One-page navigation, in the order requested by the client.
 const NAV = [
   ['home', '#/', { en: 'Home', es: 'Home' }],
-  ['team', '#/team', { en: 'Team', es: 'Equipo' }],
-  ['projects', '#/projects', { en: 'Projects', es: 'Proyectos' }],
-  ['services', '#/services', { en: 'Services', es: 'Servicios' }],
-  ['news', '#/news', { en: 'News', es: 'Noticias' }],
-  ['testimonials', '#/testimonials', { en: 'Testimonials', es: 'Testimonios' }],
-  ['contact', '#/contact', { en: 'Contact', es: 'Contacto' }]
+  ['services', '#/s/services', { en: 'Services', es: 'Servicios' }],
+  ['projects', '#/s/projects', { en: 'Featured projects', es: 'Proyectos destacados' }],
+  ['clients', '#/s/clients', { en: 'Our clients say', es: 'Nuestros clientes opinan' }],
+  ['team', '#/s/team', { en: 'Team', es: 'Equipo' }],
+  ['news', '#/s/news', { en: 'News', es: 'News' }],
+  ['contact', '#/s/contact', { en: 'Contact', es: 'Contacto' }]
 ];
+const EMAIL = 'info@sstudioarquitectos.com';
+const ADDRESS = 'C/ Velázquez, 27 · Madrid';
+const WEB = 'www.sstudioarquitectos.com';
+// WhatsApp number in international format without + or spaces, e.g. '34600000000'. PENDING from the client.
+const WA_PHONE = '';
+const waLink = () => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(T('Hello, I would like information about a project.', 'Hola, me gustaría información sobre un proyecto.'))}`;
+const calLink = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(T('Meeting with S Studio Arquitectos', 'Reunión con S Studio Arquitectos'))}&details=${encodeURIComponent(T('First meeting to talk about my project.', 'Primera reunión para hablar de mi proyecto.'))}&location=${encodeURIComponent('C/ Velázquez, 27, Madrid')}&add=${EMAIL}`;
 
 // Order requested by the client: Commercial & Retail, Residential, Hospitality, Workplace
 const CATS = {
@@ -797,22 +913,22 @@ const PROJECTS = [
     ]
   },
   {
-    slug: 'branco-beach-club', cat: 'hospitality', also: ['landscape'], title: { en: 'BRANCO BEACH CLUB', es: 'BRANCO BEACH CLUB' }, place: 'Sal, Cabo Verde',
+    slug: 'beach-club-cabo-verde', cat: 'hospitality', also: ['landscape'], title: { en: 'Beach Club · Cabo Verde', es: 'Beach Club · Cabo Verde' }, place: 'Sal, Cabo Verde',
     sub: { en: 'Beach Club & Entertainment', es: 'Beach Club & Entertainment' },
     short: { en: 'Beach club · in design', es: 'Beach club · en diseño' },
-    cover: 'branco-arco',
+    cover: 'beachclub-arco',
     excerpt: { en: 'A new concept of leisure, food and entertainment facing the Atlantic on the island of Sal, where architecture, design and music merge with the natural landscape. Currently in early design.', es: 'Un nuevo concepto de ocio, gastronomía y entretenimiento frente al Atlántico, en la isla de Sal, donde la arquitectura, el diseño y la música se fusionan con el paisaje. Actualmente en fase inicial de diseño.' },
-    ficha: [['BRANCO BEACH CLUB', 'BRANCO BEACH CLUB'], ['Beach club, restaurants and spaces for events and concerts', 'Beach Club, restauración y espacios para eventos y conciertos'], ['Hospitality & Leisure', 'Hospitality & Leisure'], ['Sal Island, Cabo Verde', 'Isla de Sal, Cabo Verde'], ['Architecture, outdoor interior design, landscaping and event space design', 'Arquitectura, interiorismo exterior, paisajismo y diseño de espacios para eventos']],
+    ficha: [['Beach club on the island of Sal', 'Beach club en la isla de Sal'], ['Beach club, restaurants and spaces for events and concerts', 'Beach Club, restauración y espacios para eventos y conciertos'], ['Hospitality & Leisure', 'Hospitality & Leisure'], ['Sal Island, Cabo Verde', 'Isla de Sal, Cabo Verde'], ['Architecture, outdoor interior design, landscaping and event space design', 'Arquitectura, interiorismo exterior, paisajismo y diseño de espacios para eventos']],
     h2: { en: 'Architecture, design and music facing the Atlantic.', es: 'Arquitectura, diseño y música frente al Atlántico.' },
     body: [
-      { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, Branco Beach Club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, Branco Beach Club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
+      { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, this beach club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, este beach club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
       { en: 'At S STUDIO ARQUITECTOS we have begun designing its outdoor spaces, bringing together restaurant areas, lounge zones, pools, VIP spaces and stages for concerts and events.', es: 'Desde S STUDIO ARQUITECTOS iniciamos el diseño de sus espacios exteriores, integrando áreas de restauración, zonas lounge, piscinas, espacios VIP y escenarios para conciertos y eventos.' },
       { en: 'The proposal relies on natural materials, organic geometries and a fluid connection with the sea, creating its own identity that transforms the space throughout the day and night.', es: 'La propuesta apuesta por materiales naturales, geometrías orgánicas y una conexión fluida con el mar, creando una identidad propia que transforma el espacio a lo largo del día y de la noche.' },
       { en: 'Currently in the early design and concept development phase.', es: 'Actualmente en fase inicial de diseño y desarrollo conceptual.' }
     ],
     quote: null,
     gallery: [
-      { k: 'g-wide', n: 'branco-restaurante', cap: { en: 'Restaurant and bar · concept', es: 'Restaurante y barra · concepto' } }
+      { k: 'g-wide', n: 'beachclub-restaurante', cap: { en: 'Restaurant and bar · concept', es: 'Restaurante y barra · concepto' } }
     ]
   }
 ];
@@ -862,6 +978,15 @@ const TESTI = {
   ]
 };
 
+// "Our clients say": three testimonials supplied by the client (originals in Spanish).
+const CLIENTS = [
+  { name: 'Miquel López', role: { en: 'International General Manager · RENOLIT', es: 'International General Manager · RENOLIT' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'renolit-hub-fachada', link: '#/projects/showroom-renolit-alkorplan',
+    text: { en: 'We relied on S Studio Arquitectos for the integrated management of the project, from licensing and the architecture and engineering project to interior design and construction management. The result is a space that reflects our brand identity and meets our functional and commercial needs. We are very satisfied with the experience and with the final result.', es: 'Hemos contado con S Studio Arquitectos para la gestión integral del proyecto, desde la tramitación de licencias, el proyecto de arquitectura e ingeniería, el interiorismo y la dirección de obra. El resultado es un espacio que refleja nuestra identidad de marca y responde a nuestras necesidades funcionales y comerciales. Estamos muy satisfechos con la experiencia y con el resultado final.' } },
+  { name: 'Diego González Picazo', role: { en: 'CEO · DIEMAR Ingeniería', es: 'CEO · DIEMAR Ingeniería' }, kind: { en: 'Collaborator', es: 'Colaborador' }, photo: 'testimonio-diego', video: 'video/diego-gonzalez-diemar.mp4' },
+  { name: 'Fabrizio', role: { en: 'Landscape Design · Ibiza', es: 'Landscape Design · Ibiza' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'med-lounge', link: '#/projects/mediterranean-outdoor-living',
+    text: { en: 'Working with Silvia and her team on the transformation of the outdoor spaces of our home in Ibiza has been a real success. They understood our needs and created spaces that combine design, functionality and harmony with the surroundings. I would especially highlight their personal involvement, availability and aesthetic sensitivity.', es: 'Contar con Silvia y su equipo para la transformación de los espacios exteriores de nuestra vivienda en Ibiza ha sido todo un acierto. Han sabido interpretar nuestras necesidades y crear espacios que combinan diseño, funcionalidad y armonía con el entorno. Destacaría especialmente su implicación personal, disponibilidad y sensibilidad estética.' } }
+];
+
 // Client stories shown in the testimonial card (video first).
 const STORIES = [
   { kind: 'video', name: 'Diego González Picazo', role: { en: 'CEO · DIEMAR Ingeniería S.L.', es: 'CEO · DIEMAR Ingeniería S.L.' },
@@ -873,7 +998,7 @@ const STORIES = [
 // News supplied by the client (titles). img: optional photo of the related project.
 const NEWS = [
   { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'RENOLIT HUB opens in Fuenlabrada (Madrid): a showroom, training academy and networking space designed and delivered turnkey by the studio.', es: 'Abre en Fuenlabrada (Madrid) el RENOLIT HUB: showroom, academia de formación y espacio de networking, diseñado y entregado llave en mano por el estudio.' }, img: 'renolit-hub-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
-  { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project: Branco Beach Club, Cabo Verde', es: 'Nuevo proyecto: Branco Beach Club, Cabo Verde' }, text: { en: 'The studio begins the design of Branco Beach Club on the island of Sal: a new concept of leisure, food and entertainment facing the Atlantic.', es: 'El estudio inicia el diseño de Branco Beach Club en la isla de Sal: un nuevo concepto de ocio, gastronomía y entretenimiento frente al Atlántico.' }, img: 'branco-arco', link: '#/projects/branco-beach-club', linkTxt: { en: 'View project', es: 'Ver proyecto' } }
+  { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project in Cabo Verde', es: 'Nuevo proyecto en Cabo Verde' }, text: { en: 'The studio begins the design of a beach club on the island of Sal: a new concept of leisure, food and entertainment facing the Atlantic.', es: 'El estudio inicia el diseño de un beach club en la isla de Sal: un nuevo concepto de ocio, gastronomía y entretenimiento frente al Atlántico.' }, img: 'beachclub-arco', link: '#/projects/beach-club-cabo-verde', linkTxt: { en: 'View project', es: 'Ver proyecto' } }
 ];
 
 const HAS_MATERIALS = false; // set to true once img/studio-materiales.webp is added
@@ -884,12 +1009,12 @@ const byCat = (k) => PROJECTS.filter(p => p.cat === k || (p.also || []).includes
 const langHTML = () => `<div class="lang" role="group" aria-label="${T('Language', 'Idioma')}"><button data-lang="en" aria-pressed="${LANG === 'en'}" lang="en">EN</button><button data-lang="es" aria-pressed="${LANG === 'es'}" lang="es">ES</button></div>`;
 const navHTML = (key) => `
   <a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO()}</a>
-  <nav class="nav__links" aria-label="${T('Main', 'Principal')}">${NAV.map(n => `<a href="${n[1]}" class="${n[0] === key ? 'is-on' : ''}">${L(n[2])}</a>`).join('')}</nav>
+  <nav class="nav__links" aria-label="${T('Main', 'Principal')}">${NAV.map(n => `<a href="${n[1]}" data-sec="${n[0]}" class="${n[0] === key ? 'is-on' : ''}">${L(n[2])}</a>`).join('')}</nav>
   <div class="nav__end">${langHTML()}<button class="menu-btn" data-menu aria-expanded="false" aria-controls="mm">${T('Menu', 'Menú')}</button></div>`;
 const mmHTML = () => `
   <div class="mm__top"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO()}</a><button class="menu-btn" data-close style="display:inline-flex">${T('Close', 'Cerrar')}</button></div>
   <nav class="mm__links">${NAV.map((n, i) => `<a href="${n[1]}" style="transition-delay:${60 + i * 40}ms"><small>${pad(i + 1)}</small>${L(n[2])}</a>`).join('')}</nav>
-  <div class="mm__foot">${langHTML()}<a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a></div>`;
+  <div class="mm__foot">${langHTML()}<a href="mailto:${EMAIL}">${EMAIL}</a></div>`;
 
 const fichaHTML = (p, delay = 0) => `<dl class="ficha">${p.ficha.map((f, j) => `<div class="rv" style="--d:${delay + j * 50}ms"><dt>${f.length === 3 ? L(f[0]) : L(FICHA_L[j])}</dt><dd>${f.length === 3 ? T(f[1], f[2]) : T(f[0], f[1])}</dd></div>`).join('')}</dl>`;
 
@@ -958,31 +1083,138 @@ const testiBlock = (full = false) => `
     </figure>` : ''}
   </div></section>`;
 
-const ctaFoot = () => `
+const ctaFoot = (cta = true) => `
   <section class="dark">
-    <div class="cta"><div class="wrap cta__in">
+    ${cta ? `<div class="cta"><div class="wrap cta__in">
       <h2 class="rv">${T('Let’s talk about<br><span class="it">your project.</span>', 'Hablemos de<br><span class="it">tu proyecto.</span>')}</h2>
-      <div class="rv" style="--d:120ms">${btn('#/contact', T('Contact', 'Contacto'), true)}</div>
-    </div></div>
-    <footer class="foot"><div class="wrap">
-      <div class="g12">
-        <div class="foot__brand"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO(true)}</a></div>
+      <div class="rv" style="--d:120ms">${btn('#/s/contact', T('Contact', 'Contacto'), true)}</div>
+    </div></div>` : ''}
+    <footer class="foot${cta ? '' : ' foot--top'}"><div class="wrap">
+      <div class="foot__cols">
         <div class="foot__col"><h3>${T('Navigation', 'Navegación')}</h3>${NAV.map(n => `<a href="${n[1]}">${L(n[2])}</a>`).join('')}</div>
         <div class="foot__col"><h3>${T('Projects', 'Proyectos')}</h3>${catOrder.map(k => `<a href="#/projects/category/${k}">${L(CATS[k].name)}</a>`).join('')}</div>
-        <div class="foot__col foot__col--wide"><h3>${T('Contact', 'Contacto')}</h3><a href="mailto:info@sstudioarquitectos.com">info@sstudioarquitectos.com</a><span>Asura 77, Madrid</span></div>
+        <div class="foot__col"><h3>${T('Contact', 'Contacto')}</h3><a href="mailto:${EMAIL}">${EMAIL}</a><span>${ADDRESS}</span></div>
       </div>
+      <div class="foot__brand"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO(true)}</a></div>
       <div class="foot__bar"><span>© 2026 S Studio Arquitectos. ${T('All rights reserved.', 'Todos los derechos reservados.')}</span><span class="foot__tag">ARCHITECTURE · DESIGN · EXPERIENCES</span></div>
     </div></footer>
   </section>`;
 
+/* ---------- One-page home sections ---------- */
+const secServices = () => `
+  <section class="hs hs--svc" id="services"><div class="wrap">
+    <div class="hs__head"><span class="label rv">(${T('Services', 'Servicios')})</span></div>
+    ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">${pad(i + 1)}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${L(s.t)}</h2><p class="rv" style="--d:120ms">${L(s.d)}</p></div>${s.img ? media(s.img, T('Reference image: ', 'Imagen de referencia: ') + L(s.t), 'sd__img', 100) : `<div class="sd__ph rv" style="--d:100ms"><b>${pad(i + 1)}</b><span>${T('Reference image (pending)', 'Imagen de referencia (pendiente)')}</span></div>`}</article>`).join('')}
+  </div></section>`;
+
+const featured = () => [...new Set(catOrder.flatMap(byCat))];
+const secProjects = () => `
+  <section class="hs" id="projects"><div class="wrap">
+    <div class="hs__head hs__head--split">
+      <div><span class="label rv">(${T('Featured projects', 'Proyectos destacados')})</span></div>
+      <p class="hs__lead rv" style="--d:80ms">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p>
+    </div>
+    <div class="chips rv" role="toolbar" aria-label="${T('Filter projects', 'Filtrar proyectos')}"><button class="chip is-on" data-pf="all" aria-pressed="true">${T('All', 'Todos')}</button>${catOrder.map(k => `<button class="chip" data-pf="${k}" aria-pressed="false">${L(CATS[k].name)}</button>`).join('')}</div>
+    <div class="plist" id="plist">${featured().map(p => `<div class="plist__i" data-cats="${[p.cat, ...(p.also || [])].join(' ')}">${prow(p)}</div>`).join('')}</div>
+  </div></section>`;
+
+const secClients = () => `
+  <section class="hs hs--cl" id="clients"><div class="wrap">
+    <h2 class="cl__title rv">${T('Our clients<br>say', 'Nuestros clientes<br>opinan')}</h2>
+    <div class="cl">${CLIENTS.map((c, i) => `
+      <figure class="cl__c rv" style="--d:${i * 90}ms">
+        <span class="cl__ph"><img src="${img(c.photo)}" alt="" loading="lazy" decoding="async"></span>
+        <div class="cl__card">
+          <span class="cl__stars" aria-label="${T('5 out of 5 stars', '5 de 5 estrellas')}">${STAR.repeat(5)}</span>
+          ${c.video ? `<div class="cl__vid"><video src="${c.video}" poster="${img(c.photo)}" preload="metadata" playsinline aria-label="${T('Video testimonial by', 'Testimonio en vídeo de')} ${c.name}"></video><button class="cl__play" aria-label="${T('Play video', 'Reproducir vídeo')}"><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></i>${T('Watch the video', 'Ver el vídeo')}</button></div>` : `<blockquote class="cl__q">“${L(c.text)}”</blockquote>`}
+          <figcaption class="cl__who"><b>${c.name}</b><span>${L(c.kind)} · ${L(c.role)}</span></figcaption>
+        </div>
+      </figure>`).join('')}
+    </div>
+    ${LANG === 'en' ? `<p class="note" style="text-align:center">${T('Testimonials translated from Spanish.', '')}</p>` : ''}
+  </div></section>`;
+
+const secTeam = () => `
+  <section class="hs hs--team" id="team"><div class="wrap">
+    <div class="hs__head"><span class="label rv">(${T('Team', 'Equipo')})</span></div>
+    <div class="tm">
+      <div class="tm__bio">${TEAM_BIO.map((b, i) => `<p class="rv${i === 0 ? ' tm__first' : ''}" style="--d:${i * 40}ms">${L(b)}</p>`).join('')}</div>
+      <div class="tm__list"><h3 class="rv">${T('Team', 'Equipo')}</h3><ul class="disc__list">${TEAM_PROS.map((x, i) => `<li class="rv" style="--d:${i * 40}ms"><span>${pad(i + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>
+    </div>
+  </div></section>`;
+
+const secNews = () => `
+  <section class="hs" id="news"><div class="wrap">
+    <div class="hs__head"><span class="label rv">(News)</span></div>
+    <div class="ngrid">${NEWS.map((n, i) => `
+      <article class="ncard">
+        ${n.img ? media(n.img, L(n.title), '', i * 100, false, n.link ? 'a' : 'div', n.link ? `href="${n.link}"` : '') : `<div class="ncard__ph rv" style="--d:${i * 100}ms"><b>${n.place}</b></div>`}
+        <p class="ncard__tag rv">${L(n.tag)}</p>
+        <h2 class="rv" style="--d:60ms">${L(n.title)}</h2>
+        <p class="rv" style="--d:100ms">${L(n.text)}</p>
+        ${n.link ? `<div class="rv">${btn(n.link, L(n.linkTxt))}</div>` : ''}
+      </article>`).join('')}
+    </div>
+  </div></section>`;
+
+const WA_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
+const CAL_ICO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
+
+const bizCard = () => `
+  <div class="biz rv" aria-label="${T('Studio contact card', 'Tarjeta de contacto del estudio')}">
+    <div class="biz__a"><span class="mark">${SS}</span><span class="biz__an"><b>S STUDIO</b><span>ARQUITECTOS</span></span></div>
+    <div class="biz__b">
+      <b class="biz__name">Silvia Sopeña</b>
+      <span class="biz__role">${T('Architect', 'Arquitecta')}</span>
+      <i class="biz__rule"></i>
+      <a href="mailto:${EMAIL}">${EMAIL}</a>
+      <span>${ADDRESS}</span>
+      <span>${WEB}</span>
+    </div>
+  </div>`;
+
+const secContact = () => `
+  <section class="hs hs--ct" id="contact"><div class="wrap">
+    <div class="hs__head"><span class="label rv">(${T('Contact', 'Contacto')})</span></div>
+    <div class="ct2">
+      <div class="ct2__l">
+        <h2 class="ct2__h rv">${T('Tell us about<br><span class="it">your project.</span>', 'Cuéntanos<br>tu <span class="it">proyecto.</span>')}</h2>
+        <p class="ct2__p rv" style="--d:60ms">${T('Send us your enquiry, book a first meeting or write to us on WhatsApp. We reply personally.', 'Envíanos tu consulta, agenda una primera reunión o escríbenos por WhatsApp. Te respondemos personalmente.')}</p>
+        <div class="ct2__btns rv" style="--d:100ms">
+          <a class="pill" href="${calLink()}" target="_blank" rel="noopener">${CAL_ICO}<span>${T('Book a meeting', 'Agendar una reunión')}</span></a>
+          <a class="pill pill--wa" href="${waLink()}" target="_blank" rel="noopener">${WA_ICO}<span>${T('Write on WhatsApp', 'Escribir por WhatsApp')}</span></a>
+        </div>
+        ${bizCard()}
+      </div>
+      <div class="ct2__r">
+        <form class="form rv" style="--d:120ms" id="form" novalidate>
+          <div class="fld"><label for="f-n">${T('Name', 'Nombre')}</label><input id="f-n" name="name" autocomplete="name" required><span class="err"></span></div>
+          <div class="fld"><label for="f-e">Email</label><input id="f-e" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+          <div class="fld"><label for="f-t">${T('Phone (optional)', 'Teléfono (opcional)')}</label><input id="f-t" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="fld"><label for="f-p">${T('Project type', 'Tipo de proyecto')}</label><select id="f-p" name="type" required><option value="">${T('Select an option', 'Selecciona una opción')}</option>${catOrder.map(k => `<option>${L(CATS[k].name)}</option>`).join('')}<option>${T('Other', 'Otro')}</option></select><span class="err"></span></div>
+          <div class="fld fld--full"><label for="f-m">${T('Message', 'Mensaje')}</label><textarea id="f-m" name="message" required></textarea><span class="err"></span></div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <div class="form__foot"><small class="form__st" id="formSt" role="status"></small><button type="submit" class="btn"><span class="btn__txt">${T('Send enquiry', 'Enviar consulta')}</span><span class="btn__ico">${ARROW}</span></button></div>
+        </form>
+        <div class="sent" id="sent"><h2>${T('Thank you, we have received your enquiry.', 'Gracias, hemos recibido tu consulta.')}</h2><p class="mute">${T('We will reply personally as soon as possible.', 'Te responderemos personalmente lo antes posible.')}</p></div>
+      </div>
+    </div>
+  </div></section>`;
+
+const waWidget = () => `
+  <div class="wa" id="wa">
+    <div class="wa__bub" id="waBub" role="dialog" aria-label="WhatsApp"><button class="wa__x" id="waX" aria-label="${T('Close', 'Cerrar')}">×</button><b>S Studio Arquitectos</b><p>${T('Hello! How can we help you with your project?', '¡Hola! ¿En qué podemos ayudarte con tu proyecto?')}</p><a href="${waLink()}" target="_blank" rel="noopener">${T('Write on WhatsApp', 'Escribir por WhatsApp')}</a></div>
+    <a class="wa__btn" href="${waLink()}" target="_blank" rel="noopener" aria-label="${T('Write on WhatsApp', 'Escribir por WhatsApp')}">${WA_ICO}</a>
+  </div>`;
+
 /* ================= Views ================= */
 const vHome = () => `
-  <section class="hero" id="hero">
+  <section class="hero" id="home">
     <div class="hero__img"><img src="${img('hero')}" alt="${T('Empty room with natural light on a lime-plaster wall and a large window', 'Estancia vacía con luz natural sobre un muro de cal y un gran ventanal')}" fetchpriority="high"></div>
     <div class="hero__in">
       <div class="hero__row">
         <div>
-          <p class="hero__kicker rv">${T('Architecture studio · Madrid', 'Estudio de arquitectura · Madrid')}</p>
+          <p class="hero__kicker rv">${T('Architecture studio', 'Estudio de arquitectura')}</p>
           <h1 class="rv" style="--d:120ms">${T('Designing spaces. <span class="it">Creating experiences.</span>', 'Diseñando espacios. <span class="it">Creando experiencias.</span>')}</h1>
         </div>
         <a href="#intro" class="scroll rv" style="--d:240ms" data-scroll><span>Scroll</span><span>Down</span><i></i></a>
@@ -998,49 +1230,23 @@ const vHome = () => `
     <figure class="intro__img rv" style="--d:120ms"><img src="${img('bg-escalera')}" alt="${T('Concrete staircase with a line of light', 'Escalera de hormigón con una línea de luz')}" width="1086" height="1448" loading="lazy" decoding="async"></figure>
   </div></section>
 
-  <section class="dark svc"><div class="wrap">
-    <div class="head">
-      <span class="label rv">(${T('Services', 'Servicios')})</span>
-      <div class="head__side"><p class="rv" style="--d:80ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p><a href="#/services" class="link rv" style="--d:140ms">${T('View services', 'Ver servicios')}</a></div>
-    </div>
-    <ul class="svc__list">${SERVICES.map((s, i) => `<li class="svc__row"><span class="rule" style="--d:${i * 50}ms"></span><a href="#/services" class="svc__a"><span class="svc__n rv">${pad(i + 1)}</span><span class="svc__t rv" style="--d:${i * 40 + 40}ms">${L(s.t)}</span><span class="svc__d rv" style="--d:${i * 40 + 80}ms">${L(s.s)}</span><span class="svc__ar">${ARROW}</span></a></li>`).join('')}</ul>
-  </div></section>
-
-  <section class="spaces"><div class="wrap">
-    <div class="g12 spaces__grid">
-      <div class="spaces__title">
-        <h2 aria-label="${T('Spaces', 'Espacios')}"><span class="line" data-split>${chars(T('Spaces', 'Espacios'))}</span></h2>
-        <p class="rv" style="--d:300ms">${T('conceived from the first idea to the handover of keys', 'pensados de la primera idea a la entrega de llaves')}</p>
-      </div>
-      <div class="spaces__side">
-        <p class="rv">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p>
-        <div class="rv" style="--d:100ms">${btn('#/team', T('Meet the studio', 'Conocer el estudio'))}</div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat rv"><b>05</b><span>${T('Sectors', 'Ámbitos de trabajo')}</span></div>
-      <div class="stat rv" style="--d:80ms"><b>06</b><span>${T('Integrated services', 'Servicios integrados')}</span></div>
-      <div class="stat rv" style="--d:160ms"><b>01</b><span>${T('Single point of contact', 'Único interlocutor')}</span></div>
-    </div>
-  </div></section>
-
-
-
-  ${stepsBlock()}
-
-  <section class="amb">
-    <div class="wrap"><div class="head" style="margin-bottom:clamp(28px,3vw,48px)"><span class="label rv">(${T('Sectors', 'Ámbitos de trabajo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Retail spaces, homes, hospitality venues, offices and outdoor spaces. Five scales, one method.', 'Locales comerciales, viviendas, hospitality, oficinas y espacios exteriores. Cinco escalas, un mismo método.')}</p></div></div></div>
-    <div class="marquee" aria-hidden="true">${[0, 1].map(() => `<div class="marquee__set">${catOrder.map(k => `<a href="#/projects/category/${k}" tabindex="-1"><span class="mq__t">${L(CATS[k].name)}</span><span class="mq__dot"></span></a>`).join('')}</div>`).join('')}</div>
-    <div class="wrap hcat">
-      <div class="chips rv" role="tablist" aria-label="${T('Sectors', 'Ámbitos de trabajo')}">${catOrder.map((k, i) => `<button class="chip ${i === 0 ? 'is-on' : ''}" role="tab" aria-selected="${i === 0}" data-hcat="${k}">${L(CATS[k].name)}</button>`).join('')}</div>
-      <div class="hcat__panel" id="hcatPanel" role="tabpanel">${homeCat(catOrder[0])}</div>
-    </div>
-  </section>
-
-  ${testiBlock()}
-  ${ctaFoot()}`;
+  ${secServices()}
+  ${secProjects()}
+  ${secClients()}
+  ${secTeam()}
+  ${secNews()}
+  ${secContact()}
+  ${ctaFoot(false)}`;
 
 const TEAM_PROS = [['Architects', 'Arquitectos'], ['Technical architects', 'Arquitectos técnicos'], ['Interior designers', 'Interioristas'], ['Landscape architects', 'Paisajistas'], ['Building services engineers', 'Ingenieros de instalaciones'], ['Structural engineers', 'Especialistas en cálculo de estructuras'], ['Project Managers', 'Project Managers']];
+const TEAM_BIO = [
+  { en: 'I am Silvia Sopeña, architect and founder of S STUDIO ARQUITECTOS.', es: 'Soy Silvia Sopeña, arquitecta y fundadora de S STUDIO ARQUITECTOS.' },
+  { en: 'With more than twenty years of professional experience in architecture, hospitality and real estate, I have taken part in the development and management of high-end projects, both in Spain and internationally.', es: 'Con más de veinte años de trayectoria profesional en los sectores de la arquitectura, el hospitality y el real estate, he participado en el desarrollo y la gestión de proyectos de alto nivel, tanto a escala nacional como internacional.' },
+  { en: 'My experience in the hotel sector has given me a vision of architecture in which design, attention to detail, the quality of materials and the user experience are fundamental.', es: 'Mi experiencia en el sector hotelero me ha permitido adquirir una visión de la arquitectura en la que el diseño, la atención al detalle, la calidad de los materiales y la experiencia del usuario son fundamentales.' },
+  { en: 'At S STUDIO ARQUITECTOS we bring that experience to residential and corporate projects, creating spaces that combine elegance, functionality, comfort and wellbeing. We transform existing spaces into homes and workplaces with their own identity, tailored to the lifestyle of their owners and to the culture and needs of each company.', es: 'Desde S STUDIO ARQUITECTOS trasladamos esa experiencia al ámbito residencial y corporativo, creando espacios que combinan elegancia, funcionalidad, confort y bienestar. Transformamos espacios existentes en viviendas y entornos de trabajo con identidad propia, adaptados al estilo de vida de sus propietarios y a la cultura y necesidades de cada empresa.' },
+  { en: 'We see architecture and interior design as tools that can improve people’s quality of life and enhance the value of real estate assets.', es: 'Entendemos la arquitectura y el interiorismo como herramientas capaces de mejorar la calidad de vida de las personas y potenciar el valor de los activos inmobiliarios.' },
+  { en: 'Our philosophy starts from understanding the needs and aspirations of each client in order to develop unique, timeless and personalised projects, taking care of every detail from the conception of the design to its final execution.', es: 'Nuestra filosofía parte de comprender las necesidades y aspiraciones de cada cliente para desarrollar proyectos únicos, atemporales y personalizados, cuidando cada detalle desde la concepción del diseño hasta su ejecución final.' }
+];
 const TEAM_CONS = [['Lighting', 'Iluminación'], ['Sustainability', 'Sostenibilidad'], ['Acoustics', 'Acústica'], ['Wellbeing', 'Bienestar']];
 const vTeam = () => `
   <section class="ph"><div class="wrap">
@@ -1067,7 +1273,6 @@ const vTeam = () => `
     </div>
   </div></section>
   <section class="statement"><div class="wrap"><p class="rv" style="max-width:18ch">${T('We believe that the excellence of a project is born from the excellence of the people who make it possible.', 'Creemos que la excelencia de un proyecto nace de la excelencia de las personas que lo hacen posible.')}</p></div></section>
-  ${stepsBlock()}
   ${ctaFoot()}`;
 
 const chipsHTML = (active) => `<div class="chips rv" style="--d:140ms"><a href="#/projects" class="chip ${!active ? 'is-on' : ''}">${T('All', 'Todos')}</a>${catOrder.map(k => `<a href="#/projects/category/${k}" class="chip ${active === k ? 'is-on' : ''}">${L(CATS[k].name)}</a>`).join('')}</div>`;
@@ -1201,7 +1406,7 @@ const vContact = () => `
       <p class="rv">${T('Home, renovation, retail space, showroom or office. We reply personally to arrange a first conversation.', 'Vivienda, reforma, local comercial, showroom u oficina. Te respondemos personalmente para concertar una primera conversación.')}</p>
       <dl class="ct__dl">
         <div class="rv" style="--d:60ms"><dt>Email</dt><dd><a href="mailto:info@sstudioarquitectos.com" class="link" style="font-size:15px">info@sstudioarquitectos.com</a></dd></div>
-        <div class="rv" style="--d:110ms"><dt>${T('Studio', 'Estudio')}</dt><dd>Asura 77, Madrid</dd></div>
+        <div class="rv" style="--d:110ms"><dt>${T('Studio', 'Estudio')}</dt><dd>C/ Velázquez, 27 · Madrid</dd></div>
       </dl>
     </div>
     <form class="form rv" style="--d:120ms" id="form" novalidate>
@@ -1229,13 +1434,12 @@ function parse() {
   if (!h.startsWith('/')) return null;
   const seg = h.split('/').filter(Boolean);
   const r = (key, view, title) => ({ key, view, title });
-  if (!seg.length) return r('home', vHome, T('Designing spaces. Creating experiences.', 'Diseñando espacios. Creando experiencias.'));
+  const home = (sec) => ({ ...r(sec || 'home', vHome, T('Designing spaces. Creating experiences.', 'Diseñando espacios. Creando experiencias.')), home: true, sec });
+  if (!seg.length) return home('');
+  const OLD = { team: 'team', services: 'services', news: 'news', testimonials: 'clients', contact: 'contact' };
+  if (seg[0] === 's') return home(seg[1] || '');
+  if (OLD[seg[0]]) return home(OLD[seg[0]]);
   switch (seg[0]) {
-    case 'team': return r('team', vTeam, T('Team', 'Equipo'));
-    case 'services': return r('services', vServices, T('Services', 'Servicios'));
-    case 'news': return r('news', vNews, T('News', 'Noticias'));
-    case 'testimonials': return r('testimonials', vTestimonials, T('Testimonials', 'Testimonios'));
-    case 'contact': return r('contact', vContact, T('Contact', 'Contacto'));
     case 'projects': {
       if (seg[1] === 'category' && CATS[seg[2]]) return r('projects', () => vProjects(seg[2]), L(CATS[seg[2]].name));
       const p = PROJECTS.find(x => x.slug === seg[1]);
@@ -1252,19 +1456,36 @@ function render(r, keepScroll) {
   navIn.innerHTML = navHTML(r.key);
   mm.innerHTML = mmHTML();
   app.innerHTML = r.view();
+  app.dataset.view = r.home ? 'home' : r.key;
+  if (!document.getElementById('wa')) document.body.insertAdjacentHTML('beforeend', waWidget()); else document.getElementById('wa').outerHTML = waWidget();
+  initWa();
   document.documentElement.lang = LANG;
   document.title = `${r.title ? r.title + ' — ' : ''}S Studio Arquitectos`;
   window.scrollTo(0, keepScroll ? y : 0);
   init(keepScroll);
 }
 
+const secTop = (sec) => { const el = sec && sec !== 'home' ? document.getElementById(sec) : null; return el ? Math.max(0, el.getBoundingClientRect().top + scrollY - 64) : 0; };
+let fixT = 0;
+const scrollToSec = (sec, smooth) => {
+  // Reveal everything between here and the target so nothing shifts during the scroll.
+  app.querySelectorAll('.rv,.media,.rule').forEach(el => el.classList.add('in'));
+  window.scrollTo({ top: secTop(sec), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  clearTimeout(fixT);
+  const fix = () => { const t = secTop(sec); if (Math.abs(scrollY - t) > 3) window.scrollTo({ top: t, behavior: 'auto' }); };
+  fixT = setTimeout(fix, smooth ? 900 : 120);
+  if (smooth) addEventListener('scrollend', () => { clearTimeout(fixT); fix(); }, { once: true });
+};
 function go(first) {
   const r = parse();
   if (!r) return;
   const path = location.hash || '#/';
   if (path === route) return;
+  const wasHome = app.dataset.view === 'home';
   route = path;
   closeMenu();
+  if (r.home && wasHome) { scrollToSec(r.sec, true); setOn(r.sec || 'home'); return; }
+  if (r.home && r.sec) { render(r, false); requestAnimationFrame(() => { app.querySelectorAll('.rv,.media,.rule').forEach(el => el.classList.add('in')); scrollToSec(r.sec, false); }); return; }
   const swap = () => { render(r, false); app.classList.add('entering'); requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('entering'))); };
   if (first || reduce) { swap(); return; }
   app.classList.add('leaving');
@@ -1276,7 +1497,10 @@ function setLang(l) {
   LANG = l;
   try { localStorage.setItem('ss-lang', l); } catch (e) {}
   const wasOpen = mm.classList.contains('is-open');
-  render(parse(), true);
+  const r = parse();
+  const sec = r.home ? curSec : null, off = sec ? scrollY - secTop(sec) : 0;
+  render(r, true);
+  if (r.home) { app.querySelectorAll('.rv,.media,.rule').forEach(el => el.classList.add('in')); if (sec) window.scrollTo(0, secTop(sec) + off); setOn(sec || 'home'); }
   if (wasOpen) mm.classList.add('is-open');
 }
 
@@ -1290,7 +1514,7 @@ function init(instant) {
   cleanups.push(() => io.disconnect());
 
   app.querySelectorAll('[data-bg]').forEach(b => requestAnimationFrame(() => b.classList.add('in')));
-  const hero = app.querySelector('#hero');
+  const hero = app.querySelector('#home');
   if (hero) {
     const im = hero.querySelector('.hero__img img');
     const start = () => { hero.classList.add('ready'); app.querySelector('#lockup').classList.add('in'); hero.querySelectorAll('.ch,.logo .rv').forEach(c => c.classList.add('in')); };
@@ -1330,6 +1554,36 @@ function init(instant) {
     hp.classList.add('swap'); setTimeout(swap, 200);
   }));
 
+  // Projects filter (chips stay; all projects listed)
+  const pl = app.querySelector('#plist');
+  if (pl) app.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.pf;
+    app.querySelectorAll('[data-pf]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+    pl.classList.add('swap');
+    setTimeout(() => {
+      pl.querySelectorAll('.plist__i').forEach(it => { it.hidden = !(k === 'all' || it.dataset.cats.split(' ').includes(k)); it.querySelectorAll('.media').forEach(m => m.classList.add('in')); });
+      requestAnimationFrame(() => pl.classList.remove('swap'));
+    }, reduce ? 0 : 180);
+  }));
+
+  // Video testimonial inside the client card
+  app.querySelectorAll('.cl__vid').forEach(w => {
+    const v = w.querySelector('video'), b = w.querySelector('.cl__play');
+    b.addEventListener('click', () => { v.controls = true; v.play(); w.classList.add('playing'); });
+    v.addEventListener('ended', () => { w.classList.remove('playing'); v.controls = false; });
+  });
+
+  // Scroll-spy for the one-page menu
+  if (app.dataset.view === 'home') {
+    const ids = NAV.map(n => n[0]);
+    const spy = () => {
+      const y = innerHeight * 0.35; let cur = 'home';
+      ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = id; });
+      if (cur !== curSec) setOn(cur);
+    };
+    spy(); addEventListener('scroll', spy, { passive: true }); cleanups.push(() => removeEventListener('scroll', spy));
+  }
+
   const sc = app.querySelector('#sc');
   if (sc) cleanups.push(storyInit(sc));
 
@@ -1350,9 +1604,15 @@ function init(instant) {
       });
       if (!ok) { form.querySelector('.err:not(:empty)')?.parentElement.querySelector('input,select,textarea').focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      const body = `${T('Name', 'Nombre')}: ${d.name}\nEmail: ${d.email}\n${T('Phone', 'Teléfono')}: ${d.phone || '-'}\n${T('Project type', 'Tipo de proyecto')}: ${d.type}\n\n${d.message}`;
-      location.href = `mailto:info@sstudioarquitectos.com?subject=${encodeURIComponent(T('New project — ', 'Nuevo proyecto — ') + d.name)}&body=${encodeURIComponent(body)}`;
-      form.style.display = 'none'; app.querySelector('#sent').classList.add('on');
+      if (d._honey) return;
+      const st = app.querySelector('#formSt'), sb = form.querySelector('button[type=submit]');
+      st.textContent = T('Sending…', 'Enviando…'); sb.disabled = true;
+      fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: 'Web · ' + T('New enquiry — ', 'Nueva consulta — ') + d.name, _template: 'table', _captcha: 'false', _replyto: d.email,
+          Nombre: d.name, Email: d.email, 'Teléfono': d.phone || '-', 'Tipo de proyecto': d.type, Mensaje: d.message }) })
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(j => { if (j && (j.success === false || j.success === 'false')) throw new Error(j.message); form.style.display = 'none'; app.querySelector('#sent').classList.add('on'); })
+        .catch(() => { sb.disabled = false; st.innerHTML = T(`The message could not be sent. Please write to <a href="mailto:${EMAIL}">${EMAIL}</a>.`, `No se ha podido enviar. Escríbenos a <a href="mailto:${EMAIL}">${EMAIL}</a>.`); });
     });
     form.querySelectorAll('input,select,textarea').forEach(f => f.addEventListener('input', () => { const e = f.parentElement.querySelector('.err'); if (e) e.textContent = ''; }));
   }
@@ -1405,6 +1665,18 @@ function storyInit(sc) {
   return () => { cancelAnimationFrame(raf); sc.querySelectorAll('video').forEach(v => v.pause()); };
 }
 
+let curSec = 'home';
+function setOn(id) {
+  curSec = id;
+  document.querySelectorAll('.nav__links a[data-sec]').forEach(a => a.classList.toggle('is-on', a.dataset.sec === id));
+}
+function initWa() {
+  const w = document.getElementById('wa'), bub = document.getElementById('waBub');
+  let closed = false; try { closed = sessionStorage.getItem('ss-wa') === '1'; } catch (e) {}
+  document.getElementById('waX').addEventListener('click', () => { w.classList.remove('open'); try { sessionStorage.setItem('ss-wa', '1'); } catch (e) {} });
+  if (!closed) setTimeout(() => w.classList.add('open'), 4000);
+}
+
 function navState() {
   const y = 38;
   const overDark = [...app.querySelectorAll('.ph--dark,.intro--bg,.dark')].some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
@@ -1420,7 +1692,7 @@ document.addEventListener('click', (e) => {
   const l = e.target.closest('[data-lang]'); if (l) { setLang(l.dataset.lang); return; }
   if (e.target.closest('[data-menu]')) { openMenu(); return; }
   if (e.target.closest('[data-close]')) { closeMenu(); return; }
-  const a = e.target.closest('.mm a'); if (a && a.getAttribute('href') === (location.hash || '#/')) closeMenu();
+  const a = e.target.closest('.mm a,.nav__links a,.foot a'); if (a && a.getAttribute('href') === (location.hash || '#/')) { closeMenu(); const r = parse(); if (r && r.home && app.dataset.view === 'home') { e.preventDefault(); scrollToSec(r.sec, true); } }
 });
 
 /* lightbox */
