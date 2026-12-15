@@ -755,7 +755,10 @@ const WEB = 'www.sstudioarquitectos.com';
 // WhatsApp number in international format without + or spaces, e.g. '34600000000'. PENDING from the client.
 const WA_PHONE = '';
 const waLink = () => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(T('Hello, I would like information about a project.', 'Hola, me gustaría información sobre un proyecto.'))}`;
-const calLink = () => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(T('Meeting with S Studio Arquitectos', 'Reunión con S Studio Arquitectos'))}&details=${encodeURIComponent(T('First meeting to talk about my project.', 'Primera reunión para hablar de mi proyecto.'))}&location=${encodeURIComponent('C/ Velázquez, 27, Madrid')}&add=${EMAIL}`;
+// Google Calendar appointment-schedule booking page (Meet link added automatically). PENDING from the client.
+const MEET_BOOKING = '';
+const calLink = () => MEET_BOOKING || `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(T('Google Meet call with S Studio Arquitectos', 'Videollamada (Google Meet) con S Studio Arquitectos'))}&details=${encodeURIComponent(T('First meeting by Google Meet to talk about my project.', 'Primera reunión por Google Meet para hablar de mi proyecto.'))}&location=${encodeURIComponent('Google Meet')}&add=${EMAIL}`;
+const MEET_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5 21 7v10l-5.5-3.5"/></svg>';
 
 // Order requested by the client: Commercial & Retail, Residential, Hospitality, Workplace
 const CATS = {
@@ -1179,9 +1182,9 @@ const secContact = () => `
     <div class="ct2">
       <div class="ct2__l">
         <h2 class="ct2__h rv">${T('Tell us about<br><span class="it">your project.</span>', 'Cuéntanos<br>tu <span class="it">proyecto.</span>')}</h2>
-        <p class="ct2__p rv" style="--d:60ms">${T('Send us your enquiry, book a first meeting or write to us on WhatsApp. We reply personally.', 'Envíanos tu consulta, agenda una primera reunión o escríbenos por WhatsApp. Te respondemos personalmente.')}</p>
+        <p class="ct2__p rv" style="--d:60ms">${T('Send us your enquiry, book a video call on Google Meet or write to us on WhatsApp. We reply personally.', 'Envíanos tu consulta, agenda una videollamada por Google Meet o escríbenos por WhatsApp. Te respondemos personalmente.')}</p>
         <div class="ct2__btns rv" style="--d:100ms">
-          <a class="pill" href="${calLink()}" target="_blank" rel="noopener">${CAL_ICO}<span>${T('Book a meeting', 'Agendar una reunión')}</span></a>
+          <a class="pill" href="${calLink()}" target="_blank" rel="noopener">${MEET_ICO}<span>${T('Book a Google Meet call', 'Agendar reunión por Google Meet')}</span></a>
           <a class="pill pill--wa" href="${waLink()}" target="_blank" rel="noopener">${WA_ICO}<span>${T('Write on WhatsApp', 'Escribir por WhatsApp')}</span></a>
         </div>
         ${bizCard()}
