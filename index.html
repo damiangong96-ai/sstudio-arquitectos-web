@@ -716,6 +716,14 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .gal__h:first-child{margin-top:0}
 .g-sm{grid-column:span 3;align-self:end}.g-sm .media{aspect-ratio:3/4}
 @media (max-width:900px){.g-sm{grid-column:span 6}}
+.pvid{padding:clamp(20px,3vw,48px) 0 clamp(70px,8vw,120px)}
+.pvid__g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:center}
+.pvid__txt{grid-column:2/7}
+.pvid__t{margin:0 0 18px;font-weight:400;font-size:clamp(32px,3.6vw,56px);line-height:1;letter-spacing:-.05em}
+.pvid__txt p{margin:0;color:var(--ink-2);font-size:17px;line-height:1.6;max-width:44ch}
+.pvid__v{grid-column:8/12;border-radius:14px;overflow:hidden;background:var(--tile);aspect-ratio:464/832;max-height:82vh;justify-self:center;width:100%}
+.pvid__v video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.pvid__txt,.pvid__v{grid-column:1/-1}.pvid__v{max-width:420px;margin-top:24px}}
 /* Responsive */
 @media (max-width:760px){
   .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.ph__lead,
@@ -838,6 +846,9 @@ const PROJECTS = [
       { en: 'At S STUDIO ARQUITECTOS we developed the project in an integrated way, taking on the management and coordination of all its phases: from conceptualisation and architectural development to execution, supervision and final handover. A global process that ensures coherence between the design, the client’s needs and the built result.', es: 'Desde S STUDIO ARQUITECTOS hemos desarrollado el proyecto de forma integral, asumiendo la gestión y coordinación de todas sus fases: desde la conceptualización y el desarrollo arquitectónico hasta la ejecución, supervisión y entrega final. Un proceso global que garantiza la coherencia entre el diseño, las necesidades del cliente y la materialización del proyecto.' }
     ],
     quote: null,
+    video: { src: 'video/renolit-antes-despues.mp4', poster: 'renolit-antes-poster',
+      t: { en: 'Before and after', es: 'Antes y después' },
+      d: { en: 'From a raw industrial unit to the RENOLIT HUB: dismantling, new building services and fume extraction, the training pools and the final finishes, coordinated by a single team from design to handover.', es: 'De una nave industrial en bruto al RENOLIT HUB: desmontaje, nuevas instalaciones y extracción de humos, los vasos de formación y los acabados finales, coordinados por un único equipo desde el diseño hasta la entrega.' } },
     gallery: [
       { k: 'g-wide', n: 'renolit-hub-fachada', cap: { en: 'Façade · RENOLIT ALKORPLAN HUB', es: 'Fachada · RENOLIT ALKORPLAN HUB' } },
       { k: 'g-mid', n: 'renolit-hub-esquina', cap: { en: 'Façade signage', es: 'Rótulos de fachada' } },
@@ -1363,6 +1374,10 @@ const projectBody = (p, inList = false) => `
       <figure>${media('renolit-obra-2', T('Building the training pools', 'Construcción de los vasos de formación'), '', 100)}<figcaption>02 · ${T('Training pools', 'Vasos de formación')}</figcaption></figure>
       <figure>${media('renolit-obra-3', T('Lining the training pools', 'Revestimiento de los vasos'), '', 200)}<figcaption>03 · ${T('Finishes', 'Revestimientos')}</figcaption></figure>
     </div>
+  </div></section>` : ''}
+  ${p.video ? `<section class="pvid"><div class="wrap pvid__g">
+    <div class="pvid__txt"><h3 class="pvid__t rv">${L(p.video.t)}</h3><p class="rv" style="--d:80ms">${L(p.video.d)}</p></div>
+    <div class="pvid__v rv" style="--d:120ms"><video src="${p.video.src}" poster="${img(p.video.poster)}" preload="metadata" playsinline controls aria-label="${L(p.video.t)} — ${L(p.title)}"></video></div>
   </div></section>` : ''}
   ${p.quote ? `<section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>` : ''}
   ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => g.head ? `<h3 class="gal__h rv">${L(g.head)}</h3>` : `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
