@@ -667,6 +667,50 @@ section{position:relative}
   .foot__cols{grid-template-columns:1fr;gap:28px}
 }
 
+/* ===== Dec 17 client changes ===== */
+/* Logo: keep the last letter of "Studio" inside its box (negative tracking pushed it out) */
+.logo__w{padding-right:.09em}
+/* Section titles: real titles, larger, no parentheses */
+.hs__t{margin:0;font-weight:400;font-size:clamp(44px,5.6vw,92px);line-height:.95;letter-spacing:-.055em}
+.hs--cl .hs__t{color:inherit}
+.hs__leadw{grid-column:6/13}
+.hs__head--split .hs__leadw .hs__lead{grid-column:auto}
+.hs__lead1{margin:0 0 18px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.3vw,34px);line-height:1.15;color:var(--ink)}
+.hs__head--split{align-items:end}
+/* Project page: larger breadcrumb, caps kicker */
+.ph__crumb{font-size:clamp(14px,1.15vw,17px);letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:24px}
+.pd-kick{margin:18px 0 0;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pd-head .ph__sub{margin-top:10px}
+/* Stair slide: sharp photo, grey tones, no translucent overlay */
+.intro--bg{background:#262625}
+.intro--bg .intro__img{-webkit-mask-image:none;mask-image:none;opacity:1}
+.intro--bg .intro__img::after{display:none}
+.intro--bg .intro__txt{text-shadow:none}
+.intro--bg .intro__l{max-width:min(860px,50%)}
+@media (max-width:760px){
+  .intro--bg .intro__img{opacity:.55}
+  .intro--bg .intro__l{max-width:none}
+}
+/* Team tagline */
+.tm__bio .tm__first{font-size:clamp(26px,2.6vw,40px);line-height:1.12;letter-spacing:-.04em;color:var(--ink);margin-bottom:28px}
+.tm__tag{margin-top:clamp(28px,3vw,44px)!important;font-size:13px!important;font-weight:600;letter-spacing:.24em;color:var(--oliva)!important}
+/* News: everything inline */
+.ncard__h{margin:0 0 12px;font-weight:400;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.045em;line-height:1.05}
+.ncard__lead{color:var(--ink)!important;font-size:18px;line-height:1.45}
+.ncard .btn{align-self:flex-start}
+button.btn{border:0;cursor:pointer;font:inherit}
+.nmore{margin:4px 0 24px;padding-top:20px;border-top:1px solid var(--line)}
+.nmore:not([hidden]){animation:nIn 360ms var(--ease-out)}
+@keyframes nIn{from{opacity:0;transform:translateY(8px)}}
+.nmore h4{margin:0 0 14px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.15}
+.nmore p{margin:0 0 14px;color:var(--ink-2);max-width:52ch}
+.nmore__img{margin-top:10px;aspect-ratio:16/10;overflow:hidden}
+.nmore__img img{width:100%;height:100%;object-fit:cover}
+[data-more][aria-expanded="true"] .btn__ico svg{transform:rotate(90deg)}
+.btn__ico svg{transition:transform 260ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.nmore:not([hidden]){animation:none}}
+@media (max-width:900px){.hs__leadw{grid-column:1/-1;margin-top:18px}}
+
 /* Responsive */
 @media (max-width:760px){
   .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.ph__lead,
@@ -753,7 +797,7 @@ const EMAIL = 'info@sstudioarquitectos.com';
 const ADDRESS = 'C/ Velázquez, 27 · Madrid';
 const WEB = 'www.sstudioarquitectos.com';
 // WhatsApp number in international format without + or spaces, e.g. '34600000000'. PENDING from the client.
-const WA_PHONE = '';
+const WA_PHONE = '34649021653';
 const waLink = () => `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(T('Hello, I would like information about a project.', 'Hola, me gustaría información sobre un proyecto.'))}`;
 // Google Calendar appointment-schedule booking page (Meet link added automatically). PENDING from the client.
 const MEET_BOOKING = '';
@@ -768,63 +812,50 @@ const CATS = {
   'workplace': { name: { en: 'Workplace', es: 'Workplace' }, desc: { en: 'Offices and fit-out', es: 'Oficinas y fit-out' }, lead: { en: 'Office design and fit-out: efficient, flexible workspaces aligned with each company’s culture.', es: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' } },
   'landscape': { name: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' }, desc: { en: 'Gardens, terraces, beach clubs and outdoor spaces', es: 'Jardines, terrazas, beach clubs y espacios exteriores' }, lead: { en: 'Outdoor spaces that establish a natural dialogue between architecture and landscape.', es: 'Espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje.' } }
 };
-const FICHA_L = [{ en: 'Project', es: 'Proyecto' }, { en: 'Typology', es: 'Tipología' }, { en: 'Sector', es: 'Sector' }, { en: 'Location', es: 'Ubicación' }, { en: 'Project type', es: 'Tipo de proyecto' }];
+// Homogeneous project data sheet (client, Dec 2026): Location · Area · Typology · Scope · Client.
+const FICHA_L = [{ en: 'Location', es: 'Localización' }, { en: 'Area', es: 'Superficie' }, { en: 'Typology', es: 'Tipología' }, { en: 'Scope', es: 'Alcance' }, { en: 'Client', es: 'Cliente' }];
+const PRIVATE = ['Private', 'Privado'];
 
 const PROJECTS = [
   {
     slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: { en: 'RENOLIT HUB', es: 'RENOLIT HUB' }, place: 'Fuenlabrada, Madrid',
-    sub: { en: 'Corporate architecture, interior design and turnkey project.', es: 'Arquitectura corporativa, interiorismo y proyecto llave en mano.' },
     short: { en: 'Showroom and training centre', es: 'Showroom y centro de formación' },
+    sub: { en: 'Architecture, engineering and interior design | Turnkey project', es: 'Arquitectura, ingeniería e interiorismo | Proyecto llave en mano' },
     cover: 'renolit-hub-showroom',
     excerpt: { en: 'Transformation of a 600 m² industrial space into a multifunctional corporate centre: product showroom, installer training academy, networking areas and offices.', es: 'Transformación de un espacio industrial de 600 m² en un centro corporativo multifuncional: showroom de producto, academia de formación de instaladores, networking y oficinas.' },
-    ficha: [
-      [{ en: 'Location', es: 'Localización' }, 'Fuenlabrada, Madrid, Spain', 'Fuenlabrada, Madrid, España'],
-      [{ en: 'Area', es: 'Superficie' }, '600 m²', '600 m²'],
-      [{ en: 'Typology', es: 'Tipología' }, 'Corporate architecture, showroom and training centre', 'Arquitectura corporativa, showroom y centro de formación'],
-      [{ en: 'Delivery', es: 'Modalidad' }, 'Turnkey project', 'Proyecto llave en mano'],
-      [{ en: 'Client', es: 'Cliente' }, 'RENOLIT', 'RENOLIT'],
-      [{ en: 'Year', es: 'Año' }, '2026', '2026']
-    ],
-    h2: null,
+    ficha: [['Madrid, Spain', 'Madrid, España'], ['600 m²', '600 m²'], ['RENOLIT hub: showroom, networking space and training centre', 'RENOLIT hub: showroom, espacio de networking y centro de formación'], ['Design, permits and site supervision', 'Proyecto, licencias y seguimiento en obra'], PRIVATE],
+    h2: { en: 'Architecture, engineering, interior design and integrated management', es: 'Arquitectura, ingeniería, interiorismo y gestión integral' },
     body: [
-      { en: 'The RENOLIT HUB project stems from the transformation of a 600 m² industrial space, spread over two floors, into a multifunctional corporate centre designed to strengthen brand identity, technical training and the meeting of industry professionals.', es: 'El proyecto RENOLIT HUB nace de la transformación de un espacio industrial de 600 m², distribuido en dos plantas, en un centro corporativo multifuncional concebido para potenciar la identidad de marca, la formación técnica y el encuentro entre profesionales del sector.' },
-      { en: 'The programme brings together a product showroom, an academy specialising in training installers of pool waterproofing systems, networking spaces, training areas and corporate offices.', es: 'El programa integra un showroom de producto, una academia especializada en la formación de instaladores de sistemas de impermeabilización de piscinas, espacios de networking, áreas de training y oficinas corporativas.' },
-      { en: 'The architectural proposal seeks a balance between functionality, aesthetics and corporate identity, creating contemporary spaces that encourage learning, collaboration and the brand experience. The interior design reinforces RENOLIT’s positioning, translating its values of innovation, quality and technical specialisation into architectural language.', es: 'La propuesta arquitectónica busca establecer un equilibrio entre funcionalidad, estética e identidad corporativa, creando espacios contemporáneos que favorecen el aprendizaje, la colaboración y la experiencia de marca. El diseño interior refuerza el posicionamiento de RENOLIT, trasladando sus valores de innovación, calidad y especialización técnica al lenguaje arquitectónico.' },
-      { en: 'At S STUDIO ARQUITECTOS we developed a comprehensive turnkey project, taking on every phase of the process, from conceptualisation and initial design to execution and final handover, ensuring coherence between the architectural concept, the corporate identity and the built result.', es: 'Desde S STUDIO ARQUITECTOS hemos desarrollado un proyecto integral llave en mano, asumiendo todas las fases del proceso, desde la conceptualización y el diseño inicial hasta la ejecución y entrega final del espacio, garantizando la coherencia entre el concepto arquitectónico, la identidad corporativa y el resultado construido.' }
-    ],
-    scope: [
-      ['Conceptualisation and architectural design', 'Conceptualización y diseño arquitectónico'],
-      ['Basic and execution project', 'Proyecto básico y de ejecución'],
-      ['Interior design', 'Diseño de interiores'],
-      ['Building services design', 'Proyecto de instalaciones'],
-      ['Permit processing', 'Tramitación de licencias'],
-      ['Construction management', 'Dirección de obra'],
-      ['Integrated project management and coordination', 'Gestión y coordinación integral del proyecto'],
-      ['Turnkey delivery', 'Entrega llave en mano']
+      { en: 'The RENOLIT HUB project is based on the complete transformation of a 600 m² space over two floors, conceived to strengthen the brand identity, drive technical training and encourage meeting and collaboration between professionals in the sector.', es: 'El proyecto RENOLIT HUB parte de la transformación integral de un espacio de 600 m², distribuido en dos plantas, en un espacio concebido para reforzar la identidad de marca, impulsar la formación técnica y fomentar el encuentro y la colaboración entre profesionales del sector.' },
+      { en: 'The new space brings different areas and uses together in a single setting: a product showroom, an academy specialising in training installers of pool waterproofing systems, networking spaces, training areas and meeting rooms. A layout designed to meet the company’s different operational and relational needs.', es: 'El nuevo espacio articula diferentes áreas y usos en un mismo entorno: showroom de producto, academia especializada en la formación de instaladores de sistemas de impermeabilización de piscinas, espacios de networking, áreas de formación y salas de reuniones. Una distribución concebida para dar respuesta a las distintas necesidades operativas y relacionales de la compañía.' },
+      { en: 'The intervention covers architecture and engineering, and also incorporates specific engineering solutions adapted to the activities carried out in the centre, including a system for the localised capture and extraction of the fumes and particles generated when the waterproofing materials are heated in the training pools.', es: 'La intervención aborda la arquitectura y la ingeniería, e incorpora, además, soluciones específicas de ingeniería adaptadas a las actividades desarrolladas en el centro, entre ellas un sistema de captación y extracción localizada de los humos y partículas generados durante los procesos de calentamiento de los materiales de impermeabilización en las piscinas de formación.' },
+      { en: 'The proposal transforms the original industrial character into a versatile and representative space, where the materials, the spatial configuration and the design convey RENOLIT’s values of innovation, quality and technical specialisation.', es: 'La propuesta transforma el carácter industrial original en un espacio versátil y representativo, donde los materiales, la configuración espacial y el diseño trasladan los valores de innovación, calidad y especialización técnica de RENOLIT.' },
+      { en: 'At S STUDIO ARQUITECTOS we developed the project in an integrated way, taking on the management and coordination of all its phases: from conceptualisation and architectural development to execution, supervision and final handover. A global process that ensures coherence between the design, the client’s needs and the built result.', es: 'Desde S STUDIO ARQUITECTOS hemos desarrollado el proyecto de forma integral, asumiendo la gestión y coordinación de todas sus fases: desde la conceptualización y el desarrollo arquitectónico hasta la ejecución, supervisión y entrega final. Un proceso global que garantiza la coherencia entre el diseño, las necesidades del cliente y la materialización del proyecto.' }
     ],
     quote: null,
     gallery: [
       { k: 'g-wide', n: 'renolit-hub-fachada', cap: { en: 'Façade · RENOLIT ALKORPLAN HUB', es: 'Fachada · RENOLIT ALKORPLAN HUB' } },
-      { k: 'g-l', n: 'renolit-hub-esquina', cap: { en: 'Façade signage', es: 'Rótulos de fachada' } },
-      { k: 'g-r g-off', n: 'renolit-hub-valores', cap: { en: 'Showroom · reception and values wall', es: 'Showroom · recepción y muro de valores' } },
+      { k: 'g-mid', n: 'renolit-hub-esquina', cap: { en: 'Façade signage', es: 'Rótulos de fachada' } },
       { k: 'g-wide', n: 'renolit-hub-academia', cap: { en: 'Academy · training room', es: 'Academia · aula de formación' } },
       { k: 'g-half', n: 'renolit-hub-vasos', cap: { en: 'Academy · practice pools', es: 'Academia · vasos de prácticas' } },
       { k: 'g-half', n: 'renolit-hub-training', cap: { en: 'Training area', es: 'Área de training' } }
-    ],
-    obra: true
+    ]
   },
   {
-    slug: 'vivienda-unifamiliar-aravaca', cat: 'residencial', title: { en: 'Family home in Aravaca', es: 'Vivienda unifamiliar en Aravaca' }, sub: { en: 'Full renovation, architecture and interior design', es: 'Reforma integral, arquitectura e interiorismo' }, place: 'Aravaca, Madrid',
+    slug: 'vivienda-unifamiliar-aravaca', cat: 'residencial', title: { en: 'Family home in Pozuelo', es: 'Vivienda unifamiliar en Pozuelo' }, place: 'Pozuelo de Alarcón, Madrid',
+    short: { en: 'Full renovation · Concept design', es: 'Reforma integral · Concept design' },
+    sub: { en: 'Preliminary design for a full renovation. Concept design', es: 'Anteproyecto reforma integral. Concept design' },
     cover: 'aravaca-exterior',
-    excerpt: { en: 'Full renovation of a single-family home in Aravaca: a more open, flexible and luminous house, where architecture, interior design and landscape share a single language.', es: 'Reforma integral de una vivienda unifamiliar en Aravaca: una casa más abierta, flexible y luminosa, donde arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.' },
-    ficha: [['Private residence', 'Vivienda particular'], ['Single-family home', 'Vivienda unifamiliar'], ['Residential', 'Residencial'], ['Aravaca, Madrid', 'Aravaca, Madrid'], ['Full renovation, architecture and interior design', 'Reforma integral, arquitectura e interiorismo']],
-    h2: { en: 'A more open, flexible and luminous home.', es: 'Una casa más abierta, flexible y luminosa.' },
+    excerpt: { en: 'Full renovation of a single-family home in Pozuelo: a closed house transformed into an open, luminous home connected to its surroundings, where architecture, interior design and landscape become one.', es: 'Reforma integral de una vivienda unifamiliar en Pozuelo: una vivienda cerrada transformada en un hogar abierto, luminoso y conectado con su entorno, donde arquitectura, interiorismo y paisaje se integran.' },
+    ficha: [['Pozuelo de Alarcón, Madrid', 'Pozuelo de Alarcón, Madrid'], ['1,300 m²', '1.300 m²'], ['Residential', 'Residencial'], ['Preliminary architecture and interior design', 'Anteproyecto de arquitectura e interiorismo'], PRIVATE],
+    h2: { en: 'The landscape comes into the house and becomes part of it.', es: 'El paisaje entra en la casa y pasa a formar parte de ella.' },
     body: [
-      { en: 'This full renovation of a single-family home in Aravaca, Madrid, set out to transform an existing building into a contemporary, light-filled home connected to its surroundings and adapted to the family’s needs and way of life.', es: 'Este proyecto de reforma integral de una vivienda unifamiliar en Aravaca, Madrid, nace con el objetivo de transformar una arquitectura existente en un hogar contemporáneo, luminoso y conectado con su entorno, adaptado a las necesidades y al estilo de vida de la familia.' },
-      { en: 'The intervention starts from a complete reorganisation of the brief, rethinking the layout to make better use of space, improve circulation and create a more fluid relationship between rooms.', es: 'La intervención parte de una reorganización completa del programa funcional, repensando la distribución de los espacios para optimizar su uso, mejorar las circulaciones y generar una relación más fluida entre las distintas estancias.' },
-      { en: 'One of the project’s main themes has been to blur the boundaries between inside and outside. Large new openings in the façade and floor-to-ceiling glazing extend the interiors visually and functionally towards the porches and gardens. This new permeability lets natural light flow through the house and turns the outdoor areas into an extension of the living spaces.', es: 'Uno de los principales ejes del proyecto ha sido diluir los límites entre el interior y el exterior. Mediante la apertura de grandes huecos en fachada y la incorporación de cerramientos acristalados de suelo a techo, los espacios interiores se prolongan visual y funcionalmente hacia los porches y jardines. Esta nueva permeabilidad permite que la luz natural atraviese la vivienda y convierte las zonas exteriores en una extensión de los espacios habitables.' },
-      { en: 'The project also incorporates sunken courtyards integrated into the architecture, bringing natural light and ventilation to the lower floor. This made it possible to expand the residential programme, adding new bedrooms and everyday spaces in previously underused areas.', es: 'La actuación incorpora también patios ingleses estratégicamente integrados en la arquitectura, que permiten introducir luz natural y ventilación en la planta inferior. Gracias a esta solución, se ha conseguido ampliar el programa residencial, incorporando nuevos dormitorios y espacios de uso cotidiano en zonas anteriormente menos aprovechadas.' },
-      { en: 'The interior design accompanies this transformation with natural materials, warm tones and architectural solutions that reinforce visual continuity between rooms: stone, wood and soft textures.', es: 'El proyecto de interiorismo acompaña esta transformación mediante una selección de materiales naturales, tonalidades cálidas y soluciones arquitectónicas que refuerzan la continuidad visual entre las estancias: piedra, madera y texturas suaves.' }
+      { en: 'This full renovation starts from the idea of transforming a closed house into an open, luminous home connected to its surroundings. An intervention that redefines the relationship between inside and outside, making the landscape an essential part of the architecture and adapting each space to the family’s way of life.', es: 'Esta reforma integral parte de la idea de transformar una vivienda cerrada en un hogar abierto, luminoso y conectado con su entorno. Una intervención que redefine la relación entre interior y exterior, incorporando el paisaje como parte esencial de la arquitectura y adaptando cada espacio al estilo de vida de la familia.' },
+      { en: 'The transformation begins with a complete reorganisation of the layout, adapting the home’s programme to the family’s needs and lifestyle. The organisation of the different areas is redefined, separating the private and family spaces from the service and guest areas.', es: 'La transformación parte de una reorganización integral de la distribución, adaptando el programa de la vivienda a las necesidades y al estilo de vida de la familia. Se redefine la organización de las distintas áreas, diferenciando los espacios privados y familiares de las zonas de servicio e invitados.' },
+      { en: 'One of the aims is to blur the boundaries between architecture and landscape. Large glazed openings towards the garden let the light in and bring the planting and views into the rooms, creating a more fluid connection between inside and outside.', es: 'Uno de los objetivos es diluir los límites entre arquitectura y paisaje. La apertura de grandes paños acristalados hacia el jardín permite que la luz penetre y que la vegetación y las vistas se incorporen a los espacios, estableciendo una conexión más fluida entre interior y exterior.' },
+      { en: 'The intervention extends to the basement, enlarging the living space with strategically placed sunken courtyards that bring natural light, ventilation and a new visual relationship with the outside to a floor that previously had major limitations. This architectural move recovers and enhances previously underused spaces, adding new bedrooms and everyday areas to the programme.', es: 'La intervención se extiende a la planta sótano ampliando el espacio habitable mediante patios ingleses estratégicamente situados, que introducen luz natural, ventilación y una nueva relación visual con el exterior en una planta que anteriormente presentaba importantes limitaciones. Esta operación arquitectónica permite recuperar y poner en valor espacios hasta entonces infrautilizados, incorporando nuevos dormitorios y zonas de uso cotidiano al programa.' },
+      { en: 'The interior design accompanies this new spatial concept with a palette of natural materials and warm tones. Stone, wood and soft textures bring continuity, depth and warmth, reinforcing the connection between rooms and their relationship with the outdoors.', es: 'El proyecto de interiorismo acompaña esta nueva concepción espacial mediante una paleta de materiales naturales y tonalidades cálidas. La piedra, la madera y las texturas suaves aportan continuidad, profundidad y calidez, reforzando la conexión entre los distintos ambientes y su relación con el entorno exterior.' },
+      { en: 'The result is a more open, flexible and luminous home, in which architecture, interior design and landscape come together in a single experience of living.', es: 'El resultado es una vivienda más abierta, flexible y luminosa, en la que arquitectura, interiorismo y paisaje se integran en una misma experiencia de habitar.' }
     ],
     quote: { en: 'Architecture, interior design and landscape share a single language.', es: 'Arquitectura, interiorismo y paisaje se integran en un mismo lenguaje.' },
     laminas: [
@@ -834,15 +865,19 @@ const PROJECTS = [
     ]
   },
   {
-    slug: 'mediterranean-outdoor-living', cat: 'residencial', also: ['landscape'], title: { en: 'Mediterranean Outdoor Living', es: 'Mediterranean Outdoor Living' }, sub: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' }, place: 'Ibiza',
+    slug: 'mediterranean-outdoor-living', cat: 'landscape', title: { en: 'Ibiza Outdoor Living', es: 'Ibiza Outdoor Living' }, place: 'Ses Torres, Ibiza',
+    short: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' },
+    sub: { en: 'Design and construction of a garden and lounge area | Turnkey project', es: 'Diseño y ejecución de jardín y zona lounge | Proyecto llave en mano' },
     cover: 'med-lounge',
-    excerpt: { en: 'Outdoor spaces that become a natural extension of the architecture: a garden and lounge area with natural stone, Mediterranean planting and ambient lighting.', es: 'Espacios exteriores que se convierten en una extensión natural de la arquitectura: jardín y zona lounge con piedra natural, vegetación mediterránea e iluminación ambiental.' },
-    ficha: [['Private residence', 'Vivienda particular'], ['Garden and lounge area', 'Jardín y zona lounge'], ['Residential', 'Residencial'], ['Ibiza, Spain', 'Ibiza, España'], ['Architecture, interior design and landscaping', 'Arquitectura, interiorismo y paisajismo']],
+    excerpt: { en: 'The main garden with pool and the rear lounge garden, conceived as an extension of the architecture: Ibiza natural stone, galvanised steel planters, made-to-measure joinery and tropical planting.', es: 'El jardín principal con piscina y el jardín trasero como zona lounge, concebidos como una prolongación de la arquitectura: piedra natural de Ibiza, jardineras de acero galvanizado, carpintería a medida y vegetación tropical.' },
+    ficha: [['Ses Torres, Ibiza', 'Ses Torres, Ibiza'], ['300 m²', '300 m²'], ['Landscape & Outdoor design', 'Landscape & Outdoor design'], ['Architecture and landscape design and site supervision', 'Proyecto arquitectura/paisajismo y seguimiento en obra'], PRIVATE],
     h2: { en: 'The outdoors as a natural extension of the architecture.', es: 'El exterior como extensión natural de la arquitectura.' },
     body: [
-      { en: 'We design outdoor spaces that become a natural extension of the architecture.', es: 'Diseñamos espacios exteriores que se convierten en una extensión natural de la arquitectura.' },
-      { en: 'In this residential project we designed the garden and lounge area, combining natural stone, Mediterranean planting, built-in furniture and ambient lighting.', es: 'En este proyecto residencial hemos trabajado el diseño del jardín y la zona lounge, combinando piedra natural, vegetación mediterránea, mobiliario integrado e iluminación ambiental.' },
-      { en: 'A proposal where architecture, landscape and interior design connect to create an intimate, sophisticated space designed for enjoying the Mediterranean way of life.', es: 'Una propuesta donde arquitectura, paisajismo e interiorismo se conectan para crear un espacio íntimo, sofisticado y pensado para disfrutar del estilo de vida mediterráneo.' }
+      { en: 'In this residential project, the main garden with pool and the rear garden as a lounge area are conceived as an extension of the architecture and the interiors, creating an outdoor setting where materials, planting and furniture come together in a single composition.', es: 'En este proyecto residencial, el diseño del jardín principal con piscina y del jardín trasero como zona lounge se conciben como una prolongación de la arquitectura y de los espacios interiores, creando un entorno exterior donde materialidad, vegetación y mobiliario se integran en una misma composición.' },
+      { en: 'The project combines large slabs of Ibiza natural stone with galvanised steel planters and custom-designed and built joinery, which bring continuity, character and functionality to the whole. Every element has been designed to blend into the space and reinforce its identity.', es: 'El proyecto combina pavimentos de grandes losas de piedra natural de Ibiza con jardineras de acero galvanizado y elementos de carpintería diseñados y ejecutados a medida, que aportan continuidad, carácter y funcionalidad al conjunto. Cada elemento se ha proyectado para integrarse en el espacio y reforzar su identidad.' },
+      { en: 'Planting takes centre stage, with a selection of tropical species, especially Strelitzias (bird of paradise), which bring volume, verticality and a lush image to the garden. The composition is complemented by a small herb and vegetable garden for the kitchen, with basil, cherry tomatoes and lettuces, adding a practical and sensory dimension to the space.', es: 'La vegetación adquiere un papel protagonista, con una selección de especies de carácter tropical, especialmente Strelitzias (ave del paraíso), que aportan volumen, verticalidad y una imagen exuberante al jardín. Esta composición se complementa con un pequeño huerto de aromáticas y especies de cultivo para la cocina, como albahaca, tomates cherry y lechugas, incorporando una dimensión práctica y sensorial al espacio.' },
+      { en: 'Ambient lighting completes the proposal, highlighting the textures of the materials and the planting and creating different atmospheres to enjoy the garden throughout the day and night.', es: 'La iluminación ambiental completa la propuesta, poniendo en valor las texturas de los materiales y la vegetación y creando distintas atmósferas para disfrutar del jardín a lo largo del día y la noche.' },
+      { en: 'The result is a made-to-measure outdoor space, where architecture, landscape and interior design merge to create an intimate, natural atmosphere designed for enjoying and living outdoors.', es: 'El resultado es un espacio exterior concebido a medida, donde arquitectura, paisajismo e interiorismo se funden para crear un ambiente íntimo y natural, pensado para disfrutar y vivir el exterior.' }
     ],
     quote: { en: 'Architecture, landscape and interior design connected to enjoy the Mediterranean way of life.', es: 'Arquitectura, paisajismo e interiorismo conectados para disfrutar del estilo de vida mediterráneo.' },
     gallery: [
@@ -854,32 +889,19 @@ const PROJECTS = [
     ]
   },
   {
-    slug: 'office-fit-out-madrid', cat: 'workplace', title: { en: 'Office Fit-Out', es: 'Office Fit-Out' }, place: 'Madrid',
-    sub: { en: 'Office design and full fit-out in an industrial building.', es: 'Diseño y adecuación integral de oficinas en un edificio industrial.' },
-    short: { en: '400 m² offices', es: 'Oficinas de 400 m²' },
+    slug: 'office-fit-out-madrid', cat: 'workplace', title: { en: 'Office Fit-Out', es: 'Office Fit-Out' }, place: 'Fuenlabrada, Madrid',
+    short: { en: 'Offices · Madrid', es: 'Oficinas Madrid' },
+    sub: { en: 'Office fit-out in an industrial building, Madrid.', es: 'Proyecto de fit-out de oficinas en un edificio industrial, Madrid.' },
     cover: 'office-coffee',
-    excerpt: { en: 'Design and full fit-out of 400 m² of offices on the top floor of an industrial building in Madrid: reception, workstations, meeting rooms, coffee area and break zones.', es: 'Diseño y adecuación integral de 400 m² de oficinas en la planta superior de un edificio industrial en Madrid: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
-    ficha: [
-      [{ en: 'Location', es: 'Localización' }, 'Madrid, Spain', 'Madrid, España'],
-      [{ en: 'Area', es: 'Superficie' }, '400 m²', '400 m²'],
-      [{ en: 'Typology', es: 'Tipología' }, 'Office fit-out', 'Adecuación de oficinas'],
-      [{ en: 'Sector', es: 'Sector' }, 'Workplace', 'Workplace'],
-      [{ en: 'Delivery', es: 'Modalidad' }, 'Turnkey project', 'Proyecto llave en mano']
-    ],
-    h2: { en: 'From an industrial space to a contemporary workplace.', es: 'De un espacio industrial a un entorno de trabajo contemporáneo.' },
+    excerpt: { en: 'Architecture and interior design to transform 400 m² of offices on the top floor of an industrial building in Madrid: reception, workstations, meeting rooms, coffee area and break zones.', es: 'Arquitectura e interiorismo para transformar 400 m² de oficinas en la planta superior de un edificio industrial en Madrid: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
+    ficha: [['Fuenlabrada, Madrid', 'Fuenlabrada, Madrid'], ['300 m²', '300 m²'], ['Office fit-out', 'Fit-Out oficinas'], ['Architecture, engineering and interior design project and site management', 'Proyecto arquitectura, ingeniería e interiorismo y dirección de obra'], ['ALKORPLAN', 'ALKORPLAN']],
+    h2: { en: 'An industrial space reinterpreted as a workplace', es: 'Un espacio industrial reinterpretado como entorno de trabajo' },
     body: [
-      { en: 'Design and full fit-out of 400 m² of offices, located on the top floor of an industrial building in Madrid.', es: 'Proyecto de diseño y adecuación integral de oficinas de 400 m², ubicadas en la planta superior de un edificio de carácter industrial en Madrid.' },
-      { en: 'The project transforms an industrial space into a contemporary, functional and welcoming workplace, bringing together different areas: reception, workstations, meeting rooms, a coffee area and break zones.', es: 'El proyecto transforma un espacio industrial en un entorno de trabajo contemporáneo, funcional y acogedor, integrando diferentes áreas: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
-      { en: 'The architecture and interior design proposal sets out to strengthen the corporate identity, the wellbeing of its users and interaction between teams, through a careful selection of materials, lighting and furniture.', es: 'La propuesta arquitectónica y de interiorismo busca potenciar la identidad corporativa, el bienestar de los usuarios y la interacción entre equipos, mediante una cuidada selección de materiales, iluminación y mobiliario.' },
-      { en: 'The project was delivered on a turnkey basis, covering the architecture project, interior design, building services, permit processing and construction management through to final handover.', es: 'El proyecto se desarrolla bajo un modelo llave en mano, abarcando el proyecto de arquitectura, interiorismo, instalaciones, tramitación de licencias y dirección de obra hasta su entrega final.' }
-    ],
-    scope: [
-      ['Architecture project', 'Proyecto de arquitectura'],
-      ['Interior design', 'Interiorismo'],
-      ['Building services', 'Instalaciones'],
-      ['Permit processing', 'Tramitación de licencias'],
-      ['Construction management', 'Dirección de obra'],
-      ['Turnkey delivery', 'Entrega llave en mano']
+      { en: 'Architecture and interior design project to transform 400 m² of offices, located on the top floor of an industrial building in Madrid.', es: 'Proyecto de arquitectura e interiorismo para la transformación de 400 m² destinados a oficinas, situados en la planta superior de un edificio de carácter industrial en Madrid.' },
+      { en: 'The project transforms an industrial space into a functional and welcoming workplace, bringing together different areas: reception, workstations, meeting rooms, coffee area and break zones.', es: 'El proyecto transforma un espacio industrial en un entorno de trabajo funcional y acogedor, integrando diferentes áreas: recepción, puestos de trabajo, salas de reuniones, coffee area y zonas de descanso.' },
+      { en: 'The layout seeks a balance between spaces for focused work and collaboration, favouring fluid circulation and connection between the different areas.', es: 'La distribución busca equilibrar los espacios de concentración y trabajo colaborativo, favoreciendo la fluidez de los recorridos y la conexión entre las diferentes áreas.' },
+      { en: 'The architecture and interior design proposal aims to strengthen the corporate identity and the wellbeing of its users through a careful selection of materials, lighting and furniture.', es: 'La propuesta arquitectónica y de interiorismo busca potenciar la identidad corporativa y el bienestar de los usuarios mediante una cuidada selección de materiales, iluminación y mobiliario.' },
+      { en: 'The project was delivered on a turnkey basis, covering the architecture and building services project, interior design and construction management through to final handover.', es: 'El proyecto se desarrolla bajo un modelo llave en mano, abarcando el proyecto de arquitectura e instalaciones, interiorismo y dirección de obra hasta su entrega final.' }
     ],
     quote: null,
     gallery: [
@@ -890,21 +912,22 @@ const PROJECTS = [
     ]
   },
   {
-    slug: 'hotel-ibiza', cat: 'hospitality', title: { en: 'Hotel Ibiza', es: 'Hotel Ibiza' }, place: 'Ibiza',
-    sub: { en: 'Mediterranean architecture', es: 'Arquitectura mediterránea' },
-    short: { en: 'Boutique hotel', es: 'Hotel boutique' },
+    slug: 'hotel-ibiza', cat: 'hospitality', title: { en: 'Mediterranean Hospitality', es: 'Mediterranean Hospitality' }, place: 'Sant Antoni de Portmany, Ibiza',
+    short: { en: 'Hotel & Resort 5* · Ibiza', es: 'Hotel & Resort 5* · Ibiza' },
+    sub: { en: 'Preliminary design for a Hotel & Resort in Ibiza. Concept design', es: 'Anteproyecto Hotel & Resort en Ibiza. Concept design' },
     cover: 'ibiza-dormitorio',
-    excerpt: { en: 'A contemporary reinterpretation of Mediterranean architecture: independent units set into the landscape, natural materials and light, for a calm, intimate and restorative experience.', es: 'Una reinterpretación contemporánea de la arquitectura mediterránea: unidades independientes integradas en el paisaje, materiales naturales y luz, para una experiencia tranquila, íntima y reparadora.' },
-    ficha: [['Mediterranean Hotel Ibiza', 'Mediterranean Hotel Ibiza'], ['Boutique hotel', 'Hotel boutique'], ['Hospitality', 'Hospitality'], ['Ibiza, Balearic Islands, Spain', 'Ibiza, Islas Baleares, España'], ['Architecture, interior design and outdoor space design', 'Arquitectura, interiorismo y diseño de espacios exteriores']],
-    h2: { en: 'Discreet luxury, rooted in authenticity.', es: 'Lujo discreto, basado en la autenticidad.' },
+    excerpt: { en: 'A reinterpretation of traditional Ibizan architecture: independent volumes set into the landscape, natural materials and light, for a refuge of calm and wellbeing.', es: 'Una reinterpretación de la arquitectura tradicional ibicenca: volúmenes independientes integrados en el paisaje, materiales naturales y luz, para un refugio de calma y bienestar.' },
+    ficha: [['Sant Antoni de Portmany, Ibiza', 'Sant Antoni de Portmany, Ibiza'], ['33,145 m²', '33.145 m²'], ['Hotel & Resort 5*', 'Hotel & Resort 5*'], ['Preliminary design for a Hotel & Resort in Ibiza. Concept design', 'Anteproyecto Hotel & Resort en Ibiza. Concept design'], PRIVATE],
+    h2: { en: 'Discreet luxury, inspired by the Mediterranean essence', es: 'Lujo discreto, inspirado en la esencia mediterránea' },
     body: [
-      { en: 'The project stems from a contemporary reinterpretation of Mediterranean architecture, in which integration with the landscape, materiality and natural light define the identity of the hotel complex.', es: 'El proyecto nace de una reinterpretación contemporánea de la arquitectura mediterránea, en la que la integración con el paisaje, la materialidad y la luz natural definen la identidad del conjunto hotelero.' },
-      { en: 'The architecture is organised as independent units set into the natural surroundings, respecting the essence and character of Ibiza and encouraging an experience of privacy, wellbeing and connection with nature.', es: 'La arquitectura se articula a través de unidades independientes integradas en el entorno natural, respetando la esencia y el carácter de Ibiza y favoreciendo una experiencia de privacidad, bienestar y conexión con la naturaleza.' },
-      { en: 'The materials evoke the essence of the Mediterranean landscape and create a refuge shaped by natural materials, soft tones and organic textures, establishing a fluid connection between interior comfort and the surrounding landscape.', es: 'La materialidad busca evocar la esencia del paisaje mediterráneo y crear un refugio modelado por materiales naturales, tonos suaves y texturas orgánicas, estableciendo una conexión fluida entre el confort interior y el paisaje que lo rodea.' },
-      { en: 'Natural stone, wood, mineral finishes and natural fibres make up a warm, timeless and sensory architectural language. The continuity between indoor and outdoor spaces, together with carefully designed lighting, reinforces the feeling of calm and harmony.', es: 'La piedra natural, la madera, los revestimientos minerales y las fibras naturales configuran un lenguaje arquitectónico cálido, atemporal y sensorial. La continuidad entre los espacios interiores y exteriores, junto con una cuidada iluminación, refuerza la sensación de calma y armonía.' },
-      { en: 'The result is a tranquil, intimate and restorative atmosphere, where architecture and interior design become an experience of wellbeing. An expression of discreet luxury, far from ostentation and based on authenticity, simplicity and connection with the surroundings.', es: 'El resultado es una atmósfera tranquila, íntima y reparadora, donde la arquitectura y el interiorismo se convierten en una experiencia de bienestar. Una expresión del lujo discreto, alejada de la ostentación y basada en la autenticidad, la sencillez y la conexión con el entorno.' }
+      { en: 'The project stems from a reinterpretation of traditional Ibizan architecture, where integration with the landscape, materiality and natural light define the identity of a place conceived as a refuge of calm and wellbeing.', es: 'El proyecto nace de una reinterpretación de la arquitectura tradicional ibicenca, donde la integración paisajística, la materialidad y la luz natural definen la identidad de un alojamiento concebido como un refugio de calma y bienestar.' },
+      { en: 'The hotel complex is organised as independent volumes that blend organically into the landscape. Its configuration favours privacy and connection with nature.', es: 'El conjunto hotelero se articula a través de volúmenes independientes que se integran de manera orgánica en el paisaje. Su configuración favorece la privacidad y la conexión con la naturaleza.' },
+      { en: 'The proposal replaces the conventional reception with a more informal and personal welcome space. The aim is for guests to feel they are arriving at a home rather than a hotel.', es: 'La propuesta sustituye la recepción convencional por un espacio de bienvenida más informal y personalizado. El objetivo es que el huésped experimente la sensación de llegar a una casa, más que a un hotel.' },
+      { en: 'Natural stone, wood, mineral finishes and natural fibres make up a warm, timeless and sensory architectural language. A palette of soft tones and organic textures sets up a constant dialogue between the architecture and the Mediterranean landscape.', es: 'La piedra natural, la madera, los revestimientos minerales y las fibras naturales configuran un lenguaje arquitectónico cálido, atemporal y sensorial. Una paleta de tonalidades suaves y texturas orgánicas establece un diálogo constante entre la arquitectura y el paisaje mediterráneo.' },
+      { en: 'Natural light becomes an essential element of the project, following the rhythm of the day and transforming the perception of the spaces.', es: 'La luz natural se convierte en un elemento esencial del proyecto, acompañando el ritmo del día y transformando la percepción de los espacios.' },
+      { en: 'The result is an expression of discreet luxury, far from ostentation, where true sophistication lies in authenticity, simplicity and connection with the surroundings.', es: 'El resultado es una expresión del lujo discreto, alejado de la ostentación, donde la verdadera sofisticación reside en la autenticidad, la sencillez y la conexión con el entorno.' }
     ],
-    quote: { en: 'Architecture and interior design as an experience of wellbeing.', es: 'La arquitectura y el interiorismo como experiencia de bienestar.' },
+    quote: { en: 'Architecture as an experience of wellbeing, where true luxury lies in authenticity.', es: 'La arquitectura como experiencia de bienestar, donde el verdadero lujo reside en la autenticidad.' },
     gallery: [
       { k: 'g-wide', n: 'ibiza-exterior', cap: { en: 'Pool and independent units', es: 'Piscina y unidades independientes' } },
       { k: 'g-l', n: 'ibiza-bano', cap: { en: 'Bathroom · stone and outdoor shower', es: 'Baño · piedra y ducha exterior' } },
@@ -914,48 +937,23 @@ const PROJECTS = [
       { k: 'g-half', n: 'ibiza-salon', cap: { en: 'Living room', es: 'Salón' } },
       { k: 'g-mid', n: 'ibiza-bar', cap: { en: 'Bar', es: 'Barra' } }
     ]
-  },
-  {
-    slug: 'beach-club-cabo-verde', cat: 'hospitality', also: ['landscape'], title: { en: 'Beach Club · Cabo Verde', es: 'Beach Club · Cabo Verde' }, place: 'Sal, Cabo Verde',
-    sub: { en: 'Beach Club & Entertainment', es: 'Beach Club & Entertainment' },
-    short: { en: 'Beach club · in design', es: 'Beach club · en diseño' },
-    cover: 'beachclub-arco',
-    excerpt: { en: 'A new concept of leisure, food and entertainment facing the Atlantic on the island of Sal, where architecture, design and music merge with the natural landscape. Currently in early design.', es: 'Un nuevo concepto de ocio, gastronomía y entretenimiento frente al Atlántico, en la isla de Sal, donde la arquitectura, el diseño y la música se fusionan con el paisaje. Actualmente en fase inicial de diseño.' },
-    ficha: [['Beach club on the island of Sal', 'Beach club en la isla de Sal'], ['Beach club, restaurants and spaces for events and concerts', 'Beach Club, restauración y espacios para eventos y conciertos'], ['Hospitality & Leisure', 'Hospitality & Leisure'], ['Sal Island, Cabo Verde', 'Isla de Sal, Cabo Verde'], ['Architecture, outdoor interior design, landscaping and event space design', 'Arquitectura, interiorismo exterior, paisajismo y diseño de espacios para eventos']],
-    h2: { en: 'Architecture, design and music facing the Atlantic.', es: 'Arquitectura, diseño y música frente al Atlántico.' },
-    body: [
-      { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, this beach club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, este beach club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
-      { en: 'At S STUDIO ARQUITECTOS we have begun designing its outdoor spaces, bringing together restaurant areas, lounge zones, pools, VIP spaces and stages for concerts and events.', es: 'Desde S STUDIO ARQUITECTOS iniciamos el diseño de sus espacios exteriores, integrando áreas de restauración, zonas lounge, piscinas, espacios VIP y escenarios para conciertos y eventos.' },
-      { en: 'The proposal relies on natural materials, organic geometries and a fluid connection with the sea, creating its own identity that transforms the space throughout the day and night.', es: 'La propuesta apuesta por materiales naturales, geometrías orgánicas y una conexión fluida con el mar, creando una identidad propia que transforma el espacio a lo largo del día y de la noche.' },
-      { en: 'Currently in the early design and concept development phase.', es: 'Actualmente en fase inicial de diseño y desarrollo conceptual.' }
-    ],
-    quote: null,
-    gallery: [
-      { k: 'g-wide', n: 'beachclub-restaurante', cap: { en: 'Restaurant and bar · concept', es: 'Restaurante y barra · concepto' } }
-    ]
   }
 ];
 
-// Six services, texts supplied by the client (EN) with Spanish translation. img: reference photo (null = pending).
+// Six services: revised texts from the client (Spanish originals, English translation).
 const SERVICES = [
   { img: 'svc-arquitectura', t: { en: 'Architecture', es: 'Arquitectura' },
-    s: { en: 'Distinctive architectural spaces that balance aesthetics, functionality and identity.', es: 'Espacios arquitectónicos singulares que equilibran estética, funcionalidad e identidad.' },
-    d: { en: 'We create distinctive architectural spaces that balance aesthetics, functionality and identity. Our approach combines contemporary design, sensitivity to the surroundings and attention to detail, with a special focus on residential, hospitality and commercial projects.', es: 'Creamos espacios arquitectónicos singulares que equilibran estética, funcionalidad e identidad. Nuestro enfoque combina diseño contemporáneo, sensibilidad hacia el entorno y atención al detalle, con especial foco en proyectos residenciales, de hospitality y comerciales.' } },
+    d: { en: 'We see architecture as a way of responding to the needs of each space, giving it identity and character. We develop architectural projects where design, functionality and context live in balance, with a special sensitivity for materials, proportions and details.', es: 'Entendemos la arquitectura como una forma de dar respuesta a las necesidades de cada espacio, dotándolo de identidad y carácter. Desarrollamos proyectos arquitectónicos donde diseño, funcionalidad y contexto conviven en equilibrio, con una especial sensibilidad por los materiales, las proporciones y los detalles.' } },
   { img: 'svc-interiorismo', t: { en: 'Interior Design', es: 'Interiorismo' },
-    s: { en: 'Sophisticated, timeless interiors that reflect the identity and lifestyle of each client.', es: 'Interiores sofisticados y atemporales que reflejan la identidad y el estilo de vida de cada cliente.' },
-    d: { en: 'We design sophisticated and timeless interiors, carefully selecting materials, textures, lighting and furniture to create unique atmospheres that reflect the identity and lifestyle of each client.', es: 'Diseñamos interiores sofisticados y atemporales, seleccionando cuidadosamente materiales, texturas, iluminación y mobiliario para crear atmósferas únicas que reflejan la identidad y el estilo de vida de cada cliente.' } },
+    d: { en: 'We conceive interiors that combine elegance, comfort and personality. Through the selection of materials, textures, lighting and furniture, we build spaces with character, caring for every element to create an aesthetic and sensory experience consistent with the identity of each project.', es: 'Concebimos interiores que combinan elegancia, confort y personalidad. A través de la selección de materiales, texturas, iluminación y mobiliario, construimos espacios con carácter, cuidando cada elemento para crear una experiencia estética y sensorial coherente con la identidad de cada proyecto.' } },
   { img: 'svc-landscape', t: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' },
-    s: { en: 'Outdoor spaces in natural dialogue between architecture and landscape.', es: 'Espacios exteriores en diálogo natural entre arquitectura y paisaje.' },
-    d: { en: 'We create outdoor spaces that establish a natural dialogue between architecture and landscape. Specialising in Mediterranean design, beach clubs, private villas, terraces and hospitality environments, we combine vegetation, materials, lighting and outdoor furniture to enhance the experience of living outdoors.', es: 'Creamos espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje. Especializados en diseño mediterráneo, beach clubs, villas privadas, terrazas y entornos de hospitality, combinamos vegetación, materiales, iluminación y mobiliario exterior para potenciar la experiencia de vivir al aire libre.' } },
+    d: { en: 'We approach outdoor design from an integrated perspective, seeing the landscape as an extension of the architecture. We develop landscape and outdoor projects that bring together planting, materials, lighting and furniture in response to the context, enhancing the experience of living outdoors.', es: 'Abordamos el diseño de exteriores desde una perspectiva integral, entendiendo el paisaje como una extensión de la arquitectura. Desarrollamos proyectos de paisajismo y espacios exteriores integrando vegetación, materialidad, iluminación y equipamiento en respuesta al contexto potenciando la experiencia de vivir al aire libre.' } },
   { img: null, t: { en: 'Events & Ephemeral Architecture', es: 'Events & Ephemeral Architecture' },
-    s: { en: 'Temporary spaces and immersive experiences for exclusive events, weddings and brand activations.', es: 'Espacios temporales y experiencias inmersivas para eventos exclusivos, bodas y activaciones de marca.' },
-    d: { en: 'We design temporary spaces and immersive experiences for exclusive events, weddings, brand activations and private celebrations. From creative direction and spatial design to scenography, decorative lighting and technical coordination, we transform spaces into memorable experiences.', es: 'Diseñamos espacios temporales y experiencias inmersivas para eventos exclusivos, bodas, activaciones de marca y celebraciones privadas. Desde la dirección creativa y el diseño espacial hasta la escenografía, la iluminación decorativa y la coordinación técnica, transformamos los espacios en experiencias memorables.' } },
-  { img: null, t: { en: 'Renovation & Refurbishment', es: 'Reformas y rehabilitación' },
-    s: { en: 'Comprehensive architecture and interior solutions that transform existing properties.', es: 'Soluciones integrales de arquitectura e interiorismo que transforman inmuebles existentes.' },
-    d: { en: 'We transform existing properties through comprehensive architectural and interior design solutions, enhancing their functionality, aesthetics and value while respecting the character of each space.', es: 'Transformamos inmuebles existentes mediante soluciones integrales de arquitectura e interiorismo, mejorando su funcionalidad, su estética y su valor, respetando el carácter de cada espacio.' } },
+    d: { en: 'We design temporary spaces and immersive experiences for both private celebrations and events: weddings or brand activations. From creative direction and spatial design to scenography, we combine creativity and architecture to shape singular proposals that turn spaces into memorable experiences.', es: 'Diseñamos espacios temporales y experiencias inmersivas tanto para celebraciones privadas como para eventos: bodas o activaciones de marca. Desde la dirección creativa y el diseño espacial hasta la escenografía, combinando creatividad y arquitectura para dar forma a propuestas singulares, donde transformamos los espacios en experiencias memorables.' } },
+  { img: null, t: { en: 'Renovation & Refurbishment', es: 'Reformas y Rehabilitación' },
+    d: { en: 'We transform existing properties to adapt them to new needs, enhancing their architecture and functionality and increasing their value. We approach each intervention from an integrated vision, combining design, technical knowledge and sensitivity towards the original character of the building.', es: 'Transformamos inmuebles existentes para adaptarlos a nuevas necesidades, potenciando su arquitectura, funcionalidad y aumentando su valor. Abordamos cada intervención desde una visión integral, combinando diseño, conocimiento técnico y sensibilidad hacia el carácter original del inmueble.' } },
   { img: 'svc-gestion', t: { en: 'Integrated Project Management', es: 'Gestión integral de proyectos' },
-    s: { en: 'Every stage overseen, from initial concept to final delivery.', es: 'Supervisamos cada fase, desde el concepto inicial hasta la entrega final.' },
-    d: { en: 'We provide comprehensive project management services, overseeing every stage from initial concept to final delivery. Our services include technical coordination, permits and licences, procurement, budget and schedule management, construction supervision and quality control.', es: 'Ofrecemos servicios de gestión integral de proyectos y supervisamos cada fase, desde el concepto inicial hasta la entrega final. Nuestros servicios incluyen coordinación técnica, licencias y permisos, compras, gestión de presupuesto y plazos, dirección de obra y control de calidad.' } }
+    d: { en: 'We coordinate every stage of the project, from design and technical development to execution and handover. We manage permits, technical teams, budgets and scheduling, and supervise the works to ensure quality of execution and fidelity to the project.', es: 'Coordinamos todas las etapas del proyecto, desde el diseño y desarrollo técnico hasta su ejecución y entrega. Gestionamos licencias, equipos técnicos, presupuestos y planificación. Supervisamos el desarrollo de la obra para asegurar la calidad de ejecución y la fidelidad al proyecto.' } }
 ];
 
 const STEPS = [
@@ -983,11 +981,12 @@ const TESTI = {
 
 // "Our clients say": three testimonials supplied by the client (originals in Spanish).
 const CLIENTS = [
-  { name: 'Miquel López', role: { en: 'International General Manager · RENOLIT', es: 'International General Manager · RENOLIT' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'renolit-hub-fachada', link: '#/projects/showroom-renolit-alkorplan',
+  { name: 'Miquel López', role: { en: 'International General Manager · RENOLIT', es: 'International General Manager · RENOLIT' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'renolit-hub-fachada', video: 'video/diego-gonzalez-diemar.mp4', poster: 'testimonio-diego',
     text: { en: 'We relied on S Studio Arquitectos for the integrated management of the project, from licensing and the architecture and engineering project to interior design and construction management. The result is a space that reflects our brand identity and meets our functional and commercial needs. We are very satisfied with the experience and with the final result.', es: 'Hemos contado con S Studio Arquitectos para la gestión integral del proyecto, desde la tramitación de licencias, el proyecto de arquitectura e ingeniería, el interiorismo y la dirección de obra. El resultado es un espacio que refleja nuestra identidad de marca y responde a nuestras necesidades funcionales y comerciales. Estamos muy satisfechos con la experiencia y con el resultado final.' } },
-  { name: 'Diego González Picazo', role: { en: 'CEO · DIEMAR Ingeniería', es: 'CEO · DIEMAR Ingeniería' }, kind: { en: 'Collaborator', es: 'Colaborador' }, photo: 'testimonio-diego', video: 'video/diego-gonzalez-diemar.mp4' },
-  { name: 'Fabrizio', role: { en: 'Landscape Design · Ibiza', es: 'Landscape Design · Ibiza' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'med-lounge', link: '#/projects/mediterranean-outdoor-living',
-    text: { en: 'Working with Silvia and her team on the transformation of the outdoor spaces of our home in Ibiza has been a real success. They understood our needs and created spaces that combine design, functionality and harmony with the surroundings. I would especially highlight their personal involvement, availability and aesthetic sensitivity.', es: 'Contar con Silvia y su equipo para la transformación de los espacios exteriores de nuestra vivienda en Ibiza ha sido todo un acierto. Han sabido interpretar nuestras necesidades y crear espacios que combinan diseño, funcionalidad y armonía con el entorno. Destacaría especialmente su implicación personal, disponibilidad y sensibilidad estética.' } }
+  // Diego González (collaborator): his own video is pending; the card shows once `video` is set.
+  { name: 'Diego González', role: { en: 'DIEMAR Ingeniería', es: 'DIEMAR Ingeniería' }, kind: { en: 'Collaborator', es: 'Colaborador' }, photo: null, video: null },
+  { name: 'Fabrizio', role: { en: 'Outdoor Living, Ibiza', es: 'Outdoor Living, Ibiza' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'med-lounge',
+    text: { en: 'Working with S STUDIO ARQUITECTOS on the transformation of the outdoor spaces of our home in Ibiza has been a real success. The level of detail and quality of the project allowed us to visualise the final result before work began. I would especially highlight their integrated management, from design, finding suppliers and managing budgets to coordinating the different professionals: carpenters, electricians, natural stone and steel specialists and planting specialists. Their involvement and continuous follow-up of the works were key to ensuring fidelity to the original design. The result: spaces that combine functionality with aesthetic sensitivity.', es: 'Contar con S STUDIO ARQUITECTOS para la transformación de los espacios exteriores de nuestra vivienda en Ibiza ha sido todo un acierto. El nivel de detalle y la calidad del proyecto nos permitieron visualizar el resultado final antes de comenzar las obras. Destacaría especialmente su gestión integral, desde el diseño, la búsqueda de proveedores y la gestión de presupuestos hasta la coordinación de los distintos profesionales: carpinteros, electricistas, especialistas en piedra natural, acero y especialistas en vegetación. Su implicación y seguimiento continuo de la ejecución han sido fundamentales para garantizar la fidelidad al diseño original. El resultado, espacios que combinan funcionalidad con sensibilidad estética.' } }
 ];
 
 // Client stories shown in the testimonial card (video first).
@@ -1000,8 +999,18 @@ const STORIES = [
 
 // News supplied by the client (titles). img: optional photo of the related project.
 const NEWS = [
-  { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT showroom', es: 'Inauguración Showroom RENOLIT' }, text: { en: 'RENOLIT HUB opens in Fuenlabrada (Madrid): a showroom, training academy and networking space designed and delivered turnkey by the studio.', es: 'Abre en Fuenlabrada (Madrid) el RENOLIT HUB: showroom, academia de formación y espacio de networking, diseñado y entregado llave en mano por el estudio.' }, img: 'renolit-hub-fachada', link: '#/projects/showroom-renolit-alkorplan', linkTxt: { en: 'View project', es: 'Ver proyecto' } },
-  { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project in Cabo Verde', es: 'Nuevo proyecto en Cabo Verde' }, text: { en: 'The studio begins the design of a beach club on the island of Sal: a new concept of leisure, food and entertainment facing the Atlantic.', es: 'El estudio inicia el diseño de un beach club en la isla de Sal: un nuevo concepto de ocio, gastronomía y entretenimiento frente al Atlántico.' }, img: 'beachclub-arco', link: '#/projects/beach-club-cabo-verde', linkTxt: { en: 'View project', es: 'Ver proyecto' } }
+  { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT Hub', es: 'Inauguración Hub RENOLIT' },
+    lead: { en: 'RENOLIT opens an international training, showroom and networking HUB for the pool sector in Madrid.', es: 'RENOLIT inaugura en Madrid un HUB internacional de formación, showroom y networking para el sector piscina.' },
+    text: { en: 'A 600 m² space in Fuenlabrada for showroom, training and networking, where installers, distributors and specifiers can get to know the product and also share site experiences with the brand’s professionals, resolve technical questions and find solutions for their projects.', es: 'Un espacio de 600 m2 y ubicado en Fuenlabrada destinado a showroom, formación y networking donde instaladores, distribuidores y prescriptores pueden, además de conocer el producto, compartir con los profesionales de la marca experiencias de obra, resolver dudas técnicas y consultar soluciones para sus proyectos.' },
+    img: 'renolit-hub-fachada', ext: 'https://comunicae.es/notas-de-prensa/renolit-alkorplan-inaugura-en-madrid-un-hub', extTxt: { en: 'Read the press release', es: 'Ver nota de prensa' } },
+  { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project in Cabo Verde', es: 'Nuevo proyecto en Cabo Verde' },
+    lead: { en: 'Facing the waters of the Atlantic Ocean, on the island of Sal, Cabo Verde, a new beach club concept is being designed, bringing together leisure, food and entertainment in a setting where architecture and landscape blend naturally.', es: 'Frente a las aguas del océano Atlántico, en la isla de Sal, Cabo Verde, se proyecta un nuevo concepto de beach club que integra ocio, gastronomía y entretenimiento en un entorno donde la arquitectura y el paisaje se funden de manera natural.' },
+    img: 'beachclub-arco',
+    more: { h: { en: 'Architecture, design and music facing the Atlantic.', es: 'Arquitectura, diseño y música frente al Atlántico.' }, img: 'beachclub-restaurante', body: [
+      { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, this beach club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, este beach club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
+      { en: 'At S STUDIO ARQUITECTOS we have begun designing its outdoor spaces, bringing together restaurant areas, lounge zones, pools, VIP spaces and stages for concerts and events.', es: 'Desde S STUDIO ARQUITECTOS iniciamos el diseño de sus espacios exteriores, integrando áreas de restauración, zonas lounge, piscinas, espacios VIP y escenarios para conciertos y eventos.' },
+      { en: 'The proposal relies on natural materials, organic geometries and a fluid connection with the sea, creating its own identity that transforms the space throughout the day and night.', es: 'La propuesta apuesta por materiales naturales, geometrías orgánicas y una conexión fluida con el mar, creando una identidad propia que transforma el espacio a lo largo del día y de la noche.' },
+      { en: 'Currently in the early design and concept development phase.', es: 'Actualmente en fase inicial de diseño y desarrollo conceptual.' }] } }
 ];
 
 const HAS_MATERIALS = false; // set to true once img/studio-materiales.webp is added
@@ -1030,7 +1039,7 @@ const card = (p, cls = '', d = 0) => `
 const stepsBlock = () => `
   <section class="proc"><div class="wrap proc__g">
     <div class="proc__side">
-      <span class="label rv">(${T('Process', 'Proceso')})</span>
+      <span class="label rv">${T('Process', 'Proceso')}</span>
       <h2 class="proc__h rv" style="--d:60ms">${T('From the first idea', 'De la primera idea')} <em>${T('to the handover of keys.', 'a la entrega de llaves.')}</em></h2>
       <p class="proc__count rv" style="--d:120ms" aria-hidden="true"><b data-tl-n>01</b> / ${pad(STEPS.length)}</p>
     </div>
@@ -1072,10 +1081,10 @@ const storyCard = () => `
 
 const testiBlock = (full = false) => `
   <section class="testi" aria-label="${T('Testimonials', 'Testimonios')}"><div class="wrap">
-    ${!full ? `<div class="head"><span class="label rv">(${T('Testimonials', 'Testimonios')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p><a href="#/testimonials" class="link rv" style="--d:140ms">${T('All testimonials', 'Todos los testimonios')}</a></div></div>` : ''}
+    ${!full ? `<div class="head"><span class="label rv">${T('Testimonials', 'Testimonios')}</span><div class="head__side"><p class="rv" style="--d:80ms">${T('What people who have trusted us with their spaces say, from the first idea to the handover of keys.', 'Lo que cuentan quienes ya han confiado su espacio al estudio, de la primera idea a la entrega de llaves.')}</p><a href="#/testimonials" class="link rv" style="--d:140ms">${T('All testimonials', 'Todos los testimonios')}</a></div></div>` : ''}
     ${storyCard()}
     ${full ? `<figure class="tq tfull">
-      <span class="label rv" style="grid-column:1/5">(${TESTI.name} · RENOLIT)</span>
+      <span class="label rv" style="grid-column:1/5">${TESTI.name} · RENOLIT</span>
       <div class="tq__body" style="margin-top:0">${TESTI.body.map((b, i) => `<p class="rv" style="--d:${60 + i * 40}ms">${L(b)}</p>`).join('')}</div>
       <figcaption class="tq__who rv">
         <span class="tq__av" aria-hidden="true">ML</span>
@@ -1096,7 +1105,7 @@ const ctaFoot = (cta = true) => `
       <div class="foot__cols">
         <div class="foot__col"><h3>${T('Navigation', 'Navegación')}</h3>${NAV.map(n => `<a href="${n[1]}">${L(n[2])}</a>`).join('')}</div>
         <div class="foot__col"><h3>${T('Projects', 'Proyectos')}</h3>${catOrder.map(k => `<a href="#/projects/category/${k}">${L(CATS[k].name)}</a>`).join('')}</div>
-        <div class="foot__col"><h3>${T('Contact', 'Contacto')}</h3><a href="mailto:${EMAIL}">${EMAIL}</a><span>${ADDRESS}</span></div>
+        <div class="foot__col"><h3>${T('Contact', 'Contacto')}</h3><a href="tel:+34649021653">649 021 653</a><a href="tel:+34915135775">915 135 775</a><a href="mailto:${EMAIL}">${EMAIL}</a><span>${ADDRESS}</span></div>
       </div>
       <div class="foot__brand"><a href="#/" class="logo" aria-label="S Studio Arquitectos — Home">${LOGO(true)}</a></div>
       <div class="foot__bar"><span>© 2026 S Studio Arquitectos. ${T('All rights reserved.', 'Todos los derechos reservados.')}</span><span class="foot__tag">ARCHITECTURE · DESIGN · EXPERIENCES</span></div>
@@ -1106,7 +1115,7 @@ const ctaFoot = (cta = true) => `
 /* ---------- One-page home sections ---------- */
 const secServices = () => `
   <section class="hs hs--svc" id="services"><div class="wrap">
-    <div class="hs__head"><span class="label rv">(${T('Services', 'Servicios')})</span></div>
+    <div class="hs__head"><h2 class="hs__t rv">${T('Services', 'Servicios')}</h2></div>
     ${SERVICES.map((s, i) => `<article class="sd"><span class="sd__n rv">${pad(i + 1)}</span><div class="sd__b"><h2 class="rv" style="--d:60ms">${L(s.t)}</h2><p class="rv" style="--d:120ms">${L(s.d)}</p></div>${s.img ? media(s.img, T('Reference image: ', 'Imagen de referencia: ') + L(s.t), 'sd__img', 100) : `<div class="sd__ph rv" style="--d:100ms"><b>${pad(i + 1)}</b><span>${T('Reference image (pending)', 'Imagen de referencia (pendiente)')}</span></div>`}</article>`).join('')}
   </div></section>`;
 
@@ -1114,8 +1123,9 @@ const featured = () => [...new Set(catOrder.flatMap(byCat))];
 const secProjects = () => `
   <section class="hs" id="projects"><div class="wrap">
     <div class="hs__head hs__head--split">
-      <div><span class="label rv">(${T('Featured projects', 'Proyectos destacados')})</span></div>
-      <p class="hs__lead rv" style="--d:80ms">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p>
+      <div><h2 class="hs__t rv">${T('Featured projects', 'Proyectos destacados')}</h2></div>
+      <div class="hs__leadw"><p class="hs__lead1 rv" style="--d:60ms">${T('A selection of projects that reflects our vision of architecture, design and the transformation of spaces.', 'Una selección de proyectos que refleja nuestra visión de la arquitectura, el diseño y la transformación de los espacios.')}</p>
+      <p class="hs__lead rv" style="--d:80ms">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p></div>
     </div>
     <div class="chips rv" role="toolbar" aria-label="${T('Filter projects', 'Filtrar proyectos')}"><button class="chip is-on" data-pf="all" aria-pressed="true">${T('All', 'Todos')}</button>${catOrder.map(k => `<button class="chip" data-pf="${k}" aria-pressed="false">${L(CATS[k].name)}</button>`).join('')}</div>
     <div class="plist" id="plist">${featured().map(p => `<div class="plist__i" data-cats="${[p.cat, ...(p.also || [])].join(' ')}">${prow(p)}</div>`).join('')}</div>
@@ -1124,12 +1134,12 @@ const secProjects = () => `
 const secClients = () => `
   <section class="hs hs--cl" id="clients"><div class="wrap">
     <h2 class="cl__title rv">${T('Our clients<br>say', 'Nuestros clientes<br>opinan')}</h2>
-    <div class="cl">${CLIENTS.map((c, i) => `
+    <div class="cl">${CLIENTS.filter(c => c.text || c.video).map((c, i) => `
       <figure class="cl__c rv" style="--d:${i * 90}ms">
-        <span class="cl__ph"><img src="${img(c.photo)}" alt="" loading="lazy" decoding="async"></span>
+        ${c.photo ? `<span class="cl__ph"><img src="${img(c.photo)}" alt="" loading="lazy" decoding="async"></span>` : ''}
         <div class="cl__card">
           <span class="cl__stars" aria-label="${T('5 out of 5 stars', '5 de 5 estrellas')}">${STAR.repeat(5)}</span>
-          ${c.video ? `<div class="cl__vid"><video src="${c.video}" poster="${img(c.photo)}" preload="metadata" playsinline aria-label="${T('Video testimonial by', 'Testimonio en vídeo de')} ${c.name}"></video><button class="cl__play" aria-label="${T('Play video', 'Reproducir vídeo')}"><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></i>${T('Watch the video', 'Ver el vídeo')}</button></div>` : `<blockquote class="cl__q">“${L(c.text)}”</blockquote>`}
+          ${c.video ? `<div class="cl__vid"><video src="${c.video}" poster="${img(c.poster || c.photo)}" preload="metadata" playsinline aria-label="${T('Video testimonial by', 'Testimonio en vídeo de')} ${c.name}"></video><button class="cl__play" aria-label="${T('Play video', 'Reproducir vídeo')}"><i><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></i>${T('Watch the video', 'Ver el vídeo')}</button></div>` : ''}${c.text ? `<blockquote class="cl__q">“${L(c.text)}”</blockquote>` : ''}
           <figcaption class="cl__who"><b>${c.name}</b><span>${L(c.kind)} · ${L(c.role)}</span></figcaption>
         </div>
       </figure>`).join('')}
@@ -1139,23 +1149,26 @@ const secClients = () => `
 
 const secTeam = () => `
   <section class="hs hs--team" id="team"><div class="wrap">
-    <div class="hs__head"><span class="label rv">(${T('Team', 'Equipo')})</span></div>
+    <div class="hs__head"><h2 class="hs__t rv">${T('Team', 'Equipo')}</h2></div>
     <div class="tm">
-      <div class="tm__bio">${TEAM_BIO.map((b, i) => `<p class="rv${i === 0 ? ' tm__first' : ''}" style="--d:${i * 40}ms">${L(b)}</p>`).join('')}</div>
+      <div class="tm__bio"><p class="tm__first rv">S STUDIO ARQUITECTOS</p>${TEAM_BIO.map((b, i) => `<p class="rv" style="--d:${i * 40}ms">${L(b)}</p>`).join('')}<p class="tm__tag rv">MAKE YOUR HOME YOUR FAVOURITE DESTINATION</p></div>
       <div class="tm__list"><h3 class="rv">${T('Team', 'Equipo')}</h3><ul class="disc__list">${TEAM_PROS.map((x, i) => `<li class="rv" style="--d:${i * 40}ms"><span>${pad(i + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>
     </div>
   </div></section>`;
 
 const secNews = () => `
   <section class="hs" id="news"><div class="wrap">
-    <div class="hs__head"><span class="label rv">(News)</span></div>
+    <div class="hs__head"><h2 class="hs__t rv">News</h2></div>
     <div class="ngrid">${NEWS.map((n, i) => `
       <article class="ncard">
-        ${n.img ? media(n.img, L(n.title), '', i * 100, false, n.link ? 'a' : 'div', n.link ? `href="${n.link}"` : '') : `<div class="ncard__ph rv" style="--d:${i * 100}ms"><b>${n.place}</b></div>`}
+        ${media(n.img, L(n.title), '', i * 100)}
         <p class="ncard__tag rv">${L(n.tag)}</p>
-        <h2 class="rv" style="--d:60ms">${L(n.title)}</h2>
-        <p class="rv" style="--d:100ms">${L(n.text)}</p>
-        ${n.link ? `<div class="rv">${btn(n.link, L(n.linkTxt))}</div>` : ''}
+        <h3 class="ncard__h rv" style="--d:60ms">${L(n.title)}</h3>
+        <p class="ncard__lead rv" style="--d:80ms">${L(n.lead)}</p>
+        ${n.text ? `<p class="rv" style="--d:100ms">${L(n.text)}</p>` : ''}
+        ${n.ext ? `<div class="rv"><a class="btn" href="${n.ext}" target="_blank" rel="noopener"><span class="btn__txt">${L(n.extTxt)}</span><span class="btn__ico">${ARROW}</span></a></div>` : ''}
+        ${n.more ? `<div class="nmore" id="nmore-${i}" hidden><h4>${L(n.more.h)}</h4>${n.more.body.map(b => `<p>${L(b)}</p>`).join('')}${n.more.img ? `<div class="nmore__img"><img src="${img(n.more.img)}" alt="${L(n.more.h)}" loading="lazy" decoding="async"></div>` : ''}</div>
+        <div class="rv"><button class="btn" data-more="nmore-${i}" aria-expanded="false" aria-controls="nmore-${i}"><span class="btn__txt">${T('Read more', 'Saber más')}</span><span class="btn__ico">${ARROW}</span></button></div>` : ''}
       </article>`).join('')}
     </div>
   </div></section>`;
@@ -1167,9 +1180,10 @@ const bizCard = () => `
   <div class="biz rv" aria-label="${T('Studio contact card', 'Tarjeta de contacto del estudio')}">
     <div class="biz__a"><span class="mark">${SS}</span><span class="biz__an"><b>S STUDIO</b><span>ARQUITECTOS</span></span></div>
     <div class="biz__b">
-      <b class="biz__name">Silvia Sopeña</b>
-      <span class="biz__role">${T('Architect', 'Arquitecta')}</span>
+      <b class="biz__name">S Studio Arquitectos</b>
       <i class="biz__rule"></i>
+      <a href="tel:+34649021653">${T('Mobile', 'Móvil')} 649 021 653</a>
+      <a href="tel:+34915135775">${T('Landline', 'Fijo')} 915 135 775</a>
       <a href="mailto:${EMAIL}">${EMAIL}</a>
       <span>${ADDRESS}</span>
       <span>${WEB}</span>
@@ -1178,7 +1192,7 @@ const bizCard = () => `
 
 const secContact = () => `
   <section class="hs hs--ct" id="contact"><div class="wrap">
-    <div class="hs__head"><span class="label rv">(${T('Contact', 'Contacto')})</span></div>
+    <div class="hs__head"><h2 class="hs__t rv">${T('Contact', 'Contacto')}</h2></div>
     <div class="ct2">
       <div class="ct2__l">
         <h2 class="ct2__h rv">${T('Tell us about<br><span class="it">your project.</span>', 'Cuéntanos<br>tu <span class="it">proyecto.</span>')}</h2>
@@ -1227,8 +1241,8 @@ const vHome = () => `
   </section>
 
   <section class="intro intro--bg" id="intro"><div class="wrap intro__grid">
-    <div class="intro__l"><span class="label rv">(${T('The studio', 'El estudio')})</span>
-    <p class="intro__txt words">${T('We design residential, commercial and workplace spaces with one clear idea: that architecture should solve, communicate and endure.', 'Diseñamos espacios residenciales, comerciales y de trabajo con una idea clara: que la arquitectura resuelva, comunique y perdure.')}</p>
+    <div class="intro__l"><span class="label rv">${T('The studio', 'El estudio')}</span>
+    <p class="intro__txt words">${T('We design residential, commercial and workplace spaces where architecture, functionality and aesthetics come together to create places with identity, made to last.', 'Diseñamos espacios residenciales, comerciales y de trabajo donde arquitectura, funcionalidad y estética se unen para crear lugares con identidad y vocación de permanencia.')}</p>
   </div>
     <figure class="intro__img rv" style="--d:120ms"><img src="${img('bg-escalera')}" alt="${T('Concrete staircase with a line of light', 'Escalera de hormigón con una línea de luz')}" width="1086" height="1448" loading="lazy" decoding="async"></figure>
   </div></section>
@@ -1241,25 +1255,27 @@ const vHome = () => `
   ${secContact()}
   ${ctaFoot(false)}`;
 
-const TEAM_PROS = [['Architects', 'Arquitectos'], ['Technical architects', 'Arquitectos técnicos'], ['Interior designers', 'Interioristas'], ['Landscape architects', 'Paisajistas'], ['Building services engineers', 'Ingenieros de instalaciones'], ['Structural engineers', 'Especialistas en cálculo de estructuras'], ['Project Managers', 'Project Managers']];
+const TEAM_PROS = [['Architects', 'Arquitectos'], ['Technical architects', 'Arquitectos técnicos'], ['Interior designers', 'Interioristas'], ['Art consultants', 'Consultores de arte'], ['Landscape architects', 'Paisajistas'], ['Building services engineers', 'Ingenieros de instalaciones'], ['Structural engineers', 'Especialistas en cálculo de estructuras'], ['Project Managers', 'Project Managers']];
 const TEAM_BIO = [
-  { en: 'I am Silvia Sopeña, architect and founder of S STUDIO ARQUITECTOS.', es: 'Soy Silvia Sopeña, arquitecta y fundadora de S STUDIO ARQUITECTOS.' },
-  { en: 'With more than twenty years of professional experience in architecture, hospitality and real estate, I have taken part in the development and management of high-end projects, both in Spain and internationally.', es: 'Con más de veinte años de trayectoria profesional en los sectores de la arquitectura, el hospitality y el real estate, he participado en el desarrollo y la gestión de proyectos de alto nivel, tanto a escala nacional como internacional.' },
-  { en: 'My experience in the hotel sector has given me a vision of architecture in which design, attention to detail, the quality of materials and the user experience are fundamental.', es: 'Mi experiencia en el sector hotelero me ha permitido adquirir una visión de la arquitectura en la que el diseño, la atención al detalle, la calidad de los materiales y la experiencia del usuario son fundamentales.' },
-  { en: 'At S STUDIO ARQUITECTOS we bring that experience to residential and corporate projects, creating spaces that combine elegance, functionality, comfort and wellbeing. We transform existing spaces into homes and workplaces with their own identity, tailored to the lifestyle of their owners and to the culture and needs of each company.', es: 'Desde S STUDIO ARQUITECTOS trasladamos esa experiencia al ámbito residencial y corporativo, creando espacios que combinan elegancia, funcionalidad, confort y bienestar. Transformamos espacios existentes en viviendas y entornos de trabajo con identidad propia, adaptados al estilo de vida de sus propietarios y a la cultura y necesidades de cada empresa.' },
-  { en: 'We see architecture and interior design as tools that can improve people’s quality of life and enhance the value of real estate assets.', es: 'Entendemos la arquitectura y el interiorismo como herramientas capaces de mejorar la calidad de vida de las personas y potenciar el valor de los activos inmobiliarios.' },
-  { en: 'Our philosophy starts from understanding the needs and aspirations of each client in order to develop unique, timeless and personalised projects, taking care of every detail from the conception of the design to its final execution.', es: 'Nuestra filosofía parte de comprender las necesidades y aspiraciones de cada cliente para desarrollar proyectos únicos, atemporales y personalizados, cuidando cada detalle desde la concepción del diseño hasta su ejecución final.' }
+  { en: 'With more than twenty years of professional experience in architecture, hospitality and real estate, S STUDIO ARQUITECTOS was born from extensive experience in the design, development and management of high-end projects, both in Spain and internationally.', es: 'Con más de veinte años de trayectoria profesional en los sectores de la arquitectura, el hospitality y el real estate, S STUDIO ARQUITECTOS nace de una amplia experiencia en el diseño, desarrollo y gestión de proyectos de alto nivel, tanto a escala nacional como internacional.' },
+  { en: 'Specialising in the design of luxury hotels has developed a particular sensitivity towards architecture and interior design, where aesthetic sensitivity, attention to detail, noble materials and the user experience are fundamental pillars.', es: 'La especialización en el diseño de hoteles de lujo ha permitido desarrollar una sensibilidad particular hacia la arquitectura y el interiorismo, donde la sensibilidad estética, la atención al detalle, la nobleza de los materiales y la experiencia del usuario constituyen pilares fundamentales.' },
+  { en: 'This experience is carried over to residential and corporate projects, with the aim of creating spaces that stand out not only for their beauty and functionality, but also for the emotions and sensations they create.', es: 'Esta experiencia se traslada al ámbito residencial y corporativo con el propósito de crear espacios que no solo destaquen por su belleza y funcionalidad, sino también por las emociones y sensaciones que generan.' },
+  { en: 'Homes that reflect the lifestyle of the people who live in them, and workplaces that respond to the identity, culture and needs of each company.', es: 'Viviendas que reflejan el estilo de vida de quienes las habitan y entornos de trabajo que responden a la identidad, cultura y necesidades de cada empresa.' },
+  { en: 'Every home holds a unique potential. Transforming existing spaces to adapt them to the real needs of life is an opportunity to create homes with their own identity, in which to enjoy, disconnect and experience the same wellbeing offered by the best hotels in the world.', es: 'Cada vivienda encierra un potencial único. Transformar los espacios existentes para adaptarlos a las necesidades reales de la vida supone una oportunidad para crear hogares con identidad propia, en los que disfrutar, desconectar y experimentar el mismo bienestar que ofrecen los mejores hoteles del mundo.' },
+  { en: 'The essence of the studio lies in listening to, understanding and interpreting the needs, wishes and aspirations of each client, and turning them into timeless, personalised projects.', es: 'La esencia del estudio reside en escuchar, comprender e interpretar las necesidades, los deseos y las aspiraciones de cada cliente para convertirlos en proyectos atemporales y personalizados.' },
+  { en: 'From the conception of the design to its final execution, each project is approached in an integrated way, combining creativity, technical rigour and aesthetic sensitivity, taking care of every detail to ensure a successful result.', es: 'Desde la concepción del diseño hasta su ejecución final, cada proyecto se aborda de manera integral, combinando creatividad, rigor técnico y sensibilidad estética, cuidando cada detalle para garantizar el éxito del resultado.' },
+  { en: 'The goal goes beyond designing spaces: to create places that invite you to live in them, that convey wellbeing and that turn everyday life into an extraordinary experience.', es: 'El objetivo va más allá de diseñar espacios: crear lugares que inviten a ser vividos, que transmitan bienestar y que conviertan lo cotidiano en una experiencia extraordinaria.' }
 ];
 const TEAM_CONS = [['Lighting', 'Iluminación'], ['Sustainability', 'Sostenibilidad'], ['Acoustics', 'Acústica'], ['Wellbeing', 'Bienestar']];
 const vTeam = () => `
   <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">(${T('Team', 'Equipo')})</div>
+    <div class="ph__crumb rv">${T('Team', 'Equipo')}</div>
     <h1 class="rv" style="--d:60ms">${T('Our team', 'Nuestro equipo')}</h1>
     <p class="ph__sub rv" style="--d:120ms">${T('A shared vision, multiple disciplines.', 'Una visión compartida, múltiples disciplinas.')}</p>
     <div class="g12"><p class="ph__lead rv" style="--d:180ms">${T('At S STUDIO ARQUITECTOS we understand architecture as the result of collaboration between specialised professionals who share the same vision of design, technical excellence and attention to detail.', 'En S STUDIO ARQUITECTOS entendemos la arquitectura como el resultado de la colaboración entre profesionales especializados que comparten una misma visión del diseño, la excelencia técnica y el cuidado por el detalle.')}</p></div>
   </div></section>
   <section class="disc"><div class="wrap g12">
-    <span class="label rv">(${T('Disciplines', 'Disciplinas')})</span>
+    <span class="label rv">${T('Disciplines', 'Disciplinas')}</span>
     <p class="disc__txt rv" style="--d:60ms">${T('Our multidisciplinary team brings together architects, technical architects, interior designers, landscape architects, building services engineers, structural engineers and Project Managers, as well as consultants specialising in lighting, sustainability, acoustics and wellbeing.', 'Nuestro equipo multidisciplinar integra arquitectos, arquitectos técnicos, interioristas, paisajistas, ingenieros de instalaciones, especialistas en cálculo de estructuras y Project Managers, así como consultores especializados en iluminación, sostenibilidad, acústica y bienestar.')}</p>
     <div class="disc__groups">
       <div><h3 class="rv">${T('Team', 'Equipo')}</h3><ul class="disc__list">${TEAM_PROS.map((x, i) => `<li class="rv" style="--d:${i * 40}ms"><span>${pad(i + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>
@@ -1267,7 +1283,7 @@ const vTeam = () => `
     </div>
   </div></section>
   <section class="pd-txt"><div class="wrap g12">
-    <span class="label rv">(${T('How we work', 'Cómo trabajamos')})</span>
+    <span class="label rv">${T('How we work', 'Cómo trabajamos')}</span>
     <h2 class="rv" style="--d:60ms">${T('Every project is unique.', 'Cada proyecto es único.')}</h2>
     <div class="pd-txt__body">
       <p class="rv" style="--d:100ms">${T('That is why we select the most suitable professionals according to its nature, scale and complexity, bringing together experience and specialist knowledge under a single direction.', 'Por ello, seleccionamos a los profesionales más adecuados en función de su naturaleza, escala y complejidad, reuniendo experiencia y conocimiento especializado bajo una dirección común.')}</p>
@@ -1309,7 +1325,7 @@ const vProjects = (k) => {
   const c = k && CATS[k];
   return `
   <section class="ph" style="padding-bottom:0"><div class="wrap">
-    <div class="ph__crumb rv">${c ? `<a href="#/projects">${T('Projects', 'Proyectos')}</a> / ${L(c.desc)}` : '(Portfolio)'}</div>
+    <div class="ph__crumb rv">${c ? `<a href="#/projects">${T('Projects', 'Proyectos')}</a> / ${L(c.desc)}` : T('Portfolio', 'Portfolio')}</div>
     <h1 class="rv" style="--d:60ms;margin-bottom:clamp(28px,3vw,44px)">${c ? L(c.name) : T('Projects', 'Proyectos')}</h1>
     ${c && c.lead ? `<div class="g12" style="margin-bottom:clamp(28px,3vw,44px)"><p class="ph__lead rv" style="margin-top:0">${L(c.lead)}</p></div>` : ''}
     ${chipsHTML(k)}
@@ -1320,18 +1336,18 @@ const vProjects = (k) => {
 
 const projectBody = (p, inList = false) => `
   <div class="wrap"><div class="pd-head">
-    <div class="pd-head__t">${inList ? `<h2 class="pt rv">${L(p.title)}</h2>` : `<h1 class="rv" style="--d:60ms">${L(p.title)}</h1>`}<p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
+    <div class="pd-head__t">${inList ? `<h2 class="pt rv">${L(p.title)}</h2>` : `<h1 class="rv" style="--d:60ms">${L(p.title)}</h1>`}<p class="pd-kick rv" style="--d:100ms">${L(CATS[p.cat].name)} · ${L(p.short || p.sub)}</p><p class="ph__sub rv" style="--d:140ms">${L(p.sub)}</p></div>
     ${fichaHTML(p, 120)}
   </div></div>
   <div class="wrap cover${p.cover ? '' : ' cover--ph'}">${media(p.cover, L(p.title) + ' — ' + L(p.sub), '', 200, !inList)}</div>
   <section class="pd-txt"><div class="wrap g12">
-    <span class="label rv">(${T('The project', 'El proyecto')})</span>
+    <span class="label rv">${T('The project', 'El proyecto')}</span>
     ${p.h2 ? `<h2 class="rv" style="--d:60ms">${L(p.h2)}</h2>` : ''}
     ${p.scope ? `<div class="scope"><h3 class="rv">${T('Scope of services', 'Alcance de los servicios')}</h3><ul>${p.scope.map((x, j) => `<li class="rv" style="--d:${80 + j * 40}ms"><span>${pad(j + 1)}</span>${T(x[0], x[1])}</li>`).join('')}</ul></div>` : ''}
     <div class="pd-txt__body">${p.body.map((b, j) => `<p class="rv" style="--d:${100 + j * 40}ms">${L(b)}</p>`).join('')}</div>
   </div></section>
   ${p.obra ? `<section><div class="wrap obra">
-    <div class="obra__txt"><span class="label rv">(${T('The build', 'La obra')})</span><p class="rv" style="--d:80ms">${T('From a raw industrial unit to a corporate centre: setting out, construction of the training pools, installations and finishes, with a single team coordinating design and construction.', 'De una nave en bruto a un centro corporativo: replanteo, construcción de los vasos de formación, instalaciones y acabados, con un único equipo coordinando diseño y obra.')}</p></div>
+    <div class="obra__txt"><span class="label rv">${T('The build', 'La obra')}</span><p class="rv" style="--d:80ms">${T('From a raw industrial unit to a corporate centre: setting out, construction of the training pools, installations and finishes, with a single team coordinating design and construction.', 'De una nave en bruto a un centro corporativo: replanteo, construcción de los vasos de formación, instalaciones y acabados, con un único equipo coordinando diseño y obra.')}</p></div>
     <div class="obra__imgs">
       <figure>${media('renolit-obra-1', T('Setting out on the slab', 'Replanteo sobre la solera'), '', 0)}<figcaption>01 · ${T('Setting out', 'Replanteo')}</figcaption></figure>
       <figure>${media('renolit-obra-2', T('Building the training pools', 'Construcción de los vasos de formación'), '', 100)}<figcaption>02 · ${T('Training pools', 'Vasos de formación')}</figcaption></figure>
@@ -1341,7 +1357,7 @@ const projectBody = (p, inList = false) => `
   ${p.quote ? `<section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>` : ''}
   ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
   ${p.laminas ? `<section><div class="wrap">
-    <div class="head"><span class="label rv">(${T('Interior design proposals', 'Propuestas de interiorismo')})</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
+    <div class="head"><span class="label rv">${T('Interior design proposals', 'Propuestas de interiorismo')}</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
     <div class="lam">${p.laminas.map((l, j) => `<button class="zoom" data-lb="${l[0]}" data-cap="${L(l[1])} — ${T('Interior design proposal', 'Propuesta de interiorismo')}">${media(l[0], L(l[1]), '', (j % 2) * 100)}<div class="lam__cap rv"><span>${L(l[1])}</span><span>${T('Interior design proposal', 'Propuesta de interiorismo')}</span></div></button>`).join('')}</div>
   </div></section>` : ''}
 `;
@@ -1363,7 +1379,7 @@ const vProject = (p) => {
 
 const vServices = () => `
   <section class="ph"><div class="wrap">
-    <div class="ph__crumb rv">(${T('Services', 'Servicios')})</div>
+    <div class="ph__crumb rv">${T('Services', 'Servicios')}</div>
     <h1 class="rv" style="--d:60ms">${T('Our Services', 'Nuestros servicios')}</h1>
     <div class="g12"><p class="ph__lead rv" style="--d:140ms">${T('Architecture, design and experiences. From concept to completion.', 'Arquitectura, diseño y experiencias. Del concepto a la entrega.')}</p></div>
   </div></section>
@@ -1567,6 +1583,13 @@ function init(instant) {
       pl.querySelectorAll('.plist__i').forEach(it => { it.hidden = !(k === 'all' || it.dataset.cats.split(' ').includes(k)); it.querySelectorAll('.media').forEach(m => m.classList.add('in')); });
       requestAnimationFrame(() => pl.classList.remove('swap'));
     }, reduce ? 0 : 180);
+  }));
+
+  // News: "Read more" expands inline
+  app.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.more), open = el.hidden;
+    el.hidden = !open; b.setAttribute('aria-expanded', open);
+    b.querySelector('.btn__txt').textContent = open ? T('Show less', 'Ver menos') : T('Read more', 'Saber más');
   }));
 
   // Video testimonial inside the client card
