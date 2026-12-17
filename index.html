@@ -712,6 +712,10 @@ button.btn{border:0;cursor:pointer;font:inherit}
 @media (prefers-reduced-motion:reduce){.nmore:not([hidden]){animation:none}}
 @media (max-width:900px){.hs__leadw{grid-column:1/-1;margin-top:18px}}
 
+.gal__h{grid-column:1/-1;margin:clamp(24px,3vw,48px) 0 0;padding-top:clamp(18px,2vw,26px);border-top:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.gal__h:first-child{margin-top:0}
+.g-sm{grid-column:span 3;align-self:end}.g-sm .media{aspect-ratio:3/4}
+@media (max-width:900px){.g-sm{grid-column:span 6}}
 /* Responsive */
 @media (max-width:760px){
   .intro .label,.intro__txt,.spaces__title,.spaces__side,.head .label,.head__side,.w1,.w2,.w3,.ph__lead,
@@ -869,7 +873,7 @@ const PROJECTS = [
     slug: 'mediterranean-outdoor-living', cat: 'landscape', title: { en: 'Ibiza Outdoor Living', es: 'Ibiza Outdoor Living' }, place: 'Ses Torres, Ibiza',
     short: { en: 'Garden and lounge area', es: 'Jardín y zona lounge' },
     sub: { en: 'Design and construction of a garden and lounge area | Turnkey project', es: 'Diseño y ejecución de jardín y zona lounge | Proyecto llave en mano' },
-    cover: 'med-lounge',
+    cover: 'odl-portada',
     excerpt: { en: 'The main garden with pool and the rear lounge garden, conceived as an extension of the architecture: Ibiza natural stone, galvanised steel planters, made-to-measure joinery and tropical planting.', es: 'El jardín principal con piscina y el jardín trasero como zona lounge, concebidos como una prolongación de la arquitectura: piedra natural de Ibiza, jardineras de acero galvanizado, carpintería a medida y vegetación tropical.' },
     ficha: [['Ses Torres, Ibiza', 'Ses Torres, Ibiza'], ['300 m²', '300 m²'], ['Landscape & Outdoor design', 'Landscape & Outdoor design'], ['Architecture and landscape design and site supervision', 'Proyecto arquitectura/paisajismo y seguimiento en obra'], PRIVATE],
     h2: { en: 'The outdoors as a natural extension of the architecture.', es: 'El exterior como extensión natural de la arquitectura.' },
@@ -882,11 +886,16 @@ const PROJECTS = [
     ],
     quote: { en: 'Architecture, landscape and interior design connected to enjoy the Mediterranean way of life.', es: 'Arquitectura, paisajismo e interiorismo conectados para disfrutar del estilo de vida mediterráneo.' },
     gallery: [
-      { k: 'g-l', n: 'med-mural', cap: { en: 'Porch · circular stone piece', es: 'Porche · pieza circular en piedra' } },
-      { k: 'g-r g-off', n: 'med-ducha', cap: { en: 'Outdoor shower', es: 'Ducha exterior' } },
-      { k: 'g-half', n: 'med-cerramiento', cap: { en: 'Glass and timber screen', es: 'Cerramiento de vidrio y madera' } },
-      { k: 'g-half', n: 'med-detalle', cap: { en: 'Construction detail', es: 'Detalle constructivo' } },
-      { k: 'g-mid', n: 'med-anteproyecto', cap: { en: 'Landscape preliminary design · Lounge Garden', es: 'Anteproyecto de paisajismo · Jardín Lounge' }, zoom: true }
+      { head: { en: 'Main patio · pool', es: 'Patio principal · piscina' } },
+      { k: 'g-wide', n: 'odl-piscina-noche', cap: { en: 'Pool and planting with ambient lighting', es: 'Piscina y vegetación con iluminación ambiental' } },
+      { k: 'g-half', n: 'odl-piscina-palmera', cap: { en: 'Ibiza natural stone paving', es: 'Pavimento de piedra natural de Ibiza' } },
+      { k: 'g-half', n: 'odl-piscina', cap: { en: 'Pool and Strelitzias', es: 'Piscina y Strelitzias' } },
+      { k: 'g-l', n: 'odl-maceta', cap: { en: 'Planter and made-to-measure timber screens', es: 'Macetero y cerramientos de madera a medida' } },
+      { k: 'g-sm', n: 'odl-madera-puerta', cap: { en: 'Timber detail · access', es: 'Detalle de madera · acceso' } },
+      { k: 'g-sm', n: 'odl-madera-banco', cap: { en: 'Timber detail · bench', es: 'Detalle de madera · banco' } },
+      { head: { en: 'Lounge patio · before and after', es: 'Patio zona lounge · antes y después' } },
+      { k: 'g-half', n: 'odl-lounge-antes', cap: { en: 'Before', es: 'Antes' } },
+      { k: 'g-half', n: 'odl-lounge-despues', cap: { en: 'After', es: 'Después' } }
     ]
   },
   {
@@ -986,7 +995,7 @@ const CLIENTS = [
     text: { en: 'We relied on S Studio Arquitectos for the integrated management of the project, from licensing and the architecture and engineering project to interior design and construction management. The result is a space that reflects our brand identity and meets our functional and commercial needs. We are very satisfied with the experience and with the final result.', es: 'Hemos contado con S Studio Arquitectos para la gestión integral del proyecto, desde la tramitación de licencias, el proyecto de arquitectura e ingeniería, el interiorismo y la dirección de obra. El resultado es un espacio que refleja nuestra identidad de marca y responde a nuestras necesidades funcionales y comerciales. Estamos muy satisfechos con la experiencia y con el resultado final.' } },
   // Diego González (collaborator): his own video is pending; the card shows once `video` is set.
   { name: 'Diego González', role: { en: 'DIEMAR Ingeniería', es: 'DIEMAR Ingeniería' }, kind: { en: 'Collaborator', es: 'Colaborador' }, photo: null, video: null },
-  { name: 'Fabrizio', role: { en: 'Outdoor Living, Ibiza', es: 'Outdoor Living, Ibiza' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'med-lounge',
+  { name: 'Fabrizio', role: { en: 'Outdoor Living, Ibiza', es: 'Outdoor Living, Ibiza' }, kind: { en: 'Client', es: 'Cliente' }, photo: 'odl-portada',
     text: { en: 'Working with S STUDIO ARQUITECTOS on the transformation of the outdoor spaces of our home in Ibiza has been a real success. The level of detail and quality of the project allowed us to visualise the final result before work began. I would especially highlight their integrated management, from design, finding suppliers and managing budgets to coordinating the different professionals: carpenters, electricians, natural stone and steel specialists and planting specialists. Their involvement and continuous follow-up of the works were key to ensuring fidelity to the original design. The result: spaces that combine functionality with aesthetic sensitivity.', es: 'Contar con S STUDIO ARQUITECTOS para la transformación de los espacios exteriores de nuestra vivienda en Ibiza ha sido todo un acierto. El nivel de detalle y la calidad del proyecto nos permitieron visualizar el resultado final antes de comenzar las obras. Destacaría especialmente su gestión integral, desde el diseño, la búsqueda de proveedores y la gestión de presupuestos hasta la coordinación de los distintos profesionales: carpinteros, electricistas, especialistas en piedra natural, acero y especialistas en vegetación. Su implicación y seguimiento continuo de la ejecución han sido fundamentales para garantizar la fidelidad al diseño original. El resultado, espacios que combinan funcionalidad con sensibilidad estética.' } }
 ];
 
@@ -1356,7 +1365,7 @@ const projectBody = (p, inList = false) => `
     </div>
   </div></section>` : ''}
   ${p.quote ? `<section class="quote"><div class="wrap"><span class="label rv">${T('Design concept', 'Concepto de diseño')}</span><blockquote class="rv" style="--d:80ms">“${L(p.quote)}”</blockquote></div></section>` : ''}
-  ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
+  ${p.gallery ? `<div class="wrap gal">${p.gallery.map((g, j) => g.head ? `<h3 class="gal__h rv">${L(g.head)}</h3>` : `<figure class="${g.k}">${g.zoom ? `<button class="zoom" data-lb="${g.n}" data-cap="${L(g.cap)}">${media(g.n, L(g.cap), '', (j % 2) * 100)}</button>` : media(g.n, L(g.cap), '', (j % 2) * 100)}<figcaption class="rv">${L(g.cap)}</figcaption></figure>`).join('')}</div>` : ''}
   ${p.laminas ? `<section><div class="wrap">
     <div class="head"><span class="label rv">${T('Interior design proposals', 'Propuestas de interiorismo')}</span><div class="head__side"><p class="rv" style="--d:80ms">${T('Floor plan, elevations, mood images and material palette for each room. Tap a board to see it full size.', 'Planta de distribución, alzados, ambientes y paleta de materiales de cada estancia. Pulsa sobre una lámina para verla a tamaño completo.')}</p></div></div>
     <div class="lam">${p.laminas.map((l, j) => `<button class="zoom" data-lb="${l[0]}" data-cap="${L(l[1])} — ${T('Interior design proposal', 'Propuesta de interiorismo')}">${media(l[0], L(l[1]), '', (j % 2) * 100)}<div class="lam__cap rv"><span>${L(l[1])}</span><span>${T('Interior design proposal', 'Propuesta de interiorismo')}</span></div></button>`).join('')}</div>
