@@ -834,9 +834,9 @@ const PROJECTS = [
     slug: 'showroom-renolit-alkorplan', cat: 'comercial-retail', title: { en: 'RENOLIT HUB', es: 'RENOLIT HUB' }, place: 'Fuenlabrada, Madrid',
     short: { en: 'Showroom and training centre', es: 'Showroom y centro de formación' },
     sub: { en: 'Architecture, engineering and interior design | Turnkey project', es: 'Arquitectura, ingeniería e interiorismo | Proyecto llave en mano' },
-    cover: 'renolit-hub-showroom',
+    cover: 'renolit-hub-valores',
     excerpt: { en: 'Transformation of a 600 m² industrial space into a multifunctional corporate centre: product showroom, installer training academy, networking areas and offices.', es: 'Transformación de un espacio industrial de 600 m² en un centro corporativo multifuncional: showroom de producto, academia de formación de instaladores, networking y oficinas.' },
-    ficha: [['Madrid, Spain', 'Madrid, España'], ['600 m²', '600 m²'], ['RENOLIT hub: showroom, networking space and training centre', 'RENOLIT hub: showroom, espacio de networking y centro de formación'], ['Design, permits and site supervision', 'Proyecto, licencias y seguimiento en obra'], PRIVATE],
+    ficha: [['Madrid, Spain', 'Madrid, España'], ['600 m²', '600 m²'], ['RENOLIT hub: showroom, networking space and training centre', 'RENOLIT hub: showroom, espacio de networking y centro de formación'], ['Design, permits and site supervision', 'Proyecto, licencias y seguimiento en obra'], ['RENOLIT', 'RENOLIT']],
     h2: { en: 'Architecture, engineering, interior design and integrated management', es: 'Arquitectura, ingeniería, interiorismo y gestión integral' },
     body: [
       { en: 'The RENOLIT HUB project is based on the complete transformation of a 600 m² space over two floors, conceived to strengthen the brand identity, drive technical training and encourage meeting and collaboration between professionals in the sector.', es: 'El proyecto RENOLIT HUB parte de la transformación integral de un espacio de 600 m², distribuido en dos plantas, en un espacio concebido para reforzar la identidad de marca, impulsar la formación técnica y fomentar el encuentro y la colaboración entre profesionales del sector.' },
@@ -850,6 +850,7 @@ const PROJECTS = [
       t: { en: 'Before and after', es: 'Antes y después' },
       d: { en: 'From a raw industrial unit to the RENOLIT HUB: dismantling, new building services and fume extraction, the training pools and the final finishes, coordinated by a single team from design to handover.', es: 'De una nave industrial en bruto al RENOLIT HUB: desmontaje, nuevas instalaciones y extracción de humos, los vasos de formación y los acabados finales, coordinados por un único equipo desde el diseño hasta la entrega.' } },
     gallery: [
+      { k: 'g-wide', n: 'renolit-hub-showroom', cap: { en: 'Showroom', es: 'Showroom' } },
       { k: 'g-wide', n: 'renolit-hub-fachada', cap: { en: 'Façade · RENOLIT ALKORPLAN HUB', es: 'Fachada · RENOLIT ALKORPLAN HUB' } },
       { k: 'g-mid', n: 'renolit-hub-esquina', cap: { en: 'Façade signage', es: 'Rótulos de fachada' } },
       { k: 'g-wide', n: 'renolit-hub-academia', cap: { en: 'Academy · training room', es: 'Academia · aula de formación' } },
@@ -1031,7 +1032,7 @@ const NEWS = [
       { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, this beach club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, este beach club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
       { en: 'At S STUDIO ARQUITECTOS we have begun designing its outdoor spaces, bringing together restaurant areas, lounge zones, pools, VIP spaces and stages for concerts and events.', es: 'Desde S STUDIO ARQUITECTOS iniciamos el diseño de sus espacios exteriores, integrando áreas de restauración, zonas lounge, piscinas, espacios VIP y escenarios para conciertos y eventos.' },
       { en: 'The proposal relies on natural materials, organic geometries and a fluid connection with the sea, creating its own identity that transforms the space throughout the day and night.', es: 'La propuesta apuesta por materiales naturales, geometrías orgánicas y una conexión fluida con el mar, creando una identidad propia que transforma el espacio a lo largo del día y de la noche.' },
-      { en: 'Currently in the early design and concept development phase.', es: 'Actualmente en fase inicial de diseño y desarrollo conceptual.' }] } }
+      { en: 'Currently in the early design phase.', es: 'Actualmente en fase inicial de diseño.' }] } }
 ];
 
 const HAS_MATERIALS = false; // set to true once img/studio-materiales.webp is added
@@ -1146,7 +1147,7 @@ const secProjects = () => `
     <div class="hs__head hs__head--split">
       <div><h2 class="hs__t rv">${T('Featured projects', 'Proyectos destacados')}</h2></div>
       <div class="hs__leadw"><p class="hs__lead1 rv" style="--d:60ms">${T('A selection of projects that reflects our vision of architecture, design and the transformation of spaces.', 'Una selección de proyectos que refleja nuestra visión de la arquitectura, el diseño y la transformación de los espacios.')}</p>
-      <p class="hs__lead rv" style="--d:80ms">${T('S Studio Arquitectos supports private clients and companies from the first idea to the handover of keys: design, interiors, permits, site management and trade coordination. A single point of contact, a careful eye for detail and rigorous delivery on time and on budget.', 'S Studio Arquitectos acompaña a particulares y empresas desde la primera idea hasta la entrega de llaves: proyecto, interiorismo, licencias, dirección de obra y coordinación de oficios. Un único interlocutor, una mirada atenta al detalle y una ejecución rigurosa en plazos y costes.')}</p></div>
+</div>
     </div>
     <div class="chips rv" role="toolbar" aria-label="${T('Filter projects', 'Filtrar proyectos')}"><button class="chip is-on" data-pf="all" aria-pressed="true">${T('All', 'Todos')}</button>${catOrder.map(k => `<button class="chip" data-pf="${k}" aria-pressed="false">${L(CATS[k].name)}</button>`).join('')}</div>
     <div class="plist" id="plist">${featured().map(p => `<div class="plist__i" data-cats="${[p.cat, ...(p.also || [])].join(' ')}">${prow(p)}</div>`).join('')}</div>
