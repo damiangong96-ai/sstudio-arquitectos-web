@@ -121,7 +121,7 @@ section{position:relative}
 .media--ph .media__c{background:linear-gradient(135deg,#ece7df,#ddd5c9)}
 .media__ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,0,0,.42)}
 .media.in img{transform:scale(1)}
-.line{display:block;overflow:hidden;padding-bottom:.04em}
+.line{display:block;overflow:hidden;padding-bottom:.04em;padding-right:.14em;margin-right:-.14em}
 .ch{display:inline-block;transform:translateY(108%);transition:transform 1100ms var(--ease-out);transition-delay:calc(var(--i,0) * 38ms + var(--d,0ms))}
 .in .ch,.ch.in{transform:none}
 .words .w{opacity:.14;transition:opacity 260ms ease}
@@ -670,6 +670,7 @@ section{position:relative}
 /* ===== Dec 17 client changes ===== */
 /* Logo: keep the last letter of "Studio" inside its box (negative tracking pushed it out) */
 .logo__w{padding-right:.09em}
+#lockup .logo__w{padding-right:0}
 /* Section titles: real titles, larger, no parentheses */
 .hs__t{margin:0;font-weight:400;font-size:clamp(44px,5.6vw,92px);line-height:.95;letter-spacing:-.055em}
 .hs--cl .hs__t{color:inherit}
