@@ -809,9 +809,9 @@ const MEET_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const CATS = {
   'comercial-retail': { name: { en: 'Commercial & Retail', es: 'Comercial & Retail' }, desc: { en: 'Retail premises, shops and showrooms', es: 'Locales comerciales, tiendas y showrooms' } },
   'residencial': { name: { en: 'Residential', es: 'Residencial' }, desc: { en: 'Homes, renovations and interiors', es: 'Viviendas, reformas e interiorismo' } },
-  'hospitality': { name: { en: 'Hospitality', es: 'Hospitality' }, desc: { en: 'Hotels, restaurants and leisure venues', es: 'Hoteles, restauración y espacios de ocio' }, lead: { en: 'Hotels, restaurants and leisure venues where architecture and interior design give shape to hospitality.', es: 'Hoteles, restaurantes y espacios de ocio donde la arquitectura y el interiorismo dan forma a la hospitalidad.' } },
+  'landscape': { name: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' }, desc: { en: 'Gardens, terraces, beach clubs and outdoor spaces', es: 'Jardines, terrazas, beach clubs y espacios exteriores' }, lead: { en: 'Outdoor spaces that establish a natural dialogue between architecture and landscape.', es: 'Espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje.' } },
   'workplace': { name: { en: 'Workplace', es: 'Workplace' }, desc: { en: 'Offices and fit-out', es: 'Oficinas y fit-out' }, lead: { en: 'Office design and fit-out: efficient, flexible workspaces aligned with each company’s culture.', es: 'Diseño y fit-out de oficinas: espacios de trabajo eficientes, flexibles y alineados con la cultura de cada empresa.' } },
-  'landscape': { name: { en: 'Landscape & Outdoor Design', es: 'Landscape & Outdoor Design' }, desc: { en: 'Gardens, terraces, beach clubs and outdoor spaces', es: 'Jardines, terrazas, beach clubs y espacios exteriores' }, lead: { en: 'Outdoor spaces that establish a natural dialogue between architecture and landscape.', es: 'Espacios exteriores que establecen un diálogo natural entre arquitectura y paisaje.' } }
+  'hospitality': { name: { en: 'Hospitality', es: 'Hospitality' }, desc: { en: 'Hotels, restaurants and leisure venues', es: 'Hoteles, restauración y espacios de ocio' }, lead: { en: 'Hotels, restaurants and leisure venues where architecture and interior design give shape to hospitality.', es: 'Hoteles, restaurantes y espacios de ocio donde la arquitectura y el interiorismo dan forma a la hospitalidad.' } }
 };
 // Homogeneous project data sheet (client, Dec 2026): Location · Area · Typology · Scope · Client.
 const FICHA_L = [{ en: 'Location', es: 'Localización' }, { en: 'Area', es: 'Superficie' }, { en: 'Typology', es: 'Tipología' }, { en: 'Scope', es: 'Alcance' }, { en: 'Client', es: 'Cliente' }];
@@ -914,7 +914,7 @@ const PROJECTS = [
   },
   {
     slug: 'hotel-ibiza', cat: 'hospitality', title: { en: 'Mediterranean Hospitality', es: 'Mediterranean Hospitality' }, place: 'Sant Antoni de Portmany, Ibiza',
-    short: { en: 'Hotel & Resort 5* · Ibiza', es: 'Hotel & Resort 5* · Ibiza' },
+    short: { en: 'Hotel preliminary design in Ibiza. Concept design', es: 'Anteproyecto hotel en Ibiza. Concept design' },
     sub: { en: 'Preliminary design for a Hotel & Resort in Ibiza. Concept design', es: 'Anteproyecto Hotel & Resort en Ibiza. Concept design' },
     cover: 'ibiza-dormitorio',
     excerpt: { en: 'A reinterpretation of traditional Ibizan architecture: independent volumes set into the landscape, natural materials and light, for a refuge of calm and wellbeing.', es: 'Una reinterpretación de la arquitectura tradicional ibicenca: volúmenes independientes integrados en el paisaje, materiales naturales y luz, para un refugio de calma y bienestar.' },
@@ -1003,11 +1003,11 @@ const NEWS = [
   { tag: { en: 'Opening', es: 'Inauguración' }, title: { en: 'Opening of the RENOLIT Hub', es: 'Inauguración Hub RENOLIT' },
     lead: { en: 'RENOLIT opens an international training, showroom and networking HUB for the pool sector in Madrid.', es: 'RENOLIT inaugura en Madrid un HUB internacional de formación, showroom y networking para el sector piscina.' },
     text: { en: 'A 600 m² space in Fuenlabrada for showroom, training and networking, where installers, distributors and specifiers can get to know the product and also share site experiences with the brand’s professionals, resolve technical questions and find solutions for their projects.', es: 'Un espacio de 600 m2 y ubicado en Fuenlabrada destinado a showroom, formación y networking donde instaladores, distribuidores y prescriptores pueden, además de conocer el producto, compartir con los profesionales de la marca experiencias de obra, resolver dudas técnicas y consultar soluciones para sus proyectos.' },
-    img: 'renolit-hub-fachada', ext: 'https://comunicae.es/notas-de-prensa/renolit-alkorplan-inaugura-en-madrid-un-hub', extTxt: { en: 'Read the press release', es: 'Ver nota de prensa' } },
+    img: 'news-renolit-equipo', ext: 'https://comunicae.es/notas-de-prensa/renolit-alkorplan-inaugura-en-madrid-un-hub', extTxt: { en: 'Read the press release', es: 'Ver nota de prensa' } },
   { tag: { en: 'New project', es: 'Nuevo proyecto' }, title: { en: 'New project in Cabo Verde', es: 'Nuevo proyecto en Cabo Verde' },
     lead: { en: 'Facing the waters of the Atlantic Ocean, on the island of Sal, Cabo Verde, a new beach club concept is being designed, bringing together leisure, food and entertainment in a setting where architecture and landscape blend naturally.', es: 'Frente a las aguas del océano Atlántico, en la isla de Sal, Cabo Verde, se proyecta un nuevo concepto de beach club que integra ocio, gastronomía y entretenimiento en un entorno donde la arquitectura y el paisaje se funden de manera natural.' },
-    img: 'beachclub-arco',
-    more: { h: { en: 'Architecture, design and music facing the Atlantic.', es: 'Arquitectura, diseño y música frente al Atlántico.' }, img: 'beachclub-restaurante', body: [
+    img: 'news-caboverde-playa',
+    more: { h: { en: 'Architecture, design and music facing the Atlantic.', es: 'Arquitectura, diseño y música frente al Atlántico.' }, img: 'beachclub-arco', img2: 'beachclub-restaurante', body: [
       { en: 'Set facing the Atlantic Ocean on the island of Sal, Cabo Verde, this beach club is born as a new concept of leisure, food and entertainment, where architecture, design and music merge with the natural landscape.', es: 'Situado frente al océano Atlántico, en la isla de Sal, Cabo Verde, este beach club nace como un nuevo concepto de ocio, gastronomía y entretenimiento, donde la arquitectura, el diseño y la música se fusionan con el paisaje natural.' },
       { en: 'At S STUDIO ARQUITECTOS we have begun designing its outdoor spaces, bringing together restaurant areas, lounge zones, pools, VIP spaces and stages for concerts and events.', es: 'Desde S STUDIO ARQUITECTOS iniciamos el diseño de sus espacios exteriores, integrando áreas de restauración, zonas lounge, piscinas, espacios VIP y escenarios para conciertos y eventos.' },
       { en: 'The proposal relies on natural materials, organic geometries and a fluid connection with the sea, creating its own identity that transforms the space throughout the day and night.', es: 'La propuesta apuesta por materiales naturales, geometrías orgánicas y una conexión fluida con el mar, creando una identidad propia que transforma el espacio a lo largo del día y de la noche.' },
@@ -1168,7 +1168,7 @@ const secNews = () => `
         <p class="ncard__lead rv" style="--d:80ms">${L(n.lead)}</p>
         ${n.text ? `<p class="rv" style="--d:100ms">${L(n.text)}</p>` : ''}
         ${n.ext ? `<div class="rv"><a class="btn" href="${n.ext}" target="_blank" rel="noopener"><span class="btn__txt">${L(n.extTxt)}</span><span class="btn__ico">${ARROW}</span></a></div>` : ''}
-        ${n.more ? `<div class="nmore" id="nmore-${i}" hidden><h4>${L(n.more.h)}</h4>${n.more.body.map(b => `<p>${L(b)}</p>`).join('')}${n.more.img ? `<div class="nmore__img"><img src="${img(n.more.img)}" alt="${L(n.more.h)}" loading="lazy" decoding="async"></div>` : ''}</div>
+        ${n.more ? `<div class="nmore" id="nmore-${i}" hidden><h4>${L(n.more.h)}</h4>${n.more.body.map(b => `<p>${L(b)}</p>`).join('')}${[n.more.img, n.more.img2].filter(Boolean).map(x => `<div class="nmore__img"><img src="${img(x)}" alt="${L(n.more.h)}" loading="lazy" decoding="async"></div>`).join('')}</div>
         <div class="rv"><button class="btn" data-more="nmore-${i}" aria-expanded="false" aria-controls="nmore-${i}"><span class="btn__txt">${T('Read more', 'Saber más')}</span><span class="btn__ico">${ARROW}</span></button></div>` : ''}
       </article>`).join('')}
     </div>
