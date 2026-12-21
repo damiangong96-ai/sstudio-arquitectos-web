@@ -916,7 +916,7 @@ const PROJECTS = [
       { k: 'g-half', n: 'odl-piscina', cap: { en: 'Pool and Strelitzias', es: 'Piscina y Strelitzias' } },
       { k: 'g-l', n: 'odl-maceta', cap: { en: 'Planter and made-to-measure timber screens', es: 'Macetero y cerramientos de madera a medida' } },
       { k: 'g-sm', n: 'odl-madera-puerta', cap: { en: 'Timber detail · access', es: 'Detalle de madera · acceso' } },
-      { k: 'g-sm', n: 'odl-madera-banco', cap: { en: 'Timber detail · bench', es: 'Detalle de madera · banco' } },
+      { k: 'g-sm', n: 'odl-madera-banco', cap: { en: 'Timber detail · bespoke side table concealing the pool filtration unit', es: 'Detalle de madera · mesa auxiliar a medida que oculta la depuradora de la piscina' } },
       { head: { en: 'Lounge patio · before and after', es: 'Patio zona lounge · antes y después' } },
       { k: 'g-half', n: 'odl-lounge-antes', cap: { en: 'Before', es: 'Antes' } },
       { k: 'g-half', n: 'odl-lounge-despues', cap: { en: 'After', es: 'Después' } }
@@ -949,7 +949,7 @@ const PROJECTS = [
     slug: 'hotel-ibiza', cat: 'hospitality', title: { en: 'Mediterranean Hospitality', es: 'Mediterranean Hospitality' }, place: 'Sant Antoni de Portmany, Ibiza',
     short: { en: 'Hotel preliminary design in Ibiza. Concept design', es: 'Anteproyecto hotel en Ibiza. Concept design' },
     sub: { en: 'Preliminary design for a Hotel & Resort in Ibiza. Concept design', es: 'Anteproyecto Hotel & Resort en Ibiza. Concept design' },
-    cover: 'ibiza-dormitorio-2',
+    cover: 'ibiza-exterior',
     excerpt: { en: 'A reinterpretation of traditional Ibizan architecture: independent volumes set into the landscape, natural materials and light, for a refuge of calm and wellbeing.', es: 'Una reinterpretación de la arquitectura tradicional ibicenca: volúmenes independientes integrados en el paisaje, materiales naturales y luz, para un refugio de calma y bienestar.' },
     ficha: [['Sant Antoni de Portmany, Ibiza', 'Sant Antoni de Portmany, Ibiza'], ['33,145 m²', '33.145 m²'], ['Hotel & Resort 5*', 'Hotel & Resort 5*'], ['Preliminary design for a Hotel & Resort in Ibiza. Concept design', 'Anteproyecto Hotel & Resort en Ibiza. Concept design'], PRIVATE],
     h2: { en: 'Discreet luxury, inspired by the Mediterranean essence', es: 'Lujo discreto, inspirado en la esencia mediterránea' },
@@ -963,7 +963,6 @@ const PROJECTS = [
     ],
     quote: { en: 'Architecture as an experience of wellbeing, where true luxury lies in authenticity.', es: 'La arquitectura como experiencia de bienestar, donde el verdadero lujo reside en la autenticidad.' },
     gallery: [
-      { k: 'g-wide', n: 'ibiza-exterior', cap: { en: 'Pool and independent units', es: 'Piscina y unidades independientes' } },
       { k: 'g-l', n: 'ibiza-bano', cap: { en: 'Bathroom · stone and outdoor shower', es: 'Baño · piedra y ducha exterior' } },
       { k: 'g-r g-off', n: 'ibiza-lounge', cap: { en: 'Lounge · niches and built-in seating', es: 'Lounge · hornacinas y banco de obra' } },
       { k: 'g-wide', n: 'ibiza-restaurante', cap: { en: 'Restaurant', es: 'Restaurante' } },
@@ -1519,15 +1518,18 @@ function render(r, keepScroll) {
 }
 
 const secTop = (sec) => { const el = sec && sec !== 'home' ? document.getElementById(sec) : null; return el ? Math.max(0, el.getBoundingClientRect().top + scrollY - 64) : 0; };
-let fixT = 0;
+let fixT = 0, fixEnd = null;
+const cancelFix = () => { clearTimeout(fixT); if (fixEnd) removeEventListener('scrollend', fixEnd); fixEnd = null; };
 const scrollToSec = (sec, smooth) => {
+  cancelFix();
+  const at = route;
   // Reveal everything between here and the target so nothing shifts during the scroll.
   app.querySelectorAll('.rv,.media,.rule').forEach(el => el.classList.add('in'));
   window.scrollTo({ top: secTop(sec), behavior: smooth && !reduce ? 'smooth' : 'auto' });
-  clearTimeout(fixT);
-  const fix = () => { const t = secTop(sec); if (Math.abs(scrollY - t) > 3) window.scrollTo({ top: t, behavior: 'auto' }); };
+  // Correct the landing spot once, only while we are still on the same section route.
+  const fix = () => { cancelFix(); if (route !== at || app.dataset.view !== 'home') return; const t = secTop(sec); if (Math.abs(scrollY - t) > 3) window.scrollTo({ top: t, behavior: 'auto' }); };
   fixT = setTimeout(fix, smooth ? 900 : 120);
-  if (smooth) addEventListener('scrollend', () => { clearTimeout(fixT); fix(); }, { once: true });
+  if (smooth) { fixEnd = fix; addEventListener('scrollend', fixEnd, { once: true }); }
 };
 function go(first) {
   const r = parse();
@@ -1537,9 +1539,10 @@ function go(first) {
   const wasHome = app.dataset.view === 'home';
   route = path;
   closeMenu();
+  if (!r.home) cancelFix();
   if (r.home && wasHome) { scrollToSec(r.sec, true); setOn(r.sec || 'home'); return; }
   if (r.home && r.sec) { render(r, false); requestAnimationFrame(() => { app.querySelectorAll('.rv,.media,.rule').forEach(el => el.classList.add('in')); scrollToSec(r.sec, false); }); return; }
-  const swap = () => { render(r, false); app.classList.add('entering'); requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('entering'))); };
+  const swap = () => { cancelFix(); render(r, false); requestAnimationFrame(() => window.scrollTo(0, 0)); app.classList.add('entering'); requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('entering'))); };
   if (first || reduce) { swap(); return; }
   app.classList.add('leaving');
   setTimeout(() => { app.classList.remove('leaving'); swap(); }, 220);
@@ -1763,6 +1766,7 @@ function closeLb() { lb.classList.remove('on'); document.body.style.overflow = '
 lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbClose) closeLb(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (lb.classList.contains('on')) closeLb(); else closeMenu(); } });
 
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 addEventListener('hashchange', () => go(false));
 go(true);
 }
